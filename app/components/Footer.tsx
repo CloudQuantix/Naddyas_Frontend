@@ -54,8 +54,12 @@ export default function Footer() {
               <ul className={styles.footerLinks}>
                 <li><a href="#about">About Us</a></li>
                 <li><a href="#events">Events</a></li>
+              </ul>
+              <h4 className={styles.footerHeading} style={{ color: '#facc15', marginTop: '20px' }}>Institute Only</h4>
+              <ul className={styles.footerLinks}>
                 <li><a href="/admin/login">Admin Login</a></li>
                 <li><a href="/branch-manager/login">Branch Manager Login</a></li>
+                <li><a href="/examination">Examination</a></li>
               </ul>
               <div className={styles.counterContainer}>
                 <VisitorCounter />

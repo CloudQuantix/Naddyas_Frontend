@@ -4,6 +4,8 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { EXAMINATION_BRANCHES } from './branches'
+import { MARKS_ENTRY_TOKEN_KEY, MARKS_ENTRY_BRANCH_KEY } from '@/app/lib/marksEntryOptions'
+import { verifyExamCoordinatorCredentials, setExamCoordinatorSession } from '@/app/lib/examCoordinatorAuth'
 import styles from './ExaminationLogin.module.css'
 
 type ExamRole = 'marks-entry' | 'exam-coordinator'
@@ -17,7 +19,7 @@ export default function ExaminationPage() {
   const [loading, setLoading] = useState(false)
   const router = useRouter()
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError('')
 
@@ -32,10 +34,39 @@ export default function ExaminationPage() {
     }
 
     setLoading(true)
-    if (role === 'marks-entry') {
-      router.push(`/examination/marks-entry?branch=${encodeURIComponent(branch)}`)
-    } else {
-      router.push('/examination/exam-admin')
+    try {
+      if (role === 'marks-entry') {
+        const res = await fetch('/api/examination/marks-entry/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: username.trim().toLowerCase(),
+            password,
+            branch,
+          }),
+        })
+        const data = await res.json()
+        if (!data.success) {
+          setError(data.error || 'Login failed.')
+          setLoading(false)
+          return
+        }
+        sessionStorage.setItem(MARKS_ENTRY_TOKEN_KEY, data.token)
+        const serverBranch = data.manager?.branch != null ? String(data.manager.branch).trim() : ''
+        sessionStorage.setItem(MARKS_ENTRY_BRANCH_KEY, serverBranch || branch)
+        router.push('/examination/marks-entry')
+      } else {
+        if (!verifyExamCoordinatorCredentials(username.trim(), password)) {
+          setError('Invalid username or password.')
+          setLoading(false)
+          return
+        }
+        setExamCoordinatorSession()
+        router.push('/examination/exam-admin')
+      }
+    } catch {
+      setError('Network error. Please try again.')
+      setLoading(false)
     }
   }
 
