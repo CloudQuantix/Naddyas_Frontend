@@ -1,8 +1,13 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
 import styles from './WhatsAppButton.module.css'
 
 export default function WhatsAppButton() {
+  const pathname = usePathname()
+  if (pathname?.startsWith('/examination')) {
+    return null
+  }
   const phoneNumber = '7721833346'
   const message = 'Hello, I would like to know more about Swargumphan Music Institute'
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`

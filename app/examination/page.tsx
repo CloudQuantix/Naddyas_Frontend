@@ -1,93 +1,160 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import styles from './Examination.module.css'
+import { useState } from 'react'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { EXAMINATION_BRANCHES } from './branches'
+import styles from './ExaminationLogin.module.css'
 
-interface ExamInfoItem {
-  id: number
-  title: string
-  content: string
-  examDate: string | null
-  updatedAt: string | null
-}
-
-interface ExaminationData {
-  success: boolean
-  formEnabled: boolean
-  items: ExamInfoItem[]
-}
+type ExamRole = 'marks-entry' | 'exam-coordinator'
 
 export default function ExaminationPage() {
-  const [data, setData] = useState<ExaminationData | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const [role, setRole] = useState<ExamRole>('marks-entry')
+  const [branch, setBranch] = useState('')
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
+  const router = useRouter()
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const res = await fetch('/api/examination', { cache: 'no-store' })
-        const json = await res.json()
-        if (json.success) {
-          setData(json)
-        } else {
-          setError(json.error || 'Failed to load examination info')
-        }
-      } catch (e: any) {
-        setError(e?.message || 'Failed to load examination info')
-      } finally {
-        setLoading(false)
-      }
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    setError('')
+
+    if (role === 'marks-entry' && !branch) {
+      setError('Please select a branch.')
+      return
     }
-    fetchData()
-  }, [])
 
-  const formatDate = (d: string | null) => {
-    if (!d) return null
-    try {
-      const date = new Date(d)
-      return isNaN(date.getTime()) ? d : date.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
-    } catch {
-      return d
+    if (!username.trim() || !password.trim()) {
+      setError('Please enter both username and password.')
+      return
+    }
+
+    setLoading(true)
+    if (role === 'marks-entry') {
+      router.push(`/examination/marks-entry?branch=${encodeURIComponent(branch)}`)
+    } else {
+      router.push('/examination/exam-admin')
     }
   }
 
   return (
-    <main className={styles.main}>
-        <div className={styles.container}>
-          <h1 className={styles.pageTitle}>Examination</h1>
+    <main className={styles.pageWrapper}>
+      <Link href="/" className={styles.backLink}>
+        &larr; Back to Website
+      </Link>
+      <div className={styles.card}>
+        <div className={styles.header}>
+          <img
+            src="/images/swargumphan-logo.png"
+            alt="Swargumphan Sangeet Vidyalaya"
+            className={styles.logo}
+          />
+          <h1 className={styles.title}>Examination Portal</h1>
+        </div>
 
-          {loading && <p className={styles.loading}>Loading...</p>}
+        <div className={styles.roleSelector} role="tablist" aria-label="Select login role">
+          <div
+            className={`${styles.roleSlider} ${role === 'exam-coordinator' ? styles.roleSliderRight : ''}`}
+            aria-hidden="true"
+          />
+          <button
+            type="button"
+            role="tab"
+            aria-selected={role === 'marks-entry'}
+            className={`${styles.roleBtn} ${role === 'marks-entry' ? styles.roleBtnActive : ''}`}
+            onClick={() => {
+              setRole('marks-entry')
+              setError('')
+            }}
+          >
+            Marks Entry
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={role === 'exam-coordinator'}
+            className={`${styles.roleBtn} ${role === 'exam-coordinator' ? styles.roleBtnActive : ''}`}
+            onClick={() => {
+              setRole('exam-coordinator')
+              setError('')
+            }}
+          >
+            Exam Coordinator
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit} className={styles.form}>
           {error && <p className={styles.error}>{error}</p>}
 
-          {!loading && data && (
-            <section className={styles.infoSection}>
-              {(!data.items || data.items.length === 0) ? (
-                <div className={styles.infoCard}>
-                  <p className={styles.noItems}>Examination information will be updated here. Please check back later.</p>
-                </div>
-              ) : (
-                data.items.map((item) => (
-                  <div key={item.id} className={styles.infoCard}>
-                    <h2 className={styles.infoTitle}>{item.title || 'Examination'}</h2>
-                    {item.examDate && (
-                      <p className={styles.examDate}>
-                        <strong>Exam Date:</strong> {formatDate(item.examDate)}
-                      </p>
-                    )}
-                    <div className={styles.content}>
-                      {item.content ? (
-                        <div dangerouslySetInnerHTML={{ __html: item.content.replace(/\n/g, '<br />') }} />
-                      ) : null}
-                    </div>
-                    {item.updatedAt && (
-                      <p className={styles.updated}>Last updated: {new Date(item.updatedAt).toLocaleString()}</p>
-                    )}
-                  </div>
-                ))
-              )}
-            </section>
-          )}
-        </div>
-      </main>
+          <div
+            className={`${styles.branchWrapper} ${role !== 'marks-entry' ? styles.branchWrapperHidden : ''}`}
+            aria-hidden={role !== 'marks-entry'}
+          >
+            <div className={styles.field}>
+              <label htmlFor="exam-branch" className={styles.label}>
+                Branch
+              </label>
+              <select
+                id="exam-branch"
+                value={branch}
+                onChange={(e) => setBranch(e.target.value)}
+                className={styles.input}
+                disabled={loading || role !== 'marks-entry'}
+                required={role === 'marks-entry'}
+              >
+                <option value="">Select Branch</option>
+                {EXAMINATION_BRANCHES.map((b) => (
+                  <option key={b.value} value={b.value}>
+                    {b.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className={styles.field}>
+            <label htmlFor="exam-username" className={styles.label}>
+              Username
+            </label>
+            <input
+              id="exam-username"
+              type="text"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder={role === 'marks-entry' ? 'Enter Marks Entry username' : 'Enter Exam Coordinator username'}
+              className={styles.input}
+              disabled={loading}
+              required
+            />
+          </div>
+
+          <div className={styles.field}>
+            <label htmlFor="exam-password" className={styles.label}>
+              Password
+            </label>
+            <input
+              id="exam-password"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Enter password"
+              className={styles.input}
+              disabled={loading}
+              required
+            />
+          </div>
+
+          <button type="submit" className={styles.submitBtn} disabled={loading}>
+            {loading
+              ? 'Signing in...'
+              : role === 'marks-entry'
+                ? 'Login as Marks Entry'
+                : 'Login as Exam Coordinator'}
+          </button>
+        </form>
+      </div>
+    </main>
   )
 }

@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import styles from './LoginForm.module.css'
 
-export default function LoginForm() {
+export default function LoginForm({ hideLeftSection = false }: { hideLeftSection?: boolean }) {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -48,7 +48,10 @@ export default function LoginForm() {
   }
 
   return (
-    <div className={styles.loginContainer}>
+    <div
+      className={styles.loginContainer}
+      style={hideLeftSection ? { justifyContent: 'center', alignItems: 'center' } : undefined}
+    >
       {/* Floating Music Notes */}
       <div className={styles.musicNote}>♪</div>
       <div className={styles.musicNote}>♫</div>
@@ -70,17 +73,21 @@ export default function LoginForm() {
       <div className={styles.smallGuitar}>🎸</div>
       <div className={styles.smallGuitar}>🎸</div>
 
-      <div className={styles.loginLeft}>
-        <div className={styles.abstractBackground}>
-          <div className={styles.shape1}></div>
-          <div className={styles.shape2}></div>
-          <div className={styles.shape3}></div>
-          <div className={styles.shape4}></div>
-          <div className={styles.dots}></div>
+      {!hideLeftSection && (
+        <div className={styles.loginLeft}>
+          <div className={styles.abstractBackground}>
+            <div className={styles.shape1}></div>
+            <div className={styles.shape2}></div>
+            <div className={styles.shape3}></div>
+            <div className={styles.shape4}></div>
+            <div className={styles.dots}></div>
+          </div>
         </div>
-        
-      </div>
-      <div className={styles.loginRight}>
+      )}
+      <div
+        className={styles.loginRight}
+        style={hideLeftSection ? { width: '100%', minHeight: '100vh' } : undefined}
+      >
         <div className={styles.loginForm}>
           <h1 className={styles.welcomeTitle}>
             {'Welcome back'.split('').map((char, index) => (
@@ -148,15 +155,6 @@ export default function LoginForm() {
               </span>
             </button>
           </form>
-          
-          <p className={styles.signupText}>
-            Don't have an account?{' '}
-            <a href="/register" className={styles.signupLink}>Click here</a>
-          </p>
-          
-          <p className={styles.signupText} style={{ marginTop: '10px', fontSize: '12px', color: '#999' }}>
-            <strong>Note:</strong> Use your Full Name as Username and Mobile Number as Password
-          </p>
         </div>
       </div>
     </div>
