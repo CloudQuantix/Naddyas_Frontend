@@ -354,7 +354,7 @@ export default function AllStudentsPage() {
                                         cursor: 'pointer',
                                         transition: 'border-color 0.2s'
                                     }}
-                                    onFocus={(e) => e.target.style.borderColor = '#3b82f6'}
+                                    onFocus={(e) => e.target.style.borderColor = '#0284c7'}
                                     onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
                                 >
                                     <option value="all">All Branches</option>
@@ -415,7 +415,7 @@ export default function AllStudentsPage() {
                                     color: '#111827',
                                     transition: 'border-color 0.2s'
                                 }}
-                                onFocus={(e) => e.target.style.borderColor = '#3b82f6'}
+                                onFocus={(e) => e.target.style.borderColor = '#0284c7'}
                                 onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
                             />
                         </div>
@@ -445,7 +445,7 @@ export default function AllStudentsPage() {
                                 width: '40px',
                                 height: '40px',
                                 border: '4px solid #e5e7eb',
-                                borderTopColor: '#3b82f6',
+                                borderTopColor: '#0284c7',
                                 borderRadius: '50%',
                                 animation: 'spin 1s linear infinite',
                                 marginBottom: '16px'
@@ -510,15 +510,15 @@ export default function AllStudentsPage() {
                                                     {student.payment_type || '-'}
                                                 </span>
                                             </td>
-                                            <td style={{ fontWeight: '600', color: '#1e40af' }}>
+                                            <td style={{ fontWeight: '600', color: '#000000' }}>
                                                 ₹{student.total_fee?.toLocaleString() || (student.diploma_admission_year === 'Third Year' ? '12,200' : '10,200')}
                                             </td>
-                                            <td style={{ fontWeight: '600', color: '#10b981' }}>
+                                            <td style={{ fontWeight: '600', color: '#000000' }}>
                                                 ₹{student.amount_paid ? student.amount_paid.toLocaleString() : '0'}
                                             </td>
                                             <td style={{ 
                                                 fontWeight: '600', 
-                                                color: (student.remaining_fee || 10200) > 0 ? '#f59e0b' : '#10b981'
+                                                color: '#000000'
                                             }}>
                                                 ₹{((student.remaining_fee !== undefined && student.remaining_fee !== null) 
                                                     ? Math.max(0, student.remaining_fee).toLocaleString() 
@@ -678,7 +678,7 @@ export default function AllStudentsPage() {
                                 <button type="button" onClick={() => setEditingStudent(null)} style={{ padding: '10px 20px', borderRadius: '6px', border: '1px solid #d1d5db', background: 'white', cursor: 'pointer', fontWeight: 500 }}>
                                     Cancel
                                 </button>
-                                <button type="submit" style={{ padding: '10px 20px', borderRadius: '6px', border: 'none', background: '#3b82f6', color: 'white', cursor: 'pointer', fontWeight: 600 }}>
+                                <button type="submit" style={{ padding: '10px 20px', borderRadius: '6px', border: 'none', background: '#0284c7', color: 'white', cursor: 'pointer', fontWeight: 600 }}>
                                     Update
                                 </button>
                             </div>

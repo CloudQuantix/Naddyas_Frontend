@@ -1,18 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
 .container {
   padding: 20px;
   max-width: 100%;
   width: 100%;
   margin: 0 auto;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  color: #1e293b;
+  background: #f7f8fa;
 }
 
 /* Exam_Admin: left sidebar (aligned with main admin sidebar look) + main */
 .examAdminLayout {
   display: flex;
   flex-direction: row;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 0;
-  margin-top: 8px;
-  border-radius: 12px;
+  margin-top: 0;
+  min-height: 100vh;
+  border-radius: 0;
   overflow: hidden;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
 }
@@ -20,15 +27,15 @@
 .examAdminSideNav {
   flex-shrink: 0;
   width: 260px;
-  background: linear-gradient(180deg, var(--theme-maroon) 0%, var(--theme-maroon) 100%);
-  color: #fff;
+  background: #e0f2fe;
+  color: #0c4a6e;
+  border-right: 1px solid #bae6fd;
   display: flex;
   flex-direction: column;
   align-self: stretch;
-  min-height: min(520px, 70vh);
-  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.06);
+  min-height: 100vh;
   position: sticky;
-  top: 80px;
+  top: 0;
 }
 
 .examAdminSideHeader {
@@ -68,24 +75,30 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  width: 100%;
-  margin: 0;
-  padding: 12px 18px;
+  width: calc(100% - 16px);
+  margin: 2px 8px;
+  padding: 11px 14px;
   border: none;
-  border-left: 3px solid transparent;
+  border-radius: 8px;
   background: transparent;
-  color: rgba(255, 255, 255, 0.85);
+  color: #4b5563;
   font-size: 14px;
   font-weight: 500;
   font-family: inherit;
   text-align: left;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  transition: background 0.2s, color 0.2s;
 }
 
 .examAdminNavBtn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  background: #bae6fd;
+  color: #0c4a6e;
+}
+
+.examAdminNavBtnActive {
+  background: #bae6fd;
+  color: #000000;
+  font-weight: 600;
 }
 
 .examAdminNavBtnActive {
@@ -103,8 +116,11 @@
 .examAdminMain {
   flex: 1;
   min-width: 0;
-  background: #f5f5f5;
-  padding: 16px 20px 24px;
+  background: #f8fafc;
+  padding: 24px 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 @media (max-width: 900px) {
@@ -179,10 +195,12 @@
   border-radius: 8px;
   margin-bottom: 16px;
 }
+
 .error {
   background: #fee;
   color: #c00;
 }
+
 .success {
   background: #efe;
   color: #0a0;
@@ -212,7 +230,7 @@
 }
 
 .addBtn {
-  background: #800000;
+  background: #0284c7;
   color: white;
   border: none;
   padding: 10px 20px;
@@ -222,8 +240,9 @@
   cursor: pointer;
   margin-bottom: 20px;
 }
+
 .addBtn:hover {
-  background: #600000;
+  background: #0369a1;
 }
 
 .noItems {
@@ -257,16 +276,19 @@
   cursor: grab;
   transition: box-shadow 0.15s, opacity 0.15s;
 }
+
 .itemCard:active {
   cursor: grabbing;
 }
+
 .itemCardDragging {
   opacity: 0.6;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
+
 .itemCardDragOver {
-  border-color: #800000;
-  box-shadow: 0 0 0 2px rgba(128, 0, 0, 0.2);
+  border-color: #0284c7;
+  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.2);
   background: #fff8f8;
 }
 
@@ -282,15 +304,17 @@
   color: #888;
   user-select: none;
 }
+
 .dragIcon {
   font-size: 16px;
   line-height: 1;
   letter-spacing: -2px;
 }
+
 .itemOrder {
   font-size: 12px;
   font-weight: 600;
-  color: #800000;
+  color: #0284c7;
   min-width: 20px;
   text-align: center;
 }
@@ -335,6 +359,7 @@
   font-size: 13px;
   cursor: pointer;
 }
+
 .editBtn:hover {
   background: #222;
 }
@@ -348,9 +373,11 @@
   font-size: 13px;
   cursor: pointer;
 }
+
 .deleteBtn:hover:not(:disabled) {
   background: #a00;
 }
+
 .deleteBtn:disabled {
   opacity: 0.7;
   cursor: not-allowed;
@@ -372,7 +399,7 @@
 
 .toggleGroup {
   display: flex;
-  border: 2px solid #800000;
+  border: 2px solid #0284c7;
   border-radius: 8px;
   overflow: hidden;
 }
@@ -381,18 +408,21 @@
   padding: 10px 24px;
   border: none;
   background: white;
-  color: #800000;
+  color: #0284c7;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
+
 .toggleBtn:hover:not(:disabled) {
-  background: #f5e6e6;
+  background: #e0f2fe;
 }
+
 .toggleBtn.toggleBtnActive {
-  background: #800000;
+  background: #0284c7;
   color: white;
 }
+
 .toggleBtn:disabled {
   opacity: 0.7;
   cursor: not-allowed;
@@ -459,7 +489,7 @@
 .field input:focus,
 .field textarea:focus {
   outline: none;
-  border-color: #800000;
+  border-color: #0284c7;
 }
 
 .modalActions {
@@ -479,12 +509,13 @@
   font-weight: 500;
   cursor: pointer;
 }
+
 .cancelBtn:hover {
   background: #ddd;
 }
 
 .submitBtn {
-  background: #800000;
+  background: #0284c7;
   color: white;
   border: none;
   padding: 10px 20px;
@@ -493,9 +524,11 @@
   font-weight: 600;
   cursor: pointer;
 }
+
 .submitBtn:hover:not(:disabled) {
-  background: #600000;
+  background: #0369a1;
 }
+
 .submitBtn:disabled {
   opacity: 0.7;
   cursor: not-allowed;
@@ -554,7 +587,7 @@
 .statsSummaryValue {
   font-size: 26px;
   font-weight: 700;
-  color: #800000;
+  color: #0284c7;
   line-height: 1.2;
 }
 
@@ -567,40 +600,54 @@
 
 .statsTableWrap {
   overflow-x: auto;
-  border-radius: 8px;
-  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
 }
 
 .statsTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 14.5px;
 }
 
 .statsTable th,
 .statsTable td {
-  border-bottom: 1px solid #e8e8e8;
-  padding: 10px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  padding: 13px 16px;
   text-align: left;
 }
 
 .statsTable thead th {
-  background: #f0f0f0;
-  font-weight: 600;
-  color: #333;
+  background: #e0f2fe;
+  font-weight: 700;
+  color: #0c4a6e;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid #bae6fd;
+}
+
+.statsTable tbody tr {
+  transition: background 0.15s ease;
 }
 
 .statsTable tbody tr:nth-child(even) {
-  background: #fafafa;
+  background: #f8fafc;
+}
+
+.statsTable tbody tr:hover {
+  background: #f0f9ff;
 }
 
 .statsTable tfoot td {
   font-weight: 700;
-  background: #f5e6e6;
-  color: #333;
+  background: #f0f9ff;
+  color: #0c4a6e;
   border-bottom: none;
 }
 
 .statsTableFoot td {
-  border-top: 2px solid #800000;
+  border-top: 2px solid #0284c7;
 }

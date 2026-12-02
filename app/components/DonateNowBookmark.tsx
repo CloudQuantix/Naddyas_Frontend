@@ -6,7 +6,7 @@ import styles from './DonateNowBookmark.module.css'
 
 export default function RightSideBookmarks() {
   const pathname = usePathname()
-  if (pathname?.startsWith('/examination')) {
+  if (pathname?.startsWith('/examination') || pathname?.startsWith('/admin')) {
     return null
   }
   return (

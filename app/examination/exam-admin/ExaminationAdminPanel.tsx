@@ -124,7 +124,7 @@ interface MusicPreferenceStatsPayload {
 }
 
 /** Same UI as the former admin Examination page, without AdminLayout. */
-export default function ExaminationAdminPanel() {
+export default function ExaminationAdminPanel({ onLogout }: { onLogout?: () => void }) {
   const detailLabel = (detailMap?: Record<string, number>) => {
     const entries = Object.entries(detailMap || {})
       .filter(([, count]) => Number(count) > 0)
@@ -704,26 +704,57 @@ export default function ExaminationAdminPanel() {
   }
 
   return (
-    <div className={styles.container}>
-      <div className={styles.header}>
-        <h1>Examination</h1>
-        <p>
-          Use the menu on the left: <strong>Student form</strong> for branch-wise students and exam-form counts;{' '}
-          <strong>Exam notice</strong> for public notice content only.
-        </p>
-      </div>
-
+    <div className={styles.container} style={{ padding: 0, maxWidth: '100%', width: '100%' }}>
+      <header
+        style={{
+          position: 'sticky',
+          top: 0,
+          zIndex: 100,
+          width: '100%',
+          background: '#e0f2fe',
+          borderBottom: '1px solid #bae6fd',
+          padding: '10px 24px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          boxSizing: 'border-box',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <img
+            src="/images/swargumphan-logo.png"
+            alt="Swargumphan Sangeet Vidyalaya"
+            style={{ height: '48px', width: 'auto', objectFit: 'contain' }}
+          />
+          <span
+            style={{
+              fontSize: '1.15rem',
+              fontWeight: 700,
+              color: '#0c4a6e',
+              letterSpacing: '-0.01em',
+            }}
+          >
+            Swargumphan Sangeet Vidyalaya
+          </span>
+        </div>
+        <span
+          style={{
+            fontSize: '0.9rem',
+            fontWeight: 700,
+            color: '#0c4a6e',
+            background: '#bae6fd',
+            padding: '6px 14px',
+            borderRadius: '999px',
+          }}
+        >
+          Admin
+        </span>
+      </header>
       {error && <p className={styles.error}>{error}</p>}
       {message && <p className={styles.success}>{message}</p>}
 
       <div className={styles.examAdminLayout}>
         <aside className={styles.examAdminSideNav} aria-label="Exam admin sections">
-          <div className={styles.examAdminSideHeader}>
-            <div className={styles.examAdminSideBrand}>
-              <h2>Exam_Admin</h2>
-              <p>Examination</p>
-            </div>
-          </div>
           <ul className={styles.examAdminNavList}>
             <li>
               <button
@@ -796,26 +827,32 @@ export default function ExaminationAdminPanel() {
               </button>
             </li>
           </ul>
+          {onLogout && (
+            <div style={{ padding: '16px', borderTop: '1px solid #e5e7eb' }}>
+              <button
+                type="button"
+                onClick={onLogout}
+                style={{
+                  width: '100%',
+                  padding: '10px 14px',
+                  borderRadius: '8px',
+                  border: '1px solid #e5e7eb',
+                  background: '#f9fafb',
+                  color: '#374151',
+                  fontWeight: 600,
+                  fontSize: '0.9rem',
+                  cursor: 'pointer',
+                }}
+              >
+                Sign out
+              </button>
+            </div>
+          )}
         </aside>
 
         <div className={styles.examAdminMain}>
           {activePanel === 'studentForm' && (
             <section className={styles.section}>
-              <div className={styles.statsSectionHead}>
-                <h2 className={styles.sectionTitle}>Student form — details by branch</h2>
-                <button
-                  type="button"
-                  className={styles.statsRefreshBtn}
-                  onClick={() => fetchStudentStats()}
-                  disabled={statsLoading}
-                >
-                  {statsLoading ? 'Refreshing…' : 'Refresh counts'}
-                </button>
-              </div>
-              <p className={styles.sectionDesc}>
-                Admitted students grouped by branch. <strong>Exam form filled</strong> is how many submitted the online exam
-                registration (linked by admission id). <strong>Remaining</strong> have not submitted yet.
-              </p>
               {statsLoading && !statsTotals && <p className={styles.loading}>Loading statistics…</p>}
               {statsError && <p className={styles.error}>{statsError}</p>}
               {!statsLoading && statsTotals && (

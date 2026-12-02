@@ -335,7 +335,7 @@ export default function AdminDashboardPage() {
                 >
                     <div style={{ padding: '50px', textAlign: 'center', maxWidth: '800px', margin: '0 auto' }}>
                         <div style={{ fontSize: '48px', marginBottom: '20px' }}>⚠️</div>
-                        <div style={{ fontSize: '24px', color: '#ef4444', marginBottom: '10px', fontWeight: 'bold' }}>
+                        <div style={{ fontSize: '24px', color: '#0284c7', marginBottom: '10px', fontWeight: 'bold' }}>
                             Failed to load dashboard data
                         </div>
                         <div style={{ color: '#6b7280', marginBottom: '30px', fontSize: '16px' }}>
@@ -370,7 +370,7 @@ export default function AdminDashboardPage() {
                                 }} 
                                 style={{
                                     padding: '12px 24px',
-                                    background: '#3b82f6',
+                                    background: '#0369a1',
                                     color: 'white',
                                     border: 'none',
                                     borderRadius: '5px',
@@ -400,7 +400,7 @@ export default function AdminDashboardPage() {
                                 onClick={handleLogout} 
                                 style={{
                                     padding: '12px 24px',
-                                    background: '#ef4444',
+                                    background: '#0284c7',
                                     color: 'white',
                                     border: 'none',
                                     borderRadius: '5px',
@@ -487,7 +487,7 @@ export default function AdminDashboardPage() {
                             }} 
                             style={{
                                 padding: '12px 24px',
-                                background: '#3b82f6',
+                                background: '#0369a1',
                                 color: 'white',
                                 border: 'none',
                                 borderRadius: '5px',
@@ -589,20 +589,20 @@ export default function AdminDashboardPage() {
                                                 </div>
                                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                                     <span style={{ color: '#6b7280', fontSize: '14px' }}>Total Expected:</span>
-                                                    <strong style={{ color: '#3b82f6', fontSize: '18px' }}>₹{totalExpected.toLocaleString()}</strong>
+                                                    <strong style={{ color: '#000000', fontSize: '18px' }}>₹{totalExpected.toLocaleString()}</strong>
                                                 </div>
                                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                                     <span style={{ color: '#6b7280', fontSize: '14px' }}>Paid Fees:</span>
-                                                    <strong style={{ color: '#10b981', fontSize: '18px' }}>₹{branch.total_fees.toLocaleString()}</strong>
+                                                    <strong style={{ color: '#000000', fontSize: '18px' }}>₹{branch.total_fees.toLocaleString()}</strong>
                                                 </div>
                                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                                     <span style={{ color: '#6b7280', fontSize: '14px' }}>Remaining:</span>
-                                                    <strong style={{ color: '#f59e0b', fontSize: '18px' }}>₹{Math.max(0, remaining).toLocaleString()}</strong>
+                                                    <strong style={{ color: '#000000', fontSize: '18px' }}>₹{Math.max(0, remaining).toLocaleString()}</strong>
                                                 </div>
                                                 {branch.students_with_remaining_fee !== undefined && (
                                                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '4px', paddingTop: '8px', borderTop: '1px solid #e5e7eb' }}>
                                                         <span style={{ color: '#6b7280', fontSize: '13px' }}>Pending Students:</span>
-                                                        <strong style={{ color: '#ef4444', fontSize: '16px' }}>{branch.students_with_remaining_fee}</strong>
+                                                        <strong style={{ color: '#0284c7', fontSize: '16px' }}>{branch.students_with_remaining_fee}</strong>
                                                     </div>
                                                 )}
                                             </div>
@@ -626,7 +626,7 @@ export default function AdminDashboardPage() {
                                     <div style={{ marginBottom: '30px' }}>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
                                             <span style={{ fontWeight: '600', color: '#111827' }}>Overall Collection Progress</span>
-                                            <span style={{ fontWeight: '600', color: '#10b981' }}>
+                                            <span style={{ fontWeight: '600', color: '#0ea5e9' }}>
                                                 {((dashboardStats.totalFees / (dashboardStats.totalExpectedFee || dashboardStats.totalStudents * 10000 || 1)) * 100).toFixed(1)}%
                                             </span>
                                         </div>
@@ -641,7 +641,7 @@ export default function AdminDashboardPage() {
                                             <div style={{
                                                 width: `${(dashboardStats.totalFees / (dashboardStats.totalExpectedFee || dashboardStats.totalStudents * 10000 || 1)) * 100}%`,
                                                 height: '100%',
-                                                background: 'linear-gradient(90deg, #10b981 0%, #059669 100%)',
+                                                background: 'linear-gradient(90deg, #0ea5e9 0%, #0284c7 100%)',
                                                 transition: 'width 1s ease-in-out',
                                                 display: 'flex',
                                                 alignItems: 'center',
@@ -720,36 +720,27 @@ export default function AdminDashboardPage() {
                                     <p>Distribution of students across diploma years</p>
                                 </div>
                                 <div className={layoutStyles.sectionBody}>
-                                    <div className={layoutStyles.statsGrid}>
-                                        {dashboardStats.classWiseStats.map((classData, index) => {
-                                            const colors = {
-                                                'First Year': { bg: '#dbeafe', text: '#1e40af', icon: '1️⃣' },
-                                                'Second Year': { bg: '#d1fae5', text: '#065f46', icon: '2️⃣' },
-                                                'Third Year': { bg: '#fed7aa', text: '#92400e', icon: '3️⃣' },
-                                                'Not Specified': { bg: '#e5e7eb', text: '#374151', icon: '❓' }
-                                            }
-                                            const style = colors[classData.year as keyof typeof colors] || colors['Not Specified']
-                                            
-                                            return (
-                                                <div key={index} className={layoutStyles.statCard} style={{ 
-                                                    background: style.bg,
-                                                    border: `2px solid ${style.text}20`
-                                                }}>
-                                                    <div className={layoutStyles.statContent}>
-                                                        <h3 style={{ color: style.text, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                                            <span style={{ fontSize: '24px' }}>{style.icon}</span>
-                                                            {classData.year}
-                                                        </h3>
-                                                        <div className={layoutStyles.statValue} style={{ color: style.text }}>
-                                                            {classData.count}
-                                                        </div>
-                                                        <p className={layoutStyles.statSubtext} style={{ color: style.text }}>
-                                                            {((classData.count / dashboardStats.totalStudents) * 100).toFixed(1)}% of total students
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                            )
-                                        })}
+                                    <div style={{ overflowX: 'auto', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                                        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '14.5px', background: '#ffffff' }}>
+                                            <thead>
+                                                <tr style={{ background: '#e0f2fe', color: '#0c4a6e', textAlign: 'left' }}>
+                                                    <th style={{ padding: '12px 16px', fontWeight: 700, borderBottom: '1px solid #bae6fd' }}>Diploma Year</th>
+                                                    <th style={{ padding: '12px 16px', fontWeight: 700, borderBottom: '1px solid #bae6fd' }}>Students</th>
+                                                    <th style={{ padding: '12px 16px', fontWeight: 700, borderBottom: '1px solid #bae6fd' }}>% of Total</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {dashboardStats.classWiseStats.map((classData, index) => (
+                                                    <tr key={index} style={{ borderBottom: '1px solid #f1f5f9', background: index % 2 === 1 ? '#f8fafc' : '#ffffff' }}>
+                                                        <td style={{ padding: '12px 16px', fontWeight: 600, color: '#0f172a' }}>{classData.year}</td>
+                                                        <td style={{ padding: '12px 16px', color: '#0369a1', fontWeight: 700 }}>{classData.count}</td>
+                                                        <td style={{ padding: '12px 16px', color: '#475569' }}>
+                                                            {((classData.count / dashboardStats.totalStudents) * 100).toFixed(1)}%
+                                                        </td>
+                                                    </tr>
+                                                ))}
+                                            </tbody>
+                                        </table>
                                     </div>
                                 </div>
                             </div>
@@ -844,11 +835,11 @@ export default function AdminDashboardPage() {
                                             </div>
                                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                                 <span style={{ color: '#6b7280', fontSize: '14px' }}>Pending Fees:</span>
-                                                <strong style={{ color: '#f59e0b', fontSize: '18px' }}>₹{branch.pendingFees.toLocaleString()}</strong>
+                                                <strong style={{ color: '#38bdf8', fontSize: '18px' }}>₹{branch.pendingFees.toLocaleString()}</strong>
                                             </div>
                                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                                 <span style={{ color: '#6b7280', fontSize: '14px' }}>Expenses:</span>
-                                                <strong style={{ color: '#ef4444', fontSize: '18px' }}>₹{branch.pendingExpenses.toLocaleString()}</strong>
+                                                <strong style={{ color: '#0284c7', fontSize: '18px' }}>₹{branch.pendingExpenses.toLocaleString()}</strong>
                                             </div>
                                         </div>
                                     </div>
@@ -985,7 +976,7 @@ export default function AdminDashboardPage() {
                                                     <div style={{
                                                         height: '100%',
                                                         width: `${student.progress}%`,
-                                                        background: '#3b82f6',
+                                                        background: '#0369a1',
                                                         borderRadius: '4px',
                                                         transition: 'width 0.3s'
                                                     }}></div>

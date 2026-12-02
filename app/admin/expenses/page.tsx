@@ -732,13 +732,7 @@ export default function ExpensesPage() {
 
     return (
         <AdminLayout title="Expense Bills Management">
-            <div className={styles.expensesContainer}>
-                <div className={styles.headerSection}>
-                    <div>
-                        <h2>Track and manage all your business expenses</h2>
-                        <p>Professional Data Center Services</p>
-                    </div>
-                </div>
+            <div className={styles.expensesContainer} style={{ color: '#000000' }}>
 
                 <div className={styles.summaryCards}>
                     <div className={styles.summaryCard}>
@@ -752,18 +746,16 @@ export default function ExpensesPage() {
                     <div className={styles.summaryCard}>
                         <div className={styles.cardContent}>
                             <div className={styles.cardLabel}>Paid Amount</div>
-                            <div className={`${styles.cardAmount} ${styles.paid}`}>₹{paid.toFixed(2)}</div>
+                            <div className={`${styles.cardAmount} ${styles.paid}`} style={{ color: '#000000' }}>₹{paid.toFixed(2)}</div>
                             <div className={styles.cardSubtext}>{paidCount} paid bills</div>
-                            <div className={styles.cardIcon}>✓</div>
                         </div>
                     </div>
 
                     <div className={styles.summaryCard}>
                         <div className={styles.cardContent}>
                             <div className={styles.cardLabel}>Pending Amount</div>
-                            <div className={`${styles.cardAmount} ${styles.pending}`}>₹{pending.toFixed(2)}</div>
+                            <div className={`${styles.cardAmount} ${styles.pending}`} style={{ color: '#000000' }}>₹{pending.toFixed(2)}</div>
                             <div className={styles.cardSubtext}>{pendingCount} pending bills</div>
-                            <div className={styles.cardIcon}>⏰</div>
                         </div>
                     </div>
                 </div>
@@ -938,14 +930,14 @@ export default function ExpensesPage() {
                                                                         onClick={() => handleView(expense)}
                                                                         title="View"
                                                                     >
-                                                                        👁️
+                                                                        View
                                                                     </button>
                                                                     <button 
                                                                         className={styles.actionBtn}
                                                                         onClick={() => handleDownload(expense)}
                                                                         title="Download Image"
                                                                     >
-                                                                        ⬇️
+                                                                        Download
                                                                     </button>
                                                                 </>
                                                             )}
@@ -954,21 +946,21 @@ export default function ExpensesPage() {
                                                                 onClick={() => generateExpenseVoucherPDF(expense)}
                                                                 title="Download Voucher PDF"
                                                             >
-                                                                📄
+                                                                PDF
                                                             </button>
                                                             <button 
                                                                 className={styles.actionBtn}
                                                                 onClick={() => handleEdit(expense)}
                                                                 title="Edit"
                                                             >
-                                                                ✏️
+                                                                Edit
                                                             </button>
                                                             <button 
                                                                 className={styles.actionBtn}
                                                                 onClick={() => handleDelete(expense.id)}
                                                                 title="Delete"
                                                             >
-                                                                🗑️
+                                                                Delete
                                                             </button>
                                                         </div>
                                                     </td>

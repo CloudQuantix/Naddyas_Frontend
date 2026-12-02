@@ -64,13 +64,7 @@ export default function ExamCoordinatorPage() {
   return (
     <main className={examStyles.main}>
       <div className={`${examStyles.container} ${styles.fullWidthContainer}`}>
-        <div className={styles.toolbar}>
-          <Link href="/examination">← Notice</Link>
-          <button type="button" className={styles.logoutBtn} onClick={handleLogout}>
-            Sign out
-          </button>
-        </div>
-        <ExaminationAdminPanel />
+        <ExaminationAdminPanel onLogout={handleLogout} />
       </div>
     </main>
   )

@@ -6,7 +6,7 @@
 .header {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: stretch;
     margin-bottom: 30px;
     padding-bottom: 20px;
     border-bottom: 2px solid #e0e0e0;
@@ -21,7 +21,7 @@
 
 .addButton {
     padding: 12px 24px;
-    background: #4CAF50;
+    background: #0284c7;
     color: white;
     border: none;
     border-radius: 8px;
@@ -32,7 +32,7 @@
 }
 
 .addButton:hover {
-    background: #45a049;
+    background: #0369a1;
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
 }
@@ -60,6 +60,10 @@
 }
 
 .managerCard {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
     background: white;
     border: 1px solid #e0e0e0;
     border-radius: 12px;
@@ -75,7 +79,7 @@
 .managerHeader {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: stretch;
     margin-bottom: 16px;
     padding-bottom: 16px;
     border-bottom: 1px solid #f0f0f0;
@@ -90,7 +94,7 @@
 
 .branchBadge {
     padding: 6px 12px;
-    background: #667eea;
+    background: #0ea5e9;
     color: white;
     border-radius: 6px;
     font-size: 12px;
@@ -114,7 +118,7 @@
 .deleteButton {
     width: 100%;
     padding: 10px;
-    background: #f44336;
+    background: #0284c7;
     color: white;
     border: none;
     border-radius: 6px;
@@ -125,7 +129,7 @@
 }
 
 .deleteButton:hover {
-    background: #da190b;
+    background: #0369a1;
 }
 
 /* Modal Styles */
@@ -189,7 +193,7 @@
 .formGroup input:focus,
 .formGroup select:focus {
     outline: none;
-    border-color: #667eea;
+    border-color: #0ea5e9;
     box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
 }
 
@@ -220,12 +224,12 @@
 }
 
 .formActions button[type="submit"] {
-    background: #4CAF50;
+    background: #0284c7;
     color: white;
 }
 
 .formActions button[type="submit"]:hover:not(:disabled) {
-    background: #45a049;
+    background: #0369a1;
 }
 
 .formActions button:disabled {
@@ -240,7 +244,7 @@
 
     .header {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
         gap: 16px;
     }
 

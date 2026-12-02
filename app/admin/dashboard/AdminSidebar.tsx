@@ -60,21 +60,6 @@ export default function AdminSidebar() {
 
     return (
         <div className={`${styles.sidebar} ${!isMenuOpen ? styles.collapsed : ''}`}>
-            <div className={styles.sidebarHeader}>
-                <div className={styles.logo}>
-                    <img src="/Logo.png" alt="Logo" className={styles.logoIcon} />
-                    <div className={styles.logoText}>
-                        <h2>Swargumphan</h2>
-                        <p>Music Institute</p>
-                    </div>
-                </div>
-                <button
-                    className={styles.toggleBtn}
-                    onClick={handleToggle}
-                >
-                    {isMenuOpen ? '◄' : '►'}
-                </button>
-            </div>
 
             <nav className={styles.nav}>
                 <ul className={styles.navList}>
@@ -198,15 +183,6 @@ export default function AdminSidebar() {
             </nav>
 
             <div className={styles.sidebarFooter}>
-                <div className={styles.userProfile}>
-                    <div className={styles.userAvatar}>A</div>
-                    {isMenuOpen && (
-                        <div className={styles.userInfo}>
-                            <div className={styles.userName}>Welcome, Admin</div>
-                            <div className={styles.userRole}>System Administrator</div>
-                        </div>
-                    )}
-                </div>
                 <button onClick={handleLogout} className={styles.logoutBtn}>
                     {isMenuOpen ? 'Logout' : '🚪'}
                 </button>

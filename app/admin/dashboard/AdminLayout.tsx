@@ -18,13 +18,50 @@ function AdminLayoutContent({ children, title = 'Dashboard', headerActions }: Ad
         <div className={styles.adminLayout}>
             <AdminSidebar />
             <div className={`${styles.mainContent} ${isCollapsed ? styles.sidebarCollapsed : ''}`}>
-                <header className={styles.adminHeader}>
-                    <div className={styles.headerLeft}>
-                        <h1 className={styles.headerTitle}>{title}</h1>
+                <header
+                    style={{
+                        position: 'sticky',
+                        top: 0,
+                        zIndex: 100,
+                        width: '100%',
+                        background: '#e0f2fe',
+                        borderBottom: '1px solid #bae6fd',
+                        padding: '10px 24px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        boxSizing: 'border-box',
+                    }}
+                >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                        <img
+                            src="/images/swargumphan-logo.png"
+                            alt="Swargumphan Sangeet Vidyalaya"
+                            style={{ height: '48px', width: 'auto', objectFit: 'contain' }}
+                        />
+                        <span
+                            style={{
+                                fontSize: '1.15rem',
+                                fontWeight: 700,
+                                color: '#0c4a6e',
+                                letterSpacing: '-0.01em',
+                            }}
+                        >
+                            Swargumphan Sangeet Vidyalaya
+                        </span>
                     </div>
-                    <div className={styles.headerRight}>
-                        {headerActions}
-                    </div>
+                    <span
+                        style={{
+                            fontSize: '0.9rem',
+                            fontWeight: 700,
+                            color: '#0c4a6e',
+                            background: '#bae6fd',
+                            padding: '6px 14px',
+                            borderRadius: '999px',
+                        }}
+                    >
+                        Admin
+                    </span>
                 </header>
                 <div className={styles.contentArea}>
                     {children}

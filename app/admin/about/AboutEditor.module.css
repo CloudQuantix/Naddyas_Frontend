@@ -24,7 +24,7 @@
   padding: 0.75rem 1rem;
   background: linear-gradient(90deg, rgba(193, 39, 39, 0.08), rgba(193, 39, 39, 0.02));
   border-radius: 10px;
-  border-left: 4px solid var(--theme-maroon);
+  border-left: 4px solid #0284c7;
   font-size: 0.9rem;
   color: #45455a;
 }
@@ -70,7 +70,7 @@
 }
 
 .saveBtn {
-  background: linear-gradient(135deg, var(--theme-maroon) 0%, var(--theme-maroon-dark) 100%);
+  background: linear-gradient(135deg, #0284c7 0%, var(--theme-maroon-dark) 100%);
   color: #fff;
   border: none;
   padding: 12px 28px;
@@ -94,8 +94,8 @@
 
 .previewBtn {
   background: #fff;
-  color: var(--theme-maroon);
-  border: 2px solid var(--theme-maroon);
+  color: #0284c7;
+  border: 2px solid #0284c7;
   padding: 10px 22px;
   font-size: 0.95rem;
   font-weight: 600;

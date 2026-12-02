@@ -5,7 +5,7 @@ import styles from './WhatsAppButton.module.css'
 
 export default function WhatsAppButton() {
   const pathname = usePathname()
-  if (pathname?.startsWith('/examination')) {
+  if (pathname?.startsWith('/examination') || pathname?.startsWith('/admin')) {
     return null
   }
   const phoneNumber = '7721833346'

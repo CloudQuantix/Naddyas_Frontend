@@ -220,7 +220,6 @@ export default function Header({ transparent = false }: { transparent?: boolean 
 
                   <Link href="/" className={styles.navLink} onClick={() => setIsMenuOpen(false)}>Home</Link>
                   <Link href="/donation" className={styles.navLink} onClick={() => setIsMenuOpen(false)}>Donation</Link>
-                  <Link href="/examination" className={styles.navLink} onClick={() => setIsMenuOpen(false)}>Examination</Link>
                   <Link href="/gallery" className={styles.navLink} onClick={() => setIsMenuOpen(false)}>Gallery</Link>
                   <Link href="/about" className={styles.navLink} onClick={() => setIsMenuOpen(false)}>About</Link>
                 </>

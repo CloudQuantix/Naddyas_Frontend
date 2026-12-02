@@ -20,7 +20,7 @@
 
 .refreshBtn {
     padding: 10px 20px;
-    background: #800000;
+    background: #0284c7;
     color: white;
     border: none;
     border-radius: 6px;
@@ -59,17 +59,7 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-.statIcon {
-    font-size: 48px;
-    width: 80px;
-    height: 80px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, #800000 0%, #990000 100%);
-    border-radius: 12px;
-    flex-shrink: 0;
-}
+.statIcon { display: none; }
 
 .statContent {
     flex: 1;
@@ -101,8 +91,8 @@
 
 .searchInput:focus {
     outline: none;
-    border-color: #800000;
-    box-shadow: 0 0 0 3px rgba(128, 0, 0, 0.1);
+    border-color: #0284c7;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
 }
 
 .dateInput {
@@ -114,8 +104,8 @@
 
 .dateInput:focus {
     outline: none;
-    border-color: #800000;
-    box-shadow: 0 0 0 3px rgba(128, 0, 0, 0.1);
+    border-color: #0284c7;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
 }
 
 .clearFilterBtn {
@@ -137,8 +127,14 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
-    min-width: 220px;
-    flex: 1;
+    min-width: 0;
+    width: 100%;
+}
+
+.filterGroup input,
+.filterGroup select {
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .filterLabel {
@@ -148,11 +144,11 @@
 }
 
 .filtersRow {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
     gap: 16px;
-    align-items: flex-end;
-    margin-bottom: 12px;
+    align-items: end;
+    margin-bottom: 16px;
 }
 
 .filtersActions {
@@ -169,25 +165,29 @@
     background: white;
     border-radius: 12px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
+    overflow-x: auto;
     margin-bottom: 30px;
+    width: 100%;
 }
 
 .table {
     width: 100%;
+    min-width: 960px;
     border-collapse: collapse;
+    table-layout: auto;
 }
 
 .table thead {
-    background: #800000;
+    background: #0284c7;
     color: white;
 }
 
 .table th {
-    padding: 16px;
+    padding: 14px 16px;
     text-align: left;
     font-weight: 600;
-    font-size: 14px;
+    font-size: 13.5px;
+    white-space: nowrap;
 }
 
 .table tbody tr {
@@ -200,14 +200,14 @@
 }
 
 .table td {
-    padding: 16px;
+    padding: 14px 16px;
     font-size: 14px;
     color: #374151;
 }
 
 .receiptNo {
     font-weight: 600;
-    color: #800000;
+    color: #0284c7;
     font-family: 'Courier New', monospace;
 }
 
@@ -228,7 +228,7 @@
 
 .amount {
     font-weight: 600;
-    color: #10b981;
+    color: #0ea5e9;
     font-size: 16px;
 }
 
@@ -250,7 +250,7 @@
 }
 
 .totalAmount {
-    color: #10b981;
+    color: #0ea5e9;
     font-size: 18px;
 }
 
@@ -316,7 +316,7 @@
 
 .bar {
     width: 100%;
-    background: linear-gradient(180deg, #800000 0%, #990000 100%);
+    background: linear-gradient(180deg, #0284c7 0%, #990000 100%);
     border-radius: 8px 8px 0 0;
     position: relative;
     display: flex;
@@ -328,17 +328,17 @@
 }
 
 .barHighest {
-    background: linear-gradient(180deg, #dc2626 0%, #ef4444 100%) !important;
+    background: linear-gradient(180deg, #075985 0%, #0369a1 100%) !important;
     box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
 }
 
 .barLowest {
-    background: linear-gradient(180deg, #2563eb 0%, #3b82f6 100%) !important;
+    background: linear-gradient(180deg, #0284c7 0%, #3b82f6 100%) !important;
     box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
 }
 
 .barMid {
-    background: linear-gradient(180deg, #10b981 0%, #34d399 100%) !important;
+    background: linear-gradient(180deg, #0ea5e9 0%, #34d399 100%) !important;
     box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
 }
 
@@ -398,7 +398,7 @@
 }
 
 .donorCard:hover {
-    border-color: #800000;
+    border-color: #0284c7;
     transform: translateY(-2px);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
@@ -406,7 +406,7 @@
 .donorRank {
     width: 50px;
     height: 50px;
-    background: linear-gradient(135deg, #800000 0%, #990000 100%);
+    background: linear-gradient(135deg, #0284c7 0%, #990000 100%);
     color: white;
     border-radius: 50%;
     display: flex;
@@ -436,7 +436,7 @@
 
 .deleteButton {
     padding: 6px 12px;
-    background-color: #dc2626;
+    background-color: #075985;
     color: white;
     border: none;
     border-radius: 6px;
@@ -467,7 +467,7 @@
 
 .pdfButton {
     padding: 6px 12px;
-    background-color: #10b981;
+    background-color: #0ea5e9;
     color: white;
     border: none;
     border-radius: 6px;
@@ -481,7 +481,7 @@
 }
 
 .pdfButton:hover {
-    background-color: #059669;
+    background-color: #0284c7;
     transform: translateY(-1px);
     box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3);
 }
@@ -492,7 +492,7 @@
 
 .editButton {
     padding: 6px 12px;
-    background-color: #2563eb;
+    background-color: #0284c7;
     color: white;
     border: none;
     border-radius: 6px;
@@ -506,7 +506,7 @@
 }
 
 .editButton:hover {
-    background-color: #1d4ed8;
+    background-color: #0369a1;
     transform: translateY(-1px);
     box-shadow: 0 2px 4px rgba(37, 99, 235, 0.3);
 }
@@ -612,8 +612,8 @@
 .input:focus,
 .textarea:focus {
     outline: none;
-    border-color: #800000;
-    box-shadow: 0 0 0 3px rgba(128, 0, 0, 0.1);
+    border-color: #0284c7;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
 }
 
 .input:disabled {
@@ -638,7 +638,7 @@
 
 .saveButton {
     padding: 10px 20px;
-    background-color: #800000;
+    background-color: #0284c7;
     color: white;
     border: none;
     border-radius: 6px;
