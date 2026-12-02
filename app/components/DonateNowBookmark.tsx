@@ -1,9 +1,14 @@
 'use client'
 
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import styles from './DonateNowBookmark.module.css'
 
 export default function RightSideBookmarks() {
+  const pathname = usePathname()
+  if (pathname?.startsWith('/examination')) {
+    return null
+  }
   return (
     <div className={styles.bookmarkContainer}>
       <Link href="/register" className={`${styles.bookmark} ${styles.admissionBookmark}`}>

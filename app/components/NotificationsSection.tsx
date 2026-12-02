@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import Link from 'next/link'
 import styles from './NotificationsSection.module.css'
 
 interface NotificationItem {
@@ -82,11 +81,6 @@ export default function NotificationsSection() {
                 <p className={styles.emptyState}>No event notifications at the moment.</p>
               )}
             </div>
-            <div className={styles.cardFooter}>
-              <Link href="/gallery" className={styles.actionLink}>
-                View Past Events &rarr;
-              </Link>
-            </div>
           </div>
 
           {/* Right Side: Exam Notice */}
@@ -119,11 +113,6 @@ export default function NotificationsSection() {
               ) : (
                 <p className={styles.emptyState}>No exam notifications at the moment.</p>
               )}
-            </div>
-            <div className={styles.cardFooter}>
-              <Link href="/examination" className={styles.actionLink}>
-                Go to Examination &rarr;
-              </Link>
             </div>
           </div>
         </div>
