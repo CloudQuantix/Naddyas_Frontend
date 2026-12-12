@@ -29,9 +29,6 @@ export default function HeroVideo() {
           <Link href="/register" className={styles.registerButton}>
             Find Your Course <span className={styles.buttonArrow}>→</span>
           </Link>
-          <a href="#courses" className={styles.exploreButton}>
-            Explore Programs
-          </a>
         </div>
       </div>
     </section>

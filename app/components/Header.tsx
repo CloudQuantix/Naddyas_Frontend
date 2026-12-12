@@ -148,6 +148,10 @@ export default function Header({ transparent = false }: { transparent?: boolean 
                 </>
               ) : (
                 <>
+                  <Link href="/" className={styles.navLink} onClick={() => setIsMenuOpen(false)}>Home</Link>
+                  <Link href="/donation" className={styles.navLink} onClick={() => setIsMenuOpen(false)}>Donation</Link>
+                  <Link href="/gallery" className={styles.navLink} onClick={() => setIsMenuOpen(false)}>Gallery</Link>
+
                   {/* Courses Mega Menu Trigger */}
                   <div className={styles.coursesDropdownContainer}>
                     <button
@@ -218,9 +222,6 @@ export default function Header({ transparent = false }: { transparent?: boolean 
                     )}
                   </div>
 
-                  <Link href="/" className={styles.navLink} onClick={() => setIsMenuOpen(false)}>Home</Link>
-                  <Link href="/donation" className={styles.navLink} onClick={() => setIsMenuOpen(false)}>Donation</Link>
-                  <Link href="/gallery" className={styles.navLink} onClick={() => setIsMenuOpen(false)}>Gallery</Link>
                   <Link href="/about" className={styles.navLink} onClick={() => setIsMenuOpen(false)}>About</Link>
                 </>
               )}
@@ -228,7 +229,6 @@ export default function Header({ transparent = false }: { transparent?: boolean 
               {/* Action buttons inside mobile drawer */}
               <div className={styles.actionButtonsMobile}>
                 <Link href="/student/login" className={styles.loginBtn} onClick={() => setIsMenuOpen(false)}>Login</Link>
-                <Link href="/trial" className={styles.onlineCoursesBtn} onClick={() => setIsMenuOpen(false)}>Book a Free Trial</Link>
                 <Link href="/register" className={styles.admissionBtn} onClick={() => setIsMenuOpen(false)}>Admission Now</Link>
               </div>
             </nav>
@@ -236,7 +236,6 @@ export default function Header({ transparent = false }: { transparent?: boolean 
             {/* Action buttons on desktop (aligned right on same line) */}
             <div className={styles.actionButtonsDesktop}>
               <Link href="/student/login" className={styles.loginBtn}>Login</Link>
-              <Link href="/trial" className={styles.trialNavBtn}>Book a Free Trial</Link>
               <Link href="/register" className={styles.admissionBtn}>Admission Now</Link>
             </div>
 

@@ -53,11 +53,26 @@ function formatReceiptDate(dateString?: string | null): string {
     return `${dd}-${mm}-${yy}`
 }
 
+const getExpectedFee = (year?: string | null, program?: string | null): number => {
+    const isDegree = (program || '').toLowerCase() === 'degree'
+    if (isDegree) {
+        if (year === 'Fourth Year') return 20000
+        if (year === 'Third Year') return 18000
+        if (year === 'Second Year') return 16000
+        return 14000
+    }
+    if (year === 'Third Year') return 12000
+    if (year === 'Second Year') return 11000
+    return 10000
+}
+
 export default function AllStudentsPage() {
     const router = useRouter()
     const [students, setStudents] = useState<StudentRecord[]>([])
     const [filteredStudents, setFilteredStudents] = useState<StudentRecord[]>([])
     const [selectedBranch, setSelectedBranch] = useState<string>('all')
+    const [selectedProgram, setSelectedProgram] = useState<string>('all')
+    const [selectedYear, setSelectedYear] = useState<string>('all')
     const [searchQuery, setSearchQuery] = useState<string>('')
     const [loading, setLoading] = useState(false)
     const [isRootAdmin, setIsRootAdmin] = useState(false)
@@ -145,6 +160,24 @@ export default function AllStudentsPage() {
                 filtered = filtered.filter(s => s.branch === selectedBranch)
             }
 
+            // Filter by program (Degree / Diploma)
+            if (selectedProgram === 'Degree') {
+                filtered = filtered.filter(s =>
+                    (s as any).program_type?.toLowerCase() === 'degree' ||
+                    s.diploma_admission_year === 'Fourth Year'
+                )
+            } else if (selectedProgram === 'Diploma') {
+                filtered = filtered.filter(s =>
+                    (s as any).program_type?.toLowerCase() === 'diploma' ||
+                    (!(s as any).program_type && s.diploma_admission_year !== 'Fourth Year')
+                )
+            }
+
+            // Filter by admission year
+            if (selectedYear !== 'all') {
+                filtered = filtered.filter(s => s.diploma_admission_year === selectedYear)
+            }
+
             // Search filter
             if (searchQuery) {
                 const query = searchQuery.toLowerCase()
@@ -159,7 +192,7 @@ export default function AllStudentsPage() {
 
             setFilteredStudents(filtered)
         }
-    }, [selectedBranch, searchQuery, students, isRootAdmin, isBranchAdmin])
+    }, [selectedBranch, selectedProgram, selectedYear, searchQuery, students, isRootAdmin, isBranchAdmin])
 
     const handleLogout = () => {
         localStorage.removeItem('isAdminLoggedIn')
@@ -364,6 +397,72 @@ export default function AllStudentsPage() {
                                 </select>
                             </div>
                         )}
+                        <div style={{ flex: '1', minWidth: '200px' }}>
+                            <label style={{
+                                display: 'block',
+                                marginBottom: '6px',
+                                fontWeight: '500',
+                                color: '#374151',
+                                fontSize: '14px'
+                            }}>
+                                Filter by Program:
+                            </label>
+                            <select
+                                value={selectedProgram}
+                                onChange={(e) => setSelectedProgram(e.target.value)}
+                                style={{
+                                    width: '100%',
+                                    padding: '10px 14px',
+                                    borderRadius: '6px',
+                                    border: '1px solid #d1d5db',
+                                    backgroundColor: '#fff',
+                                    fontSize: '14px',
+                                    color: '#111827',
+                                    cursor: 'pointer',
+                                    transition: 'border-color 0.2s'
+                                }}
+                                onFocus={(e) => e.target.style.borderColor = '#0284c7'}
+                                onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
+                            >
+                                <option value="all">All Programs</option>
+                                <option value="Degree">Degree</option>
+                                <option value="Diploma">Diploma</option>
+                            </select>
+                        </div>
+                        <div style={{ flex: '1', minWidth: '200px' }}>
+                            <label style={{
+                                display: 'block',
+                                marginBottom: '6px',
+                                fontWeight: '500',
+                                color: '#374151',
+                                fontSize: '14px'
+                            }}>
+                                Filter by Year:
+                            </label>
+                            <select
+                                value={selectedYear}
+                                onChange={(e) => setSelectedYear(e.target.value)}
+                                style={{
+                                    width: '100%',
+                                    padding: '10px 14px',
+                                    borderRadius: '6px',
+                                    border: '1px solid #d1d5db',
+                                    backgroundColor: '#fff',
+                                    fontSize: '14px',
+                                    color: '#111827',
+                                    cursor: 'pointer',
+                                    transition: 'border-color 0.2s'
+                                }}
+                                onFocus={(e) => e.target.style.borderColor = '#0284c7'}
+                                onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
+                            >
+                                <option value="all">All Years</option>
+                                <option value="First Year">First Year</option>
+                                <option value="Second Year">Second Year</option>
+                                <option value="Third Year">Third Year</option>
+                                <option value="Fourth Year">Fourth Year</option>
+                            </select>
+                        </div>
                         {isBranchAdmin && (
                             <div>
                                 <label style={{ 
@@ -511,7 +610,7 @@ export default function AllStudentsPage() {
                                                 </span>
                                             </td>
                                             <td style={{ fontWeight: '600', color: '#000000' }}>
-                                                ₹{student.total_fee?.toLocaleString() || (student.diploma_admission_year === 'Third Year' ? '12,200' : '10,200')}
+                                                ₹{(student.total_fee ?? getExpectedFee(student.diploma_admission_year)).toLocaleString()}
                                             </td>
                                             <td style={{ fontWeight: '600', color: '#000000' }}>
                                                 ₹{student.amount_paid ? student.amount_paid.toLocaleString() : '0'}
@@ -522,7 +621,7 @@ export default function AllStudentsPage() {
                                             }}>
                                                 ₹{((student.remaining_fee !== undefined && student.remaining_fee !== null) 
                                                     ? Math.max(0, student.remaining_fee).toLocaleString() 
-                                                    : ((student.diploma_admission_year === 'Third Year' ? 12200 : 10200) - (student.amount_paid || 0)).toLocaleString())}
+                                                    : Math.max(0, getExpectedFee(student.diploma_admission_year) - (student.amount_paid || 0)).toLocaleString())}
                                             </td>
                                             <td style={{ 
                                                 fontFamily: 'monospace', 

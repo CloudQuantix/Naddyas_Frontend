@@ -23,30 +23,13 @@ export default function Footer() {
                 <Image
                   src="/nad_dhyas.png"
                   alt="Nad Dhyas Logo"
-                  width={200}
-                  height={200}
+                  width={110}
+                  height={110}
                   className={styles.logoImage}
                   priority
                   unoptimized
                 />
               </div>
-            </div>
-
-            <div className={styles.footerSection}>
-              <h4 className={styles.footerHeading}>Courses</h4>
-              <ul className={`${styles.footerLinks} ${styles.coursesLinks}`}>
-                <li><a href="#courses">Classical Vocal Music</a></li>
-                <li><a href="#courses">Harmonium</a></li>
-                <li><a href="#courses">Tabla</a></li>
-                <li><a href="#courses">Pakhawaj</a></li>
-                <li><a href="#courses">Flute</a></li>
-                <li><a href="#courses">Sitar</a></li>
-                <li><a href="#courses">Sound Arrangement</a></li>
-                <li><a href="#courses">Bhajan</a></li>
-                <li><a href="#courses">Light Music</a></li>
-                <li><a href="#courses">Bharatanatyam</a></li>
-                <li><a href="#courses">Kathak</a></li>
-              </ul>
             </div>
 
             <div className={styles.footerSection}>

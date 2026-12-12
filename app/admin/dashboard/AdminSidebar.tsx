@@ -60,6 +60,28 @@ export default function AdminSidebar() {
 
     return (
         <div className={`${styles.sidebar} ${!isMenuOpen ? styles.collapsed : ''}`}>
+            <div
+                style={{
+                    padding: '16px 14px 12px',
+                    borderBottom: '1px solid rgba(255, 255, 255, 0.15)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    gap: '8px',
+                    textAlign: 'center',
+                }}
+            >
+                <img
+                    src="/images/swargumphan-logo.png"
+                    alt="Swargumphan Sangeet Vidyalaya"
+                    style={{ height: '48px', width: 'auto', objectFit: 'contain', background: '#ffffff', borderRadius: '8px', padding: '4px' }}
+                />
+                {isMenuOpen && (
+                    <span style={{ fontSize: '0.95rem', fontWeight: 700, color: '#ffffff', lineHeight: 1.25 }}>
+                        Swargumphan Sangeet Vidyalaya
+                    </span>
+                )}
+            </div>
 
             <nav className={styles.nav}>
                 <ul className={styles.navList}>
@@ -98,24 +120,6 @@ export default function AdminSidebar() {
                         <>
                             <li>
                                 <a
-                                    href="/admin/expenses"
-                                    className={`${styles.navItem} ${isActive('/admin/expenses') ? styles.active : ''}`}
-                                >
-                                    <span className={styles.navIcon}></span>
-                                    {isMenuOpen && <span>Expenses</span>}
-                                </a>
-                            </li>
-                            <li>
-                                <a
-                                    href="/admin/letterhead/draft"
-                                    className={`${styles.navItem} ${isActive('/admin/letterhead/draft') ? styles.active : ''}`}
-                                >
-                                    <span className={styles.navIcon}></span>
-                                    {isMenuOpen && <span>Letter Head Draft</span>}
-                                </a>
-                            </li>
-                            <li>
-                                <a
                                     href="/admin/branch-managers"
                                     className={`${styles.navItem} ${isActive('/admin/branch-managers') ? styles.active : ''}`}
                                 >
@@ -134,20 +138,38 @@ export default function AdminSidebar() {
                             </li>
                             <li>
                                 <a
+                                    href="/admin/expenses"
+                                    className={`${styles.navItem} ${isActive('/admin/expenses') ? styles.active : ''}`}
+                                >
+                                    <span className={styles.navIcon}></span>
+                                    {isMenuOpen && <span>Expenses</span>}
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    href="/admin/invoices"
+                                    className={`${styles.navItem} ${isActive('/admin/invoices') ? styles.active : ''}`}
+                                >
+                                    <span className={styles.navIcon}></span>
+                                    {isMenuOpen && <span>Invoices</span>}
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    href="/admin/letterhead/draft"
+                                    className={`${styles.navItem} ${isActive('/admin/letterhead/draft') ? styles.active : ''}`}
+                                >
+                                    <span className={styles.navIcon}></span>
+                                    {isMenuOpen && <span>Letter Head Draft</span>}
+                                </a>
+                            </li>
+                            <li>
+                                <a
                                     href="/admin/performance-slider"
                                     className={`${styles.navItem} ${isActive('/admin/performance-slider') ? styles.active : ''}`}
                                 >
                                     <span className={styles.navIcon}></span>
                                     {isMenuOpen && <span>Performance Slider</span>}
-                                </a>
-                            </li>
-                            <li>
-                                <a
-                                    href="/admin/trials"
-                                    className={`${styles.navItem} ${isActive('/admin/trials') ? styles.active : ''}`}
-                                >
-                                    <span className={styles.navIcon}>📅</span>
-                                    {isMenuOpen && <span>Free Trial Bookings</span>}
                                 </a>
                             </li>
                             <li>
@@ -166,15 +188,6 @@ export default function AdminSidebar() {
                                 >
                                     <span className={styles.navIcon}></span>
                                     {isMenuOpen && <span>About</span>}
-                                </a>
-                            </li>
-                            <li>
-                                <a
-                                    href="/admin/invoices"
-                                    className={`${styles.navItem} ${isActive('/admin/invoices') ? styles.active : ''}`}
-                                >
-                                    <span className={styles.navIcon}></span>
-                                    {isMenuOpen && <span>Invoices</span>}
                                 </a>
                             </li>
                         </>

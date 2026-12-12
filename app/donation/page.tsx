@@ -12,7 +12,9 @@ export default function DonationPage() {
     const [submittedReceiptNo, setSubmittedReceiptNo] = useState('')
     const [submittedDonationData, setSubmittedDonationData] = useState<any>(null)
     const [formData, setFormData] = useState({
+        paymentMode: 'Online',
         userUpiId: '',
+        authorizedPerson: '',
         donatedBy: '',
         streetAddress: '',
         city: '',
@@ -82,7 +84,9 @@ export default function DonationPage() {
                 setIsSubmitted(true)
                 // Reset form data
                 setFormData({
-                    userUpiId: '',
+                    paymentMode: 'Online',
+        userUpiId: '',
+        authorizedPerson: '',
                     donatedBy: '',
                     streetAddress: '',
                     city: '',
@@ -442,17 +446,56 @@ export default function DonationPage() {
                                 <h3 className={styles.sectionTitle}>Donor Information</h3>
                             
                             <div className={styles.formGroup}>
-                                <label className={styles.label}>User UPI ID: *</label>
-                                <input
-                                    type="text"
-                                    name="userUpiId"
-                                    value={formData.userUpiId}
-                                    onChange={handleChange}
+                                <label className={styles.label}>Mode of Payment: *</label>
+                                <select
+                                    name="paymentMode"
+                                    value={formData.paymentMode}
+                                    onChange={(e) => {
+                                        const mode = e.target.value
+                                        setFormData(prev => ({
+                                            ...prev,
+                                            paymentMode: mode,
+                                            userUpiId: mode === 'Cash' ? '' : prev.userUpiId,
+                                            authorizedPerson: mode === 'Online' ? '' : prev.authorizedPerson,
+                                        }))
+                                    }}
                                     className={styles.input}
                                     required
-                                    placeholder="Enter your UPI ID (e.g., yourname@paytm)"
-                                />
+                                >
+                                    <option value="Online">Online</option>
+                                    <option value="Cash">Cash</option>
+                                </select>
                             </div>
+
+                            {formData.paymentMode === 'Online' ? (
+                                <div className={styles.formGroup}>
+                                    <label className={styles.label}>User UPI ID: *</label>
+                                    <input
+                                        type="text"
+                                        name="userUpiId"
+                                        value={formData.userUpiId}
+                                        onChange={handleChange}
+                                        className={styles.input}
+                                        required
+                                        placeholder="Enter your UPI ID (e.g., yourname@paytm)"
+                                    />
+                                </div>
+                            ) : (
+                                <div className={styles.formGroup}>
+                                    <label className={styles.label}>Authorized Person: *</label>
+                                    <select
+                                        name="authorizedPerson"
+                                        value={formData.authorizedPerson}
+                                        onChange={handleChange}
+                                        className={styles.input}
+                                        required
+                                    >
+                                        <option value="">Select Authorized Person</option>
+                                        <option value="Arjun Yadav">Arjun Yadav</option>
+                                        <option value="Branch Coordinator">Branch Coordinator</option>
+                                    </select>
+                                </div>
+                            )}
                             
                             <div className={styles.formGroup}>
                                 <label className={styles.label}>Donated By: *</label>
@@ -584,7 +627,9 @@ export default function DonationPage() {
                             </button>
                             <button type="button" className={styles.resetButton} onClick={() => {
                                 setFormData({
-                                    userUpiId: '',
+                                    paymentMode: 'Online',
+        userUpiId: '',
+        authorizedPerson: '',
                                     donatedBy: '',
                                     streetAddress: '',
                                     city: '',

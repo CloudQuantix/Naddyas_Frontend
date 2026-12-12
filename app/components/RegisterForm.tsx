@@ -20,6 +20,7 @@ export default function RegisterForm() {
         instrumentalSubject: '',
         danceSubject: '',
         vocalSubject: '',
+        programType: 'Diploma',
         diplomaAdmissionYear: '',
         educationalActivities: '',
         joiningDate: '',
@@ -859,7 +860,31 @@ export default function RegisterForm() {
                             </div>
                         </div>
 
-                        <h3 className={styles.sectionTitle}>Diploma Admission Year</h3>
+                        <h3 className={styles.sectionTitle}>Program &amp; Admission Year</h3>
+
+                        <div className={styles.formGroup}>
+                            <label className={styles.label}>Program <span style={{ color: 'var(--theme-gold)' }}>*</span></label>
+                            <select
+                                name="programType"
+                                value={formData.programType}
+                                onChange={(e) => {
+                                    const nextProgram = e.target.value
+                                    setFormData(prev => ({
+                                        ...prev,
+                                        programType: nextProgram,
+                                        diplomaAdmissionYear:
+                                            nextProgram === 'Diploma' && prev.diplomaAdmissionYear === 'Fourth Year'
+                                                ? ''
+                                                : prev.diplomaAdmissionYear,
+                                    }))
+                                }}
+                                className={styles.input}
+                                required
+                            >
+                                <option value="Diploma">Diploma</option>
+                                <option value="Degree">Degree</option>
+                            </select>
+                        </div>
 
                         <div className={styles.formGroup}>
                             <label className={styles.label}>Year <span style={{ color: 'var(--theme-gold)' }}>*</span></label>
@@ -874,6 +899,9 @@ export default function RegisterForm() {
                                 <option value="First Year">First Year</option>
                                 <option value="Second Year">Second Year</option>
                                 <option value="Third Year">Third Year</option>
+                                {formData.programType === 'Degree' && (
+                                    <option value="Fourth Year">Fourth Year</option>
+                                )}
                             </select>
                         </div>
 

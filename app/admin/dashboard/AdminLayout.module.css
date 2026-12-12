@@ -6,6 +6,17 @@
     font-size: 16px;
 }
 
+@media (max-width: 768px) {
+    .adminLayout {
+        flex-direction: column;
+    }
+
+    .mainContent {
+        width: 100% !important;
+        margin-left: 0 !important;
+    }
+}
+
 .mainContent {
     flex: 1;
     min-width: 0;

@@ -12,9 +12,6 @@ export default function Hero() {
               <p className={styles.heroSubtitle}>
                 Live, online classes with expert faculty, personalized learning and world class curriculum for all age groups.
               </p>
-              <button className={styles.heroButton}>
-                Find Your Course <span className={styles.musicIcon}>🎶</span>
-              </button>
             </div>
           </ScrollAnimation>
           <ScrollAnimation animationType="fadeInRight" delay={0.4}>

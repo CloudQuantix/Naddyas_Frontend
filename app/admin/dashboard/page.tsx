@@ -74,6 +74,27 @@ export default function AdminDashboardPage() {
     const [searchQuery, setSearchQuery] = useState<string>('')
     const [loading, setLoading] = useState(false)
     const [dashboardStats, setDashboardStats] = useState<RootDashboardStats | null>(null)
+    const [totalExpensesAmount, setTotalExpensesAmount] = useState<number>(0)
+    const [expensesList, setExpensesList] = useState<any[]>([])
+    const [monthlyFilterMonth, setMonthlyFilterMonth] = useState<number>(new Date().getMonth() + 1)
+    const [monthlyFilterYear, setMonthlyFilterYear] = useState<number>(new Date().getFullYear())
+    const [monthlyFilterBranch, setMonthlyFilterBranch] = useState<string>('all')
+
+    useEffect(() => {
+        const fetchTotalExpenses = async () => {
+            try {
+                const res = await fetch('/api/admin/expenses', { cache: 'no-store' })
+                const data = await res.json()
+                const list = Array.isArray(data?.data) ? data.data : Array.isArray(data) ? data : []
+                setExpensesList(list)
+                const sum = list.reduce((acc: number, item: any) => acc + (Number(item?.amount) || 0), 0)
+                setTotalExpensesAmount(sum)
+            } catch {
+                // ignore
+            }
+        }
+        fetchTotalExpenses()
+    }, [])
 
     useEffect(() => {
         const adminRole = localStorage.getItem('adminRole')
@@ -212,6 +233,22 @@ export default function AdminDashboardPage() {
             setLoading(false)
         }
     }
+
+    useEffect(() => {
+        const fetchTotalExpenses = async () => {
+            try {
+                const res = await fetch('/api/admin/expenses', { cache: 'no-store' })
+                const data = await res.json()
+                const list = Array.isArray(data?.data) ? data.data : Array.isArray(data) ? data : []
+                setExpensesList(list)
+                const sum = list.reduce((acc: number, item: any) => acc + (Number(item?.amount) || 0), 0)
+                setTotalExpensesAmount(sum)
+            } catch {
+                // ignore
+            }
+        }
+        fetchTotalExpenses()
+    }, [])
 
     useEffect(() => {
         if (isRootAdmin || isBranchAdmin) {
@@ -518,6 +555,39 @@ export default function AdminDashboardPage() {
                                 <p className={layoutStyles.statSubtext}>+{dashboardStats.recentAdmissions} recent admissions</p>
                             </div>
                         </div>
+                        <div className={`${layoutStyles.statCard} ${layoutStyles.info}`}>
+                            <div className={layoutStyles.statContent}>
+                                <h3>Diploma Students</h3>
+                                <div className={layoutStyles.statValue}>
+                                    {(dashboardStats as any).diplomaCount ??
+                                        Math.max(
+                                            0,
+                                            dashboardStats.totalStudents -
+                                                ((dashboardStats.classWiseStats?.find(c => c.year === 'Fourth Year')?.count) || 0)
+                                        )}
+                                </div>
+                                <p className={layoutStyles.statSubtext}>Diploma program</p>
+                            </div>
+                        </div>
+                        <div className={`${layoutStyles.statCard} ${layoutStyles.info}`}>
+                            <div className={layoutStyles.statContent}>
+                                <h3>Degree Students</h3>
+                                <div className={layoutStyles.statValue}>
+                                    {(dashboardStats as any).degreeCount ??
+                                        ((dashboardStats.classWiseStats?.find(c => c.year === 'Fourth Year')?.count) || 0)}
+                                </div>
+                                <p className={layoutStyles.statSubtext}>Degree program</p>
+                            </div>
+                        </div>
+                        <div className={`${layoutStyles.statCard} ${layoutStyles.info}`}>
+                            <div className={layoutStyles.statContent}>
+                                <h3>Total Expenses</h3>
+                                <div className={layoutStyles.statValue}>
+                                    ₹{totalExpensesAmount.toLocaleString()}
+                                </div>
+                                <p className={layoutStyles.statSubtext}>Recorded expenses</p>
+                            </div>
+                        </div>
                         {isBranchAdmin ? (
                             <>
                                 <div className={`${layoutStyles.statCard} ${layoutStyles.info}`}>
@@ -714,6 +784,288 @@ export default function AdminDashboardPage() {
                     {/* Class-Wise Summary Cards */}
                     {dashboardStats?.classWiseStats && dashboardStats.classWiseStats.length > 0 && (
                         <>
+                            {/* Monthly Expenses & Monthly Total Fee Collected */}
+                            {(() => {
+                                const monthNames = [
+                                    'January', 'February', 'March', 'April', 'May', 'June',
+                                    'July', 'August', 'September', 'October', 'November', 'December',
+                                ]
+                                const currentYear = new Date().getFullYear()
+                                const yearOptions = [currentYear - 2, currentYear - 1, currentYear, currentYear + 1]
+                                const branchOptions = Array.from(
+                                    new Set([
+                                        ...students.map((s: any) => s?.branch).filter(Boolean),
+                                        ...expensesList.map((e: any) => e?.branch).filter(Boolean),
+                                    ])
+                                ) as string[]
+
+                                const matchesMonthYear = (dateStr?: string | null) => {
+                                    if (!dateStr) return false
+                                    const d = new Date(dateStr)
+                                    if (isNaN(d.getTime())) return false
+                                    return d.getMonth() + 1 === monthlyFilterMonth && d.getFullYear() === monthlyFilterYear
+                                }
+
+                                const matchesBranch = (itemBranch?: string | null) => {
+                                    if (monthlyFilterBranch === 'all') return true
+                                    return (itemBranch || '').trim() === monthlyFilterBranch
+                                }
+
+                                const monthlyExpenses = expensesList
+                                    .filter((item) => matchesMonthYear(item?.bill_date || item?.date || item?.created_at) && matchesBranch(item?.branch))
+                                    .reduce((acc: number, item: any) => acc + (Number(item?.amount) || 0), 0)
+
+                                const paidStudentsInMonth = students.filter(
+                                    (s: any) =>
+                                        matchesMonthYear(s?.created_at || s?.admission_date) &&
+                                        matchesBranch(s?.branch) &&
+                                        (Number(s?.amount_paid) || 0) > 0
+                                )
+
+                                const monthlyFeeCollected = paidStudentsInMonth
+                                    .reduce((acc: number, s: any) => acc + (Number(s?.amount_paid) || 0), 0)
+
+                                const handleDownloadMonthlyFeeReport = () => {
+                                    const headers = ['Form No', 'Student Name', 'Branch', 'Phone', 'Amount Paid', 'Date']
+                                    const rows = paidStudentsInMonth.map((s: any) => [
+                                        s.form_no || '',
+                                        s.full_name || '',
+                                        s.branch || '',
+                                        s.phone || '',
+                                        String(Number(s.amount_paid) || 0),
+                                        s.created_at || s.admission_date ? new Date(s.created_at || s.admission_date).toLocaleDateString('en-IN') : '',
+                                    ])
+                                    const csv = [headers, ...rows]
+                                        .map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','))
+                                        .join('\n')
+                                    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
+                                    const url = URL.createObjectURL(blob)
+                                    const a = document.createElement('a')
+                                    a.href = url
+                                    a.download = `fee-collection-${monthNames[monthlyFilterMonth - 1]}-${monthlyFilterYear}.csv`
+                                    a.click()
+                                    URL.revokeObjectURL(url)
+                                }
+
+                                const handleDownloadMonthlyFeePdf = () => {
+                                    const win = window.open('', '_blank', 'width=900,height=700')
+                                    if (!win) return
+                                    const branchLabel = monthlyFilterBranch === 'all' ? 'All Branches' : monthlyFilterBranch
+                                    const rowsHtml = paidStudentsInMonth
+                                        .map(
+                                            (s: any) => `
+                                            <tr>
+                                                <td>${s.form_no || '—'}</td>
+                                                <td>${s.full_name || ''}</td>
+                                                <td>${s.branch || '—'}</td>
+                                                <td>${s.phone || '—'}</td>
+                                                <td>₹${(Number(s.amount_paid) || 0).toLocaleString('en-IN')}</td>
+                                                <td>${s.created_at || s.admission_date ? new Date(s.created_at || s.admission_date).toLocaleDateString('en-IN') : '—'}</td>
+                                            </tr>`
+                                        )
+                                        .join('')
+                                    win.document.write(`
+                                        <html>
+                                            <head>
+                                                <title>Monthly Fee Collection Report</title>
+                                                <style>
+                                                    body { font-family: Arial, sans-serif; padding: 24px; color: #111; }
+                                                    h2 { margin: 0 0 6px; }
+                                                    p { margin: 0 0 16px; color: #475569; }
+                                                    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+                                                    th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+                                                    th { background: #e0f2fe; color: #0c4a6e; }
+                                                </style>
+                                            </head>
+                                            <body>
+                                                <h2>Swargumphan Sangeet Vidyalaya — Monthly Fee Collection Report</h2>
+                                                <p>Branch: ${branchLabel} | Period: ${monthNames[monthlyFilterMonth - 1]} ${monthlyFilterYear} | Total Collected: ₹${monthlyFeeCollected.toLocaleString('en-IN')}</p>
+                                                <table>
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Form No</th>
+                                                            <th>Student Name</th>
+                                                            <th>Branch</th>
+                                                            <th>Phone</th>
+                                                            <th>Amount Paid</th>
+                                                            <th>Date</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>${rowsHtml || '<tr><td colspan="6">No records found.</td></tr>'}</tbody>
+                                                </table>
+                                            </body>
+                                        </html>
+                                    `)
+                                    win.document.close()
+                                    win.focus()
+                                    win.print()
+                                }
+
+                                return (
+                                    <div className={layoutStyles.sectionCard} style={{ marginBottom: '30px' }}>
+                                        <div
+                                            className={layoutStyles.sectionHeader}
+                                            style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}
+                                        >
+                                            <div>
+                                                <h2>Monthly Expenses &amp; Fee Collected</h2>
+                                                <p>Filter by branch, month, and year</p>
+                                            </div>
+                                            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                                                <select
+                                                    value={monthlyFilterBranch}
+                                                    onChange={(e) => setMonthlyFilterBranch(e.target.value)}
+                                                    style={{
+                                                        padding: '8px 12px',
+                                                        borderRadius: '6px',
+                                                        border: '1px solid #d1d5db',
+                                                        background: '#ffffff',
+                                                        color: '#111827',
+                                                        fontSize: '14px',
+                                                        fontWeight: 500,
+                                                    }}
+                                                >
+                                                    <option value="all">All Branches</option>
+                                                    {branchOptions.map((b) => (
+                                                        <option key={b} value={b}>{b}</option>
+                                                    ))}
+                                                </select>
+                                                <select
+                                                    value={monthlyFilterMonth}
+                                                    onChange={(e) => setMonthlyFilterMonth(Number(e.target.value))}
+                                                    style={{
+                                                        padding: '8px 12px',
+                                                        borderRadius: '6px',
+                                                        border: '1px solid #d1d5db',
+                                                        background: '#ffffff',
+                                                        color: '#111827',
+                                                        fontSize: '14px',
+                                                        fontWeight: 500,
+                                                    }}
+                                                >
+                                                    {monthNames.map((m, idx) => (
+                                                        <option key={m} value={idx + 1}>{m}</option>
+                                                    ))}
+                                                </select>
+                                                <select
+                                                    value={monthlyFilterYear}
+                                                    onChange={(e) => setMonthlyFilterYear(Number(e.target.value))}
+                                                    style={{
+                                                        padding: '8px 12px',
+                                                        borderRadius: '6px',
+                                                        border: '1px solid #d1d5db',
+                                                        background: '#ffffff',
+                                                        color: '#111827',
+                                                        fontSize: '14px',
+                                                        fontWeight: 500,
+                                                    }}
+                                                >
+                                                    {yearOptions.map((y) => (
+                                                        <option key={y} value={y}>{y}</option>
+                                                    ))}
+                                                </select>
+                                                <button
+                                                    type="button"
+                                                    onClick={handleDownloadMonthlyFeeReport}
+                                                    style={{
+                                                        padding: '8px 14px',
+                                                        borderRadius: '6px',
+                                                        border: 'none',
+                                                        background: '#0284c7',
+                                                        color: '#ffffff',
+                                                        fontSize: '14px',
+                                                        fontWeight: 600,
+                                                        cursor: 'pointer',
+                                                    }}
+                                                >
+                                                    Download Excel
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={handleDownloadMonthlyFeePdf}
+                                                    style={{
+                                                        padding: '8px 14px',
+                                                        borderRadius: '6px',
+                                                        border: 'none',
+                                                        background: '#0369a1',
+                                                        color: '#ffffff',
+                                                        fontSize: '14px',
+                                                        fontWeight: 600,
+                                                        cursor: 'pointer',
+                                                    }}
+                                                >
+                                                    Download PDF
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div className={layoutStyles.sectionBody}>
+                                            <div className={layoutStyles.statsGrid}>
+                                                <div className={`${layoutStyles.statCard} ${layoutStyles.info}`}>
+                                                    <div className={layoutStyles.statContent}>
+                                                        <h3>Monthly Expenses ({monthNames[monthlyFilterMonth - 1]} {monthlyFilterYear})</h3>
+                                                        <div className={layoutStyles.statValue} style={{ color: '#000000' }}>
+                                                            ₹{monthlyExpenses.toLocaleString()}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div className={`${layoutStyles.statCard} ${layoutStyles.info}`}>
+                                                    <div className={layoutStyles.statContent}>
+                                                        <h3>Monthly Total Fee Collected ({monthNames[monthlyFilterMonth - 1]} {monthlyFilterYear})</h3>
+                                                        <div className={layoutStyles.statValue} style={{ color: '#000000' }}>
+                                                            ₹{monthlyFeeCollected.toLocaleString()}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div style={{ marginTop: '20px' }}>
+                                                <h3 style={{ fontSize: '15px', fontWeight: 700, color: '#0f172a', marginBottom: '10px' }}>
+                                                    Students Who Paid Fees ({paidStudentsInMonth.length})
+                                                </h3>
+                                                {paidStudentsInMonth.length > 0 ? (
+                                                    <div style={{ overflowX: 'auto', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                                                        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '14px', background: '#ffffff' }}>
+                                                            <thead>
+                                                                <tr style={{ background: '#e0f2fe', color: '#0c4a6e', textAlign: 'left' }}>
+                                                                    <th style={{ padding: '10px 14px', fontWeight: 700 }}>Form No</th>
+                                                                    <th style={{ padding: '10px 14px', fontWeight: 700 }}>Student Name</th>
+                                                                    <th style={{ padding: '10px 14px', fontWeight: 700 }}>Branch</th>
+                                                                    <th style={{ padding: '10px 14px', fontWeight: 700 }}>Phone</th>
+                                                                    <th style={{ padding: '10px 14px', fontWeight: 700 }}>Amount Paid</th>
+                                                                    <th style={{ padding: '10px 14px', fontWeight: 700 }}>Date</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                {paidStudentsInMonth.map((s: any, idx: number) => (
+                                                                    <tr key={s.admission_id || idx} style={{ borderBottom: '1px solid #f1f5f9', background: idx % 2 === 1 ? '#f8fafc' : '#ffffff' }}>
+                                                                        <td style={{ padding: '10px 14px' }}>{s.form_no || '—'}</td>
+                                                                        <td style={{ padding: '10px 14px', fontWeight: 600 }}>{s.full_name}</td>
+                                                                        <td style={{ padding: '10px 14px' }}>{s.branch || '—'}</td>
+                                                                        <td style={{ padding: '10px 14px' }}>{s.phone || '—'}</td>
+                                                                        <td style={{ padding: '10px 14px', fontWeight: 700, color: '#000000' }}>
+                                                                            ₹{(Number(s.amount_paid) || 0).toLocaleString()}
+                                                                        </td>
+                                                                        <td style={{ padding: '10px 14px' }}>
+                                                                            {s.created_at || s.admission_date
+                                                                                ? new Date(s.created_at || s.admission_date).toLocaleDateString('en-IN')
+                                                                                : '—'}
+                                                                        </td>
+                                                                    </tr>
+                                                                ))}
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                ) : (
+                                                    <p style={{ color: '#64748b', fontSize: '14px', margin: 0 }}>
+                                                        No fee payments recorded for the selected filters.
+                                                    </p>
+                                                )}
+                                            </div>
+                                        </div>
+                                    </div>
+                                )
+                            })()}
+
                             <div className={layoutStyles.sectionCard} style={{ marginBottom: '30px' }}>
                                 <div className={layoutStyles.sectionHeader}>
                                     <h2>Class-Wise Student Count</h2>
@@ -724,32 +1076,85 @@ export default function AdminDashboardPage() {
                                         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '14.5px', background: '#ffffff' }}>
                                             <thead>
                                                 <tr style={{ background: '#e0f2fe', color: '#0c4a6e', textAlign: 'left' }}>
-                                                    <th style={{ padding: '12px 16px', fontWeight: 700, borderBottom: '1px solid #bae6fd' }}>Diploma Year</th>
-                                                    <th style={{ padding: '12px 16px', fontWeight: 700, borderBottom: '1px solid #bae6fd' }}>Students</th>
+                                                    <th style={{ padding: '12px 16px', fontWeight: 700, borderBottom: '1px solid #bae6fd' }}>Year</th>
+                                                    <th style={{ padding: '12px 16px', fontWeight: 700, borderBottom: '1px solid #bae6fd' }}>Diploma</th>
+                                                    <th style={{ padding: '12px 16px', fontWeight: 700, borderBottom: '1px solid #bae6fd' }}>Degree</th>
                                                     <th style={{ padding: '12px 16px', fontWeight: 700, borderBottom: '1px solid #bae6fd' }}>% of Total</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                {dashboardStats.classWiseStats.map((classData, index) => (
-                                                    <tr key={index} style={{ borderBottom: '1px solid #f1f5f9', background: index % 2 === 1 ? '#f8fafc' : '#ffffff' }}>
-                                                        <td style={{ padding: '12px 16px', fontWeight: 600, color: '#0f172a' }}>{classData.year}</td>
-                                                        <td style={{ padding: '12px 16px', color: '#0369a1', fontWeight: 700 }}>{classData.count}</td>
-                                                        <td style={{ padding: '12px 16px', color: '#475569' }}>
-                                                            {((classData.count / dashboardStats.totalStudents) * 100).toFixed(1)}%
-                                                        </td>
-                                                    </tr>
-                                                ))}
+                                                {dashboardStats.classWiseStats.map((classData, index) => {
+                                                    const diplomaCount = (classData as any).diplomaCount ?? (classData.year === 'Fourth Year' ? 0 : classData.count)
+                                                    const degreeCount = (classData as any).degreeCount ?? (classData.year === 'Fourth Year' ? classData.count : 0)
+                                                    return (
+                                                        <tr key={index} style={{ borderBottom: '1px solid #f1f5f9', background: index % 2 === 1 ? '#f8fafc' : '#ffffff' }}>
+                                                            <td style={{ padding: '12px 16px', fontWeight: 600, color: '#0f172a' }}>
+                                                                {classData.year === 'Not Specified' ? 'Fourth Year' : classData.year}
+                                                            </td>
+                                                            <td style={{ padding: '12px 16px', color: '#0369a1', fontWeight: 700 }}>{diplomaCount}</td>
+                                                            <td style={{ padding: '12px 16px', color: '#0284c7', fontWeight: 700 }}>{degreeCount}</td>
+                                                            <td style={{ padding: '12px 16px', color: '#475569' }}>
+                                                                {((classData.count / dashboardStats.totalStudents) * 100).toFixed(1)}%
+                                                            </td>
+                                                        </tr>
+                                                    )
+                                                })}
                                             </tbody>
                                         </table>
                                     </div>
                                 </div>
                             </div>
 
+                            {/* Year-Wise Admission Count */}
+                            {(() => {
+                                const yearMap: Record<string, { count: number; fees: number }> = {}
+                                students.forEach((s: any) => {
+                                    const rawDate = s?.created_at || s?.admission_date
+                                    const d = rawDate ? new Date(rawDate) : null
+                                    const yr = d && !isNaN(d.getTime()) ? String(d.getFullYear()) : 'Unknown'
+                                    if (!yearMap[yr]) yearMap[yr] = { count: 0, fees: 0 }
+                                    yearMap[yr].count += 1
+                                    yearMap[yr].fees += Number(s?.amount_paid) || 0
+                                })
+                                const yearRows = Object.entries(yearMap).sort((a, b) => b[0].localeCompare(a[0]))
+                                if (yearRows.length === 0) return null
+                                return (
+                                    <div className={layoutStyles.sectionCard} style={{ marginBottom: '30px' }}>
+                                        <div className={layoutStyles.sectionHeader}>
+                                            <h2>Year-Wise Admission Count</h2>
+                                            <p>Total student admissions grouped by year</p>
+                                        </div>
+                                        <div className={layoutStyles.sectionBody}>
+                                            <div style={{ overflowX: 'auto', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                                                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '14.5px', background: '#ffffff' }}>
+                                                    <thead>
+                                                        <tr style={{ background: '#e0f2fe', color: '#0c4a6e', textAlign: 'left' }}>
+                                                            <th style={{ padding: '12px 16px', fontWeight: 700, borderBottom: '1px solid #bae6fd' }}>Admission Year</th>
+                                                            <th style={{ padding: '12px 16px', fontWeight: 700, borderBottom: '1px solid #bae6fd' }}>Total Admissions</th>
+                                                            <th style={{ padding: '12px 16px', fontWeight: 700, borderBottom: '1px solid #bae6fd' }}>Fee Collected</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        {yearRows.map(([yr, info], idx) => (
+                                                            <tr key={yr} style={{ borderBottom: '1px solid #f1f5f9', background: idx % 2 === 1 ? '#f8fafc' : '#ffffff' }}>
+                                                                <td style={{ padding: '12px 16px', fontWeight: 600, color: '#0f172a' }}>{yr}</td>
+                                                                <td style={{ padding: '12px 16px', color: '#0369a1', fontWeight: 700 }}>{info.count}</td>
+                                                                <td style={{ padding: '12px 16px', color: '#000000', fontWeight: 600 }}>₹{info.fees.toLocaleString()}</td>
+                                                            </tr>
+                                                        ))}
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )
+                            })()}
+
                             {/* Class-Wise Student Distribution Chart */}
                             <div className={layoutStyles.sectionCard} style={{ marginBottom: '30px' }}>
                                 <div className={layoutStyles.sectionHeader}>
                                     <h2>Visual Distribution Graph</h2>
-                                    <p>Student enrollment by diploma year</p>
+                                    <p>Student enrollment by diploma and degree year</p>
                                 </div>
                                 <div className={layoutStyles.sectionBody}>
                                     <ClassWiseChart data={dashboardStats.classWiseStats} />
