@@ -597,21 +597,17 @@ export default function StudentDashboard() {
                 </div>
             </div>
 
-            {/* Remaining Fee Alert */}
+            {/* Remaining Fee Ticker */}
             {studentData.remainingFee > 0 && (
-                <div className={styles.feeAlert}>
-                    <div className={styles.feeAlertIcon}>⚠️</div>
-                    <div className={styles.feeAlertContent}>
-                        <div className={styles.feeAlertTitle}>Outstanding Fee Payment</div>
-                        <div className={styles.feeAlertAmount}>
-                            Remaining Fee: <strong>₹{studentData.remainingFee.toLocaleString()}</strong>
-                        </div>
-                        <div className={styles.feeAlertText}>
-                            You have ₹{studentData.remainingFee.toLocaleString()} pending. Please clear your dues to continue uninterrupted learning.
-                        </div>
+                <div className={styles.feeTickerBar}>
+                    <div className={styles.feeTickerTrack}>
+                        <span className={styles.feeTickerText}>
+                            Outstanding Fee Payment: Remaining Fee ₹{studentData.remainingFee.toLocaleString()} — Please clear your dues to continue uninterrupted learning.
+                        </span>
                     </div>
-                    <button 
-                        className={styles.feeAlertButton}
+                    <button
+                        type="button"
+                        className={styles.feeTickerBtn}
                         onClick={() => setShowPaymentModal(true)}
                     >
                         Pay Now

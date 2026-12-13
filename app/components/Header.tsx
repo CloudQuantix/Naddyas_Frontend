@@ -74,17 +74,30 @@ export default function Header({ transparent = false }: { transparent?: boolean 
       <div className={styles.topBar}>
         <div className={`container ${styles.topBarContainer}`}>
           <div className={styles.topBarLeft}>
-            <a href="#faqs" className={styles.faqsLink}>FAQs</a>
-            <span className={styles.separator}>|</span>
             <div className={styles.socialLinks}>
-              <a href="#" aria-label="Facebook" className={styles.socialLink}>Facebook</a>
-              <a href="#" aria-label="Instagram" className={styles.socialLink}>Instagram</a>
-              <a href="https://www.youtube.com/@NnadDhyass" target="_blank" rel="noopener noreferrer" aria-label="Youtube" className={styles.socialLink}>Youtube</a>
+              <a href="#" aria-label="Facebook" className={styles.socialLink} title="Facebook" style={{ color: '#1877F2', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+                </svg>
+                <span>Facebook</span>
+              </a>
+              <a href="#" aria-label="Instagram" className={styles.socialLink} title="Instagram" style={{ color: '#E4405F', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zm9.15 1.4a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z" />
+                </svg>
+                <span>Instagram</span>
+              </a>
+              <a href="https://www.youtube.com/@NnadDhyass" target="_blank" rel="noopener noreferrer" aria-label="Youtube" className={styles.socialLink} title="YouTube" style={{ color: '#FF0000', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                </svg>
+                <span>YouTube</span>
+              </a>
             </div>
           </div>
           <div className={styles.topBarRight}>
             <span className={styles.topBarText}>
-              स्वरगुंफनच्या सुरेल प्रवासात सहभागी व्हा आणि संगीताच्या सुंदर विश्वात आपल्या कलेला नवी ओळख द्या.
+              Naddyas Foundation run by Swargumphan Music Institute
             </span>
           </div>
         </div>
@@ -212,7 +225,6 @@ export default function Header({ transparent = false }: { transparent?: boolean 
                                   setIsMenuOpen(false)
                                 }}
                               >
-                                <span className={styles.itemIcon}>{item.icon}</span>
                                 <span className={styles.itemName}>{item.name}</span>
                               </Link>
                             ))}

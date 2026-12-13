@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
 .layout {
     display: flex;
     min-height: 100vh;
@@ -57,4 +59,52 @@
     .contentArea {
         padding: 20px;
     }
+}
+
+@media (max-width: 768px) {
+  .studentLayout,
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+.layout {
+    flex-direction: column !important;
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  .mainContent {
+    width: 100% !important;
+    margin-left: 0 !important;
+    padding: 14px 12px 28px !important;
+    box-sizing: border-box;
+  }
+}
+
+.mobileDrawerBtn {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobileDrawerBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 20px;
+    cursor: pointer;
+  }
+}
+
+.layout,
+.studentLayout {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+}
+
+.headerTitle {
+  font-size: 1.25rem !important;
 }

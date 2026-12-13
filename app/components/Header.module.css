@@ -608,13 +608,22 @@
 
   .menuToggle {
     display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 6px;
     order: 2;
     margin-left: auto;
   }
 
   .menuToggle span {
-    width: 22px;
-    height: 2px;
+    width: 24px;
+    height: 2.5px;
+    border-radius: 2px;
+    display: block;
   }
 
   .nav {
@@ -625,6 +634,8 @@
     height: 100vh;
     background: var(--theme-maroon);
     flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
     padding: 60px 20px 20px 20px;
     box-shadow: -4px 0 20px rgba(0, 0, 0, 0.3);
     transform: translateX(100%);
@@ -770,5 +781,27 @@
 
   .closeButton:hover {
     background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+.topBarRight {
+  overflow: hidden;
+  white-space: nowrap;
+  flex: 1;
+  max-width: 520px;
+}
+
+.topBarText {
+  display: inline-block;
+  padding-left: 100%;
+  animation: topBarMarquee 16s linear infinite;
+}
+
+@keyframes topBarMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
   }
 }

@@ -76,6 +76,7 @@ export default function AdminDashboardPage() {
     const [dashboardStats, setDashboardStats] = useState<RootDashboardStats | null>(null)
     const [totalExpensesAmount, setTotalExpensesAmount] = useState<number>(0)
     const [expensesList, setExpensesList] = useState<any[]>([])
+    const [invoicesList, setInvoicesList] = useState<any[]>([])
     const [monthlyFilterMonth, setMonthlyFilterMonth] = useState<number>(new Date().getMonth() + 1)
     const [monthlyFilterYear, setMonthlyFilterYear] = useState<number>(new Date().getFullYear())
     const [monthlyFilterBranch, setMonthlyFilterBranch] = useState<string>('all')
@@ -83,9 +84,15 @@ export default function AdminDashboardPage() {
     useEffect(() => {
         const fetchTotalExpenses = async () => {
             try {
-                const res = await fetch('/api/admin/expenses', { cache: 'no-store' })
+                const res = await fetch('/api/expenses', { cache: 'no-store' })
                 const data = await res.json()
-                const list = Array.isArray(data?.data) ? data.data : Array.isArray(data) ? data : []
+                const list = Array.isArray(data?.data)
+                    ? data.data
+                    : Array.isArray(data?.expenses)
+                        ? data.expenses
+                        : Array.isArray(data)
+                            ? data
+                            : []
                 setExpensesList(list)
                 const sum = list.reduce((acc: number, item: any) => acc + (Number(item?.amount) || 0), 0)
                 setTotalExpensesAmount(sum)
@@ -94,6 +101,37 @@ export default function AdminDashboardPage() {
             }
         }
         fetchTotalExpenses()
+        const fetchInvoices = async () => {
+            try {
+                const adminRole = localStorage.getItem('adminRole') || 'root'
+                const adminBranch = localStorage.getItem('adminBranch') || ''
+                const adminId = localStorage.getItem('adminId') || ''
+                const adminUsername = localStorage.getItem('adminUsername') || ''
+                const res = await fetch('/api/admin/invoices', {
+                    method: 'POST',
+                    cache: 'no-store',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        adminRole,
+                        adminBranch,
+                        adminId,
+                        adminUsername,
+                    }),
+                })
+                const data = await res.json()
+                const list = Array.isArray(data?.data)
+                    ? data.data
+                    : Array.isArray(data?.expenses)
+                        ? data.expenses
+                        : Array.isArray(data)
+                            ? data
+                            : []
+                setInvoicesList(list)
+            } catch {
+                // ignore
+            }
+        }
+        fetchInvoices()
     }, [])
 
     useEffect(() => {
@@ -237,9 +275,15 @@ export default function AdminDashboardPage() {
     useEffect(() => {
         const fetchTotalExpenses = async () => {
             try {
-                const res = await fetch('/api/admin/expenses', { cache: 'no-store' })
+                const res = await fetch('/api/expenses', { cache: 'no-store' })
                 const data = await res.json()
-                const list = Array.isArray(data?.data) ? data.data : Array.isArray(data) ? data : []
+                const list = Array.isArray(data?.data)
+                    ? data.data
+                    : Array.isArray(data?.expenses)
+                        ? data.expenses
+                        : Array.isArray(data)
+                            ? data
+                            : []
                 setExpensesList(list)
                 const sum = list.reduce((acc: number, item: any) => acc + (Number(item?.amount) || 0), 0)
                 setTotalExpensesAmount(sum)
@@ -248,6 +292,37 @@ export default function AdminDashboardPage() {
             }
         }
         fetchTotalExpenses()
+        const fetchInvoices = async () => {
+            try {
+                const adminRole = localStorage.getItem('adminRole') || 'root'
+                const adminBranch = localStorage.getItem('adminBranch') || ''
+                const adminId = localStorage.getItem('adminId') || ''
+                const adminUsername = localStorage.getItem('adminUsername') || ''
+                const res = await fetch('/api/admin/invoices', {
+                    method: 'POST',
+                    cache: 'no-store',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        adminRole,
+                        adminBranch,
+                        adminId,
+                        adminUsername,
+                    }),
+                })
+                const data = await res.json()
+                const list = Array.isArray(data?.data)
+                    ? data.data
+                    : Array.isArray(data?.expenses)
+                        ? data.expenses
+                        : Array.isArray(data)
+                            ? data
+                            : []
+                setInvoicesList(list)
+            } catch {
+                // ignore
+            }
+        }
+        fetchInvoices()
     }, [])
 
     useEffect(() => {
@@ -801,7 +876,16 @@ export default function AdminDashboardPage() {
 
                                 const matchesMonthYear = (dateStr?: string | null) => {
                                     if (!dateStr) return false
-                                    const d = new Date(dateStr)
+                                    const str = String(dateStr).trim()
+                                    const ymd = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)
+                                    if (ymd) {
+                                        return Number(ymd[2]) === monthlyFilterMonth && Number(ymd[1]) === monthlyFilterYear
+                                    }
+                                    const dmy = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/)
+                                    if (dmy) {
+                                        return Number(dmy[2]) === monthlyFilterMonth && Number(dmy[3]) === monthlyFilterYear
+                                    }
+                                    const d = new Date(str)
                                     if (isNaN(d.getTime())) return false
                                     return d.getMonth() + 1 === monthlyFilterMonth && d.getFullYear() === monthlyFilterYear
                                 }
@@ -812,28 +896,28 @@ export default function AdminDashboardPage() {
                                 }
 
                                 const monthlyExpenses = expensesList
-                                    .filter((item) => matchesMonthYear(item?.bill_date || item?.date || item?.created_at) && matchesBranch(item?.branch))
+                                    .filter((item) => matchesMonthYear(item?.expense_date || item?.bill_date || item?.date || item?.created_at) && matchesBranch(item?.branch))
                                     .reduce((acc: number, item: any) => acc + (Number(item?.amount) || 0), 0)
 
-                                const paidStudentsInMonth = students.filter(
-                                    (s: any) =>
-                                        matchesMonthYear(s?.created_at || s?.admission_date) &&
-                                        matchesBranch(s?.branch) &&
-                                        (Number(s?.amount_paid) || 0) > 0
+                                const paidStudentsInMonth = invoicesList.filter(
+                                    (inv: any) =>
+                                        matchesMonthYear(inv?.paidDate) &&
+                                        matchesBranch(inv?.branch) &&
+                                        (Number(inv?.amountPaid) || 0) > 0
                                 )
 
                                 const monthlyFeeCollected = paidStudentsInMonth
-                                    .reduce((acc: number, s: any) => acc + (Number(s?.amount_paid) || 0), 0)
+                                    .reduce((acc: number, inv: any) => acc + (Number(inv?.amountPaid) || 0), 0)
 
                                 const handleDownloadMonthlyFeeReport = () => {
                                     const headers = ['Form No', 'Student Name', 'Branch', 'Phone', 'Amount Paid', 'Date']
-                                    const rows = paidStudentsInMonth.map((s: any) => [
-                                        s.form_no || '',
-                                        s.full_name || '',
-                                        s.branch || '',
-                                        s.phone || '',
-                                        String(Number(s.amount_paid) || 0),
-                                        s.created_at || s.admission_date ? new Date(s.created_at || s.admission_date).toLocaleDateString('en-IN') : '',
+                                    const rows = paidStudentsInMonth.map((inv: any) => [
+                                        inv.formNo || '',
+                                        inv.fullName || '',
+                                        inv.branch || '',
+                                        inv.transactionId || '',
+                                        String(Number(inv.amountPaid) || 0),
+                                        inv.paidDate ? new Date(inv.paidDate).toLocaleDateString('en-IN') : '',
                                     ])
                                     const csv = [headers, ...rows]
                                         .map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','))
@@ -1036,18 +1120,18 @@ export default function AdminDashboardPage() {
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
-                                                                {paidStudentsInMonth.map((s: any, idx: number) => (
-                                                                    <tr key={s.admission_id || idx} style={{ borderBottom: '1px solid #f1f5f9', background: idx % 2 === 1 ? '#f8fafc' : '#ffffff' }}>
-                                                                        <td style={{ padding: '10px 14px' }}>{s.form_no || '—'}</td>
-                                                                        <td style={{ padding: '10px 14px', fontWeight: 600 }}>{s.full_name}</td>
-                                                                        <td style={{ padding: '10px 14px' }}>{s.branch || '—'}</td>
-                                                                        <td style={{ padding: '10px 14px' }}>{s.phone || '—'}</td>
+                                                                {paidStudentsInMonth.map((inv: any, idx: number) => (
+                                                                    <tr key={inv.donationId || idx} style={{ borderBottom: '1px solid #f1f5f9', background: idx % 2 === 1 ? '#f8fafc' : '#ffffff' }}>
+                                                                        <td style={{ padding: '10px 14px' }}>{inv.formNo || '—'}</td>
+                                                                        <td style={{ padding: '10px 14px', fontWeight: 600 }}>{inv.fullName}</td>
+                                                                        <td style={{ padding: '10px 14px' }}>{inv.branch || '—'}</td>
+                                                                        <td style={{ padding: '10px 14px' }}>{inv.transactionId || '—'}</td>
                                                                         <td style={{ padding: '10px 14px', fontWeight: 700, color: '#000000' }}>
-                                                                            ₹{(Number(s.amount_paid) || 0).toLocaleString()}
+                                                                            ₹{(Number(inv.amountPaid) || 0).toLocaleString()}
                                                                         </td>
                                                                         <td style={{ padding: '10px 14px' }}>
-                                                                            {s.created_at || s.admission_date
-                                                                                ? new Date(s.created_at || s.admission_date).toLocaleDateString('en-IN')
+                                                                            {inv.paidDate
+                                                                                ? new Date(inv.paidDate).toLocaleDateString('en-IN')
                                                                                 : '—'}
                                                                         </td>
                                                                     </tr>

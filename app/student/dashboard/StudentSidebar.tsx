@@ -5,8 +5,16 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import styles from './StudentSidebar.module.css'
 
-export default function StudentSidebar() {
+export default function StudentSidebar({ mobileOpen = false, onClose }: { mobileOpen?: boolean; onClose?: () => void }) {
     const [isCollapsed, setIsCollapsed] = useState(false)
+    const [internalMobileOpen, setInternalMobileOpen] = useState(false)
+    const isDrawerOpen = mobileOpen || internalMobileOpen
+
+    useEffect(() => {
+        const handler = () => setInternalMobileOpen(prev => !prev)
+        window.addEventListener('toggle-student-drawer', handler)
+        return () => window.removeEventListener('toggle-student-drawer', handler)
+    }, [])
     const [examFormEnabled, setExamFormEnabled] = useState(false)
     const [resultEnabled, setResultEnabled] = useState(false)
     const pathname = usePathname()
@@ -76,19 +84,24 @@ export default function StudentSidebar() {
     const menuItems = [...baseMenuItems, ...examItems, invoicesItem]
 
     return (
-        <aside className={`${styles.sidebar} ${isCollapsed ? styles.collapsed : ''}`}>
+        <>
+            {internalMobileOpen && (
+                <div
+                    onClick={() => setInternalMobileOpen(false)}
+                    style={{
+                        position: 'fixed',
+                        inset: 0,
+                        background: 'rgba(0, 0, 0, 0.45)',
+                        zIndex: 1000,
+                    }}
+                />
+            )}
+            <aside className={`${styles.sidebar} ${isCollapsed ? styles.collapsed : ''} ${isDrawerOpen ? styles.sidebarOpen : ''}`}>
             <div className={styles.sidebarHeader}>
                 <div className={styles.logo}>
                     <img src="/Logo.png" alt="Logo" className={styles.logoImage} />
                     {!isCollapsed && <span className={styles.logoText}>Student Portal</span>}
                 </div>
-                <button 
-                    className={styles.toggleButton}
-                    onClick={() => setIsCollapsed(!isCollapsed)}
-                    title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-                >
-                    {isCollapsed ? '→' : '←'}
-                </button>
             </div>
 
             <nav className={styles.nav}>
@@ -120,5 +133,6 @@ export default function StudentSidebar() {
                 </button>
             </div>
         </aside>
+        </>
     )
 }

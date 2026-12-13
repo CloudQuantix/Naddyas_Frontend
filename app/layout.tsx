@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
   icons: {
-    icon: '/fevicon.png',
+    icon: '/nad_dhyas.png',
   },
   twitter: {
     card: 'summary_large_image',

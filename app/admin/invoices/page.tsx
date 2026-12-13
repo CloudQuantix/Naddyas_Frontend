@@ -890,7 +890,12 @@ export default function AdminInvoicesPage() {
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
                         <div>
                             <h2>All Student Invoices</h2>
-                            <p>Fee payment records with Read and Delete ({filteredInvoices.length} records)</p>
+                            <p>
+                                Fee payment records with Read and Delete ({filteredInvoices.length} records) —{' '}
+                                <strong style={{ color: '#000000' }}>
+                                    Total Amount: ₹{filteredInvoices.reduce((sum, inv) => sum + (Number(inv.amountPaid) || 0), 0).toLocaleString('en-IN')}
+                                </strong>
+                            </p>
                         </div>
                     </div>
                 </div>

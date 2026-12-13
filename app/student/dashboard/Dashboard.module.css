@@ -56,14 +56,14 @@
 }
 
 .errorButton:hover {
-    background: #4C1D95;
+    background: #172554;
     transform: translateY(-2px);
     box-shadow: 0 10px 25px rgba(107, 70, 193, 0.3);
 }
 
 /* Welcome Section */
 .welcomeSection {
-    background: linear-gradient(135deg, #6B46C1 0%, #4C1D95 100%);
+    background: linear-gradient(135deg, #6B46C1 0%, #172554 100%);
     border-radius: 12px;
     padding: 20px;
     margin-bottom: 20px;
@@ -289,7 +289,7 @@
 .paymentValue {
     font-size: 1.5rem;
     font-weight: 700;
-    background: linear-gradient(135deg, #6B46C1 0%, #4C1D95 100%);
+    background: linear-gradient(135deg, #6B46C1 0%, #172554 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -297,7 +297,7 @@
 
 .payButton {
     padding: 0.75rem 1.75rem;
-    background: linear-gradient(135deg, #6B46C1 0%, #4C1D95 100%);
+    background: linear-gradient(135deg, #6B46C1 0%, #172554 100%);
     color: #fff;
     border: none;
     border-radius: 10px;
@@ -352,7 +352,7 @@
 }
 
 .historyTable thead {
-    background: linear-gradient(135deg, #6B46C1 0%, #4C1D95 100%);
+    background: linear-gradient(135deg, #6B46C1 0%, #172554 100%);
 }
 
 .historyTable thead tr th {
@@ -424,7 +424,7 @@
 }
 
 .admissionFormButton {
-    background: linear-gradient(135deg, var(--theme-maroon) 0%, var(--theme-maroon-dark) 100%);
+    background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
     color: white;
     border: none;
     padding: 8px 12px;
@@ -437,7 +437,7 @@
 }
 
 .admissionFormButton:hover {
-    background: linear-gradient(135deg, var(--theme-maroon-dark) 0%, #5a0000 100%);
+    background: linear-gradient(135deg, #1e40af 0%, #5a0000 100%);
     transform: translateY(-2px);
     box-shadow: 0 4px 8px rgba(26, 54, 93, 0.3);
 }
@@ -626,7 +626,7 @@
 }
 
 .submitButton {
-    background: linear-gradient(135deg, #6B46C1 0%, #4C1D95 100%);
+    background: linear-gradient(135deg, #6B46C1 0%, #172554 100%);
     color: #fff;
 }
 
@@ -695,7 +695,7 @@
     background: white;
     border-radius: 12px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    border: 2px solid var(--theme-maroon);
+    border: 2px solid #1e3a8a;
     overflow: visible;
     transition: transform 0.2s, box-shadow 0.2s;
     max-width: 600px;
@@ -712,7 +712,7 @@
 }
 
 .admissionFormHeader {
-    background: linear-gradient(135deg, var(--theme-maroon) 0%, var(--theme-maroon-dark) 100%);
+    background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
     color: white;
     padding: 16px 20px;
     display: flex;
@@ -775,7 +775,7 @@
 .admissionFormDownloadBtn {
     width: 100%;
     padding: 10px;
-    background: var(--theme-maroon);
+    background: #1e3a8a;
     color: white;
     border: none;
     border-radius: 8px;
@@ -786,7 +786,7 @@
 }
 
 .admissionFormDownloadBtn:hover {
-    background: var(--theme-maroon-dark);
+    background: #1e40af;
 }
 
 @media (max-width: 480px) {
@@ -805,4 +805,72 @@
     .admissionFormCard {
         max-width: 100%;
     }
+}
+
+@media (max-width: 768px) {
+  .statsGrid,
+  .cardsGrid,
+  .grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  .card,
+  .statCard,
+  .sectionCard {
+    border-radius: 14px !important;
+    padding: 16px !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+.feeTickerBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  padding: 8px 14px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.feeTickerTrack {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.feeTickerText {
+  display: inline-block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1e3a8a;
+  padding-left: 100%;
+  animation: feeTickerMove 16s linear infinite;
+}
+
+@keyframes feeTickerMove {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.feeTickerBtn {
+  flex-shrink: 0;
+  background: #1e3a8a;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
 }
