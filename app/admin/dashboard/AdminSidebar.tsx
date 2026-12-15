@@ -131,6 +131,15 @@ export default function AdminSidebar() {
                         <>
                             <li>
                                 <a
+                                    href="/admin/branches"
+                                    className={`${styles.navItem} ${isActive('/admin/branches') ? styles.active : ''}`}
+                                >
+                                    <span className={styles.navIcon}></span>
+                                    {isMenuOpen && <span>Branches</span>}
+                                </a>
+                            </li>
+                            <li>
+                                <a
                                     href="/admin/branch-managers"
                                     className={`${styles.navItem} ${isActive('/admin/branch-managers') ? styles.active : ''}`}
                                 >

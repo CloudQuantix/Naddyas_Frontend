@@ -525,11 +525,57 @@ export default function AllStudentsPage() {
             {/* Students Table */}
             <div className={layoutStyles.sectionCard}>
                 <div className={layoutStyles.sectionHeader}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', flexWrap: 'wrap', gap: '12px' }}>
                         <div>
                             <h2>All Student Records</h2>
                             <p>Complete list of all student records ({filteredStudents.length} records)</p>
                         </div>
+                        <button
+                            type="button"
+                            onClick={() => {
+                                const headers = ['Form No', 'Full Name', 'Branch', 'Year', 'Phone', 'Email', 'Total Fee', 'Amount Paid', 'Remaining Fee']
+                                const rows = filteredStudents.map((s) => {
+                                    const totalFee = s.total_fee ?? getExpectedFee(s.diploma_admission_year)
+                                    const paid = s.amount_paid || 0
+                                    const remaining = s.remaining_fee !== undefined && s.remaining_fee !== null
+                                        ? Math.max(0, s.remaining_fee)
+                                        : Math.max(0, totalFee - paid)
+                                    return [
+                                        s.form_no || '',
+                                        s.full_name || '',
+                                        s.branch || '',
+                                        s.diploma_admission_year || '',
+                                        s.phone || '',
+                                        s.email_id || '',
+                                        String(totalFee),
+                                        String(paid),
+                                        String(remaining),
+                                    ]
+                                })
+                                const csv = [headers, ...rows]
+                                    .map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','))
+                                    .join('\n')
+                                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
+                                const url = URL.createObjectURL(blob)
+                                const a = document.createElement('a')
+                                a.href = url
+                                a.download = 'student-records.csv'
+                                a.click()
+                                URL.revokeObjectURL(url)
+                            }}
+                            style={{
+                                padding: '8px 16px',
+                                borderRadius: '6px',
+                                border: 'none',
+                                background: '#0284c7',
+                                color: '#ffffff',
+                                fontWeight: 600,
+                                fontSize: '14px',
+                                cursor: 'pointer',
+                            }}
+                        >
+                            Download Excel
+                        </button>
                     </div>
                 </div>
                 <div className={layoutStyles.sectionBody}>

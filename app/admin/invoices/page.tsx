@@ -891,7 +891,7 @@ export default function AdminInvoicesPage() {
                         <div>
                             <h2>All Student Invoices</h2>
                             <p>
-                                Fee payment records with Read and Delete ({filteredInvoices.length} records) —{' '}
+                                Fee payment records ({filteredInvoices.length} records) —{' '}
                                 <strong style={{ color: '#000000' }}>
                                     Total Amount: ₹{filteredInvoices.reduce((sum, inv) => sum + (Number(inv.amountPaid) || 0), 0).toLocaleString('en-IN')}
                                 </strong>
@@ -971,14 +971,6 @@ export default function AdminInvoicesPage() {
                                                     title="View / Download Invoice"
                                                 >
                                                     Read
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => handleDelete(inv.donationId, inv.fullName)}
-                                                    className={`${layoutStyles.actionBtn} ${layoutStyles.delete}`}
-                                                    title="Delete this payment record"
-                                                >
-                                                    Delete
                                                 </button>
                                             </td>
                                         </tr>
