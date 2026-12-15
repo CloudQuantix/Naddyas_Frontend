@@ -19,7 +19,7 @@ export default function AdminSidebar() {
             const isHeadAdminLoggedIn = localStorage.getItem('isHeadAdminLoggedIn')
             const isBranchAdminLoggedIn = localStorage.getItem('isBranchAdmin')
 
-            if (adminRole === 'ROOT' || isRootAdminLoggedIn === 'true') {
+            if ((adminRole || '').toLowerCase() === 'root' || isRootAdminLoggedIn === 'true') {
                 setRole('root')
             } else if (isHeadAdminLoggedIn === 'true') {
                 setRole('head')
