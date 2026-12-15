@@ -25,17 +25,17 @@ export default function InvoicePage({ params }: { params: { id: string } }) {
     const router = useRouter();
 
     useEffect(() => {
-        // In a real app, you would fetch from an API like /api/invoice/[id]
+        // In a real app, you would fetch from an API like /api/data/[id]
         // But since we just created the record in Mongo, let's fetch it via a new API endpoint or simlulate for now.
         // Wait, we need a way to GET the student data.
 
         async function fetchInvoice() {
             try {
-                console.log('🔍 Fetching invoice for student ID:', params.id);
+                console.log('🔍 Fetching data for student ID:', params.id);
                 
                 // Add timestamp to prevent caching
                 const timestamp = new Date().getTime();
-                const url = `/api/invoice/${params.id}?t=${timestamp}`;
+                const url = `/api/data/${params.id}?t=${timestamp}`;
                 console.log('📡 API URL:', url);
                 
                 const res = await fetch(url, {
@@ -50,7 +50,7 @@ export default function InvoicePage({ params }: { params: { id: string } }) {
                 
                 if (res.ok) {
                     const student = await res.json();
-                    console.log('✅ Invoice data fetched:', { 
+                    console.log('✅ data data fetched:', { 
                         admissionId: params.id, 
                         amountPaid: student.amountPaid,
                         fullName: student.fullName,
@@ -88,7 +88,7 @@ export default function InvoicePage({ params }: { params: { id: string } }) {
                     });
                 } else {
                     const errorData = await res.json().catch(() => ({}));
-                    console.error('❌ Invoice fetch failed:', {
+                    console.error('❌ data fetch failed:', {
                         status: res.status,
                         statusText: res.statusText,
                         error: errorData,
@@ -96,11 +96,11 @@ export default function InvoicePage({ params }: { params: { id: string } }) {
                     });
                     
                     // Show detailed error message
-                    alert(`Invoice not found!\n\nStudent ID: ${params.id}\nStatus: ${res.status}\nError: ${errorData.error || 'Unknown error'}\n\nPlease check:\n1. Student ID is correct\n2. Student exists in database\n3. Backend server is running\n\nCheck browser console (F12) for details.`);
+                    alert(`data not found!\n\nStudent ID: ${params.id}\nStatus: ${res.status}\nError: ${errorData.error || 'Unknown error'}\n\nPlease check:\n1. Student ID is correct\n2. Student exists in database\n3. Backend server is running\n\nCheck browser console (F12) for details.`);
                 }
             } catch (error) {
-                console.error('💥 Invoice fetch error:', error);
-                alert(`Failed to fetch invoice!\n\nError: ${error instanceof Error ? error.message : 'Unknown error'}\n\nPlease check:\n1. Backend server is running\n2. Network connection\n3. Browser console (F12) for details`);
+                console.error('💥 data fetch error:', error);
+                alert(`Failed to fetch data!\n\nError: ${error instanceof Error ? error.message : 'Unknown error'}\n\nPlease check:\n1. Backend server is running\n2. Network connection\n3. Browser console (F12) for details`);
             } finally {
                 setLoading(false);
             }
@@ -111,7 +111,7 @@ export default function InvoicePage({ params }: { params: { id: string } }) {
 
     if (loading) return (
         <div style={{ padding: '50px', textAlign: 'center', fontFamily: 'Arial, sans-serif' }}>
-            <div style={{ fontSize: '18px', color: '#6b7280', marginBottom: '20px' }}>Loading Invoice...</div>
+            <div style={{ fontSize: '18px', color: '#6b7280', marginBottom: '20px' }}>Loading data...</div>
             <div style={{ fontSize: '14px', color: '#9ca3af' }}>Student ID: {params.id}</div>
         </div>
     );
@@ -120,10 +120,10 @@ export default function InvoicePage({ params }: { params: { id: string } }) {
         <div style={{ padding: '50px', textAlign: 'center', maxWidth: '600px', margin: '0 auto', fontFamily: 'Arial, sans-serif' }}>
             <div style={{ fontSize: '48px', marginBottom: '20px' }}>❌</div>
             <div style={{ fontSize: '24px', color: '#ef4444', marginBottom: '10px', fontWeight: 'bold' }}>
-                Invoice Not Found
+                data Not Found
             </div>
             <div style={{ color: '#6b7280', marginBottom: '30px', fontSize: '16px' }}>
-                Unable to find invoice for Student ID: <strong>{params.id}</strong>
+                Unable to find data for Student ID: <strong>{params.id}</strong>
             </div>
             
             <div style={{ 
@@ -207,11 +207,11 @@ export default function InvoicePage({ params }: { params: { id: string } }) {
                 </div>
             </div>
 
-            {/* Invoice Info */}
+            {/* data Info */}
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '40px' }}>
                 <div>
                     <p style={{ margin: '5px 0' }}><strong>Date:</strong> {data.date}</p>
-                    <p style={{ margin: '5px 0' }}><strong>Invoice No:</strong> {data.formNo || data.invoiceNumber}</p>
+                    <p style={{ margin: '5px 0' }}><strong>data No:</strong> {data.formNo || data.invoiceNumber}</p>
                 </div>
                 <div style={{ textAlign: 'right' }}>
                     <p style={{ margin: '5px 0' }}><strong>Branch:</strong> {data.branch}</p>
@@ -226,7 +226,7 @@ export default function InvoicePage({ params }: { params: { id: string } }) {
                     <p style={{ margin: '5px 0' }}><strong>PAN Card:</strong> {data.panCard || 'N/A'}</p>
                     <p style={{ margin: '5px 0' }}><strong>Aadhar Card:</strong> {data.aadharCard || 'N/A'}</p>
                     <p style={{ margin: '5px 0' }}><strong>Mobile No:</strong> {data.phone || 'N/A'}</p>
-                    <p style={{ margin: '5px 0' }}><strong>Diploma Year:</strong> {data.diplomaAdmissionYear || 'N/A'}</p>
+                    <p style={{ margin: '5px 0' }}><strong>{((data as any).programType || (data as any).program_type || "").toLowerCase() === "degree" || data.diplomaAdmissionYear === "Fourth Year" ? "Degree Year:" : "Diploma Year:"}</strong> {data.diplomaAdmissionYear || 'N/A'}</p>
                 </div>
             </div>
 
@@ -259,7 +259,7 @@ export default function InvoicePage({ params }: { params: { id: string } }) {
             {/* Footer */}
             <div style={{ textAlign: 'center', marginTop: '60px', color: '#777', fontSize: '12px' }}>
                 <p>Thank you for joining Swargumphan!</p>
-                <p>This is a computer generated invoice and does not require a signature.</p>
+                <p>This is a computer generated data and does not require a signature.</p>
             </div>
 
             {/* Print Button */}
@@ -276,7 +276,7 @@ export default function InvoicePage({ params }: { params: { id: string } }) {
                         cursor: 'pointer'
                     }}
                 >
-                    Print / Download Invoice
+                    Print / Download data
                 </button>
             </div>
 

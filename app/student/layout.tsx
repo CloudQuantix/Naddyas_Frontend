@@ -33,9 +33,9 @@ export default function StudentRootLayout({ children }: { children: ReactNode })
                 >
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                         <img
-                            src="/images/swargumphan-logo.png"
-                            alt="Swargumphan Sangeet Vidyalaya"
-                            style={{ height: '38px', width: 'auto', objectFit: 'contain', background: '#ffffff', borderRadius: '6px', padding: '2px' }}
+                            src="/nad_dhyas.png"
+                            alt="Nad Dhyas Logo"
+                            style={{ height: '38px', width: '38px', objectFit: 'cover', borderRadius: '50%', background: '#ffffff', padding: '2px' }}
                         />
                         <span style={{ fontSize: '0.98rem', fontWeight: 700, color: '#ffffff' }}>
                             Swargumphan Sangeet Vidyalaya

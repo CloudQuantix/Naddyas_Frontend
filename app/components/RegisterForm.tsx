@@ -494,7 +494,7 @@ export default function RegisterForm() {
                             <td>${data.danceSubject || 'Not Selected'}</td>
                         </tr>
                         <tr>
-                            <td>Diploma Admission Year:</td>
+                            <td>${(data.programType || formData.programType || 'Diploma') === 'Degree' ? 'Degree Admission Year:' : 'Diploma Admission Year:'}</td>
                             <td>${data.diplomaAdmissionYear || 'N/A'}</td>
                         </tr>
                         <tr>

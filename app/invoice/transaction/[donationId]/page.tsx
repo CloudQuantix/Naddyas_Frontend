@@ -34,11 +34,11 @@ export default function TransactionInvoicePage() {
         async function fetchInvoice() {
             try {
                 console.log(`[INVOICE] Fetching transaction invoice for donation ID: ${donationId}`);
-                
+
                 const timestamp = new Date().getTime();
                 const url = `/api/invoice/transaction/${donationId}?t=${timestamp}`;
                 console.log(`[INVOICE] API URL: ${url}`);
-                
+
                 const res = await fetch(url, {
                     cache: 'no-store',
                     headers: {
@@ -46,9 +46,9 @@ export default function TransactionInvoicePage() {
                         'Pragma': 'no-cache'
                     }
                 });
-                
+
                 console.log(`[INVOICE] Response status: ${res.status}`);
-                
+
                 if (res.ok) {
                     const invoiceData = await res.json();
                     console.log('[INVOICE] Received data, amount:', invoiceData.amountPaid);
@@ -73,7 +73,7 @@ export default function TransactionInvoicePage() {
                     // Generate unique serial number
                     const generatedSerialNo = `SR-TXN-${donationId}-${Math.random().toString(36).substr(2, 6).toUpperCase()}`;
                     setSerialNo(generatedSerialNo);
-                    
+
                     setData({
                         ...invoiceData,
                         course: courseDetails
@@ -86,7 +86,7 @@ export default function TransactionInvoicePage() {
                         error: errorData,
                         donationId
                     });
-                    
+
                     alert(`Invoice not found!\n\nTransaction ID: ${donationId}\nStatus: ${res.status}\nError: ${errorData.error || 'Unknown error'}\n\nPlease check:\n1. Transaction ID is correct\n2. Payment exists in database\n3. Backend server is running\n\nCheck browser console (F12) for details.`);
                 }
             } catch (error) {
@@ -106,7 +106,7 @@ export default function TransactionInvoicePage() {
             <div style={{ fontSize: '14px', color: '#9ca3af' }}>Transaction ID: {donationId}</div>
         </div>
     );
-    
+
     if (!data) return (
         <div style={{ padding: '50px', textAlign: 'center', maxWidth: '600px', margin: '0 auto', fontFamily: 'Arial, sans-serif' }}>
             <div style={{ fontSize: '48px', marginBottom: '20px' }}>❌</div>
@@ -116,11 +116,11 @@ export default function TransactionInvoicePage() {
             <div style={{ color: '#6b7280', marginBottom: '30px', fontSize: '16px' }}>
                 Unable to find invoice for Transaction ID: <strong>{donationId}</strong>
             </div>
-            
-            <div style={{ 
-                background: '#f3f4f6', 
-                padding: '20px', 
-                borderRadius: '8px', 
+
+            <div style={{
+                background: '#f3f4f6',
+                padding: '20px',
+                borderRadius: '8px',
                 marginBottom: '30px',
                 textAlign: 'left'
             }}>
@@ -135,9 +135,9 @@ export default function TransactionInvoicePage() {
                 </ul>
             </div>
 
-            <div style={{ 
-                background: '#fef3c7', 
-                padding: '15px', 
+            <div style={{
+                background: '#fef3c7',
+                padding: '15px',
                 borderRadius: '8px',
                 border: '1px solid #fcd34d',
                 marginBottom: '20px'
@@ -148,8 +148,8 @@ export default function TransactionInvoicePage() {
             </div>
 
             <div style={{ display: 'flex', gap: '10px', justifyContent: 'center', flexWrap: 'wrap' }}>
-                <button 
-                    onClick={() => window.location.reload()} 
+                <button
+                    onClick={() => window.location.reload()}
                     style={{
                         padding: '12px 24px',
                         background: '#3b82f6',
@@ -163,8 +163,8 @@ export default function TransactionInvoicePage() {
                 >
                     🔄 Retry
                 </button>
-                <button 
-                    onClick={() => window.history.back()} 
+                <button
+                    onClick={() => window.history.back()}
                     style={{
                         padding: '12px 24px',
                         background: '#6b7280',
@@ -239,8 +239,9 @@ export default function TransactionInvoicePage() {
                 <div style={{ marginTop: '15px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', fontSize: '14px' }}>
                     <p style={{ margin: '5px 0' }}><strong>PAN Card:</strong> {data.panCard || 'N/A'}</p>
                     <p style={{ margin: '5px 0' }}><strong>Aadhar Card:</strong> {data.aadharCard || 'N/A'}</p>
+                    <p style={{ margin: '5px 0' }}><strong>Course Type:</strong> {((data as any).programType || (data as any).program_type || '').toLowerCase() === 'degree' || data.diplomaAdmissionYear === 'Fourth Year' ? 'Degree' : 'Diploma'}</p>
                     <p style={{ margin: '5px 0' }}><strong>Mobile No:</strong> {data.phone || 'N/A'}</p>
-                    <p style={{ margin: '5px 0' }}><strong>Diploma Year:</strong> {data.diplomaAdmissionYear || 'N/A'}</p>
+                    <p style={{ margin: '5px 0' }}><strong>{((data as any).programType || (data as any).program_type || "").toLowerCase() === "degree" || data.diplomaAdmissionYear === "Fourth Year" ? "Degree Year:" : ((data as any).programType || (data as any).program_type || "").toLowerCase() === "diploma" ? "Diploma Year:" : "Admission Year:"}</strong> {data.diplomaAdmissionYear || 'N/A'}</p>
                 </div>
             </div>
 

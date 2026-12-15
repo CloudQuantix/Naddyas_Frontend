@@ -95,15 +95,26 @@ export default function AdminSidebar() {
                         </a>
                     </li>
                     {(role === 'root' || role === 'branch') && (
-                        <li>
-                            <a
-                                href="/admin/students"
-                                className={`${styles.navItem} ${isActive('/admin/students') ? styles.active : ''}`}
-                            >
-                                <span className={styles.navIcon}></span>
-                                {isMenuOpen && <span>Student Records</span>}
-                            </a>
-                        </li>
+                        <>
+                            <li>
+                                <a
+                                    href="/admin/students"
+                                    className={`${styles.navItem} ${isActive('/admin/students') ? styles.active : ''}`}
+                                >
+                                    <span className={styles.navIcon}></span>
+                                    {isMenuOpen && <span>Student Records</span>}
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    href="/admin/promote"
+                                    className={`${styles.navItem} ${isActive('/admin/promote') ? styles.active : ''}`}
+                                >
+                                    <span className={styles.navIcon}></span>
+                                    {isMenuOpen && <span>Promote Students</span>}
+                                </a>
+                            </li>
+                        </>
                     )}
                     {role === 'branch' && (
                         <li>

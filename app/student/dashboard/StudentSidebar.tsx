@@ -79,7 +79,7 @@ export default function StudentSidebar({ mobileOpen = false, onClose }: { mobile
 
     const examItems = [
         ...(examFormEnabled ? [examFormItem] : []),
-        ...(resultEnabled ? [resultItem] : []),
+        resultItem,
     ]
     const menuItems = [...baseMenuItems, ...examItems, invoicesItem]
 
@@ -99,7 +99,7 @@ export default function StudentSidebar({ mobileOpen = false, onClose }: { mobile
             <aside className={`${styles.sidebar} ${isCollapsed ? styles.collapsed : ''} ${isDrawerOpen ? styles.sidebarOpen : ''}`}>
             <div className={styles.sidebarHeader}>
                 <div className={styles.logo}>
-                    <img src="/Logo.png" alt="Logo" className={styles.logoImage} />
+                    <img src="/nad_dhyas.png" alt="Nad Dhyas Logo" className={styles.logoImage} style={{ borderRadius: '50%', objectFit: 'cover' }} />
                     {!isCollapsed && <span className={styles.logoText}>Student Portal</span>}
                 </div>
             </div>

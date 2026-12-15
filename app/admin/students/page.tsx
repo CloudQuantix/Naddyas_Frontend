@@ -710,67 +710,14 @@ export default function AllStudentsPage() {
                             </button>
                         </div>
                         <form onSubmit={handleUpdateStudent}>
-                            <div style={{ display: 'grid', gap: '16px', gridTemplateColumns: '1fr 1fr' }}>
+                            <div style={{ display: 'grid', gap: '16px', gridTemplateColumns: '1fr' }}>
                                 <div>
                                     <label style={{ display: 'block', marginBottom: '6px', fontWeight: 500, fontSize: '14px' }}>Full Name *</label>
-                                    <input name="fullName" value={editFormData.fullName} onChange={handleEditChange} required style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid #d1d5db' }} />
+                                    <input name="fullName" value={editFormData.fullName} onChange={handleEditChange} required style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid #d1d5db', boxSizing: 'border-box' }} />
                                 </div>
                                 <div>
-                                    <label style={{ display: 'block', marginBottom: '6px', fontWeight: 500, fontSize: '14px' }}>Form No</label>
-                                    <input name="formNo" value={editFormData.formNo} onChange={handleEditChange} style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid #d1d5db' }} />
-                                </div>
-                                <div>
-                                    <label style={{ display: 'block', marginBottom: '6px', fontWeight: 500, fontSize: '14px' }}>Branch</label>
-                                    <input name="branch" value={editFormData.branch} onChange={handleEditChange} style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid #d1d5db' }} />
-                                </div>
-                                <div>
-                                    <label style={{ display: 'block', marginBottom: '6px', fontWeight: 500, fontSize: '14px' }}>Admission Date</label>
-                                    <input name="admissionDate" type="date" value={editFormData.admissionDate} onChange={handleEditChange} style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid #d1d5db' }} />
-                                </div>
-                                <div style={{ gridColumn: '1 / -1' }}>
-                                    <label style={{ display: 'block', marginBottom: '6px', fontWeight: 500, fontSize: '14px' }}>Address</label>
-                                    <input name="address" value={editFormData.address} onChange={handleEditChange} style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid #d1d5db' }} />
-                                </div>
-                                <div>
-                                    <label style={{ display: 'block', marginBottom: '6px', fontWeight: 500, fontSize: '14px' }}>Phone</label>
-                                    <input name="phone" value={editFormData.phone} onChange={handleEditChange} style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid #d1d5db' }} />
-                                </div>
-                                <div>
-                                    <label style={{ display: 'block', marginBottom: '6px', fontWeight: 500, fontSize: '14px' }}>Email</label>
-                                    <input name="emailId" type="email" value={editFormData.emailId} onChange={handleEditChange} style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid #d1d5db' }} />
-                                </div>
-                                <div>
-                                    <label style={{ display: 'block', marginBottom: '6px', fontWeight: 500, fontSize: '14px' }}>Date of Birth</label>
-                                    <input name="dateOfBirth" type="date" value={editFormData.dateOfBirth} onChange={handleEditChange} style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid #d1d5db' }} />
-                                </div>
-                                <div>
-                                    <label style={{ display: 'block', marginBottom: '6px', fontWeight: 500, fontSize: '14px' }}>Year</label>
-                                    <select name="diplomaAdmissionYear" value={editFormData.diplomaAdmissionYear} onChange={handleEditChange} style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid #d1d5db' }}>
-                                        <option value="">Select</option>
-                                        <option value="First Year">First Year</option>
-                                        <option value="Second Year">Second Year</option>
-                                        <option value="Third Year">Third Year</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label style={{ display: 'block', marginBottom: '6px', fontWeight: 500, fontSize: '14px' }}>Joining Date</label>
-                                    <input name="joiningDate" type="date" value={editFormData.joiningDate} onChange={handleEditChange} style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid #d1d5db' }} />
-                                </div>
-                                <div>
-                                    <label style={{ display: 'block', marginBottom: '6px', fontWeight: 500, fontSize: '14px' }}>Instrument</label>
-                                    <input name="instrumentalSelection" value={editFormData.instrumentalSelection} onChange={handleEditChange} style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid #d1d5db' }} />
-                                </div>
-                                <div>
-                                    <label style={{ display: 'block', marginBottom: '6px', fontWeight: 500, fontSize: '14px' }}>Vocal</label>
-                                    <input name="indianClassicalVocal" value={editFormData.indianClassicalVocal} onChange={handleEditChange} style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid #d1d5db' }} />
-                                </div>
-                                <div>
-                                    <label style={{ display: 'block', marginBottom: '6px', fontWeight: 500, fontSize: '14px' }}>Dance</label>
-                                    <input name="dance" value={editFormData.dance} onChange={handleEditChange} style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid #d1d5db' }} />
-                                </div>
-                                <div style={{ gridColumn: '1 / -1' }}>
-                                    <label style={{ display: 'block', marginBottom: '6px', fontWeight: 500, fontSize: '14px' }}>Education / Job Details</label>
-                                    <textarea name="educationJobDetails" value={editFormData.educationJobDetails} onChange={handleEditChange} rows={3} style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid #d1d5db', resize: 'vertical' }} />
+                                    <label style={{ display: 'block', marginBottom: '6px', fontWeight: 500, fontSize: '14px' }}>Phone No</label>
+                                    <input name="phone" value={editFormData.phone} onChange={handleEditChange} style={{ width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid #d1d5db', boxSizing: 'border-box' }} />
                                 </div>
                             </div>
                             <div style={{ display: 'flex', gap: '12px', marginTop: '24px', justifyContent: 'flex-end' }}>

@@ -207,6 +207,15 @@ export default function StudentProfile() {
                     <div className={styles.cardBody}>
                         <div className={styles.infoGrid}>
                             <div className={styles.infoItem}>
+                                <span className={styles.label}>Program:</span>
+                                <span className={styles.value}>
+                                    {((studentData as any).programType || (studentData as any).program_type || '').toLowerCase() === 'degree' ||
+                                    studentData.diplomaAdmissionYear === 'Fourth Year'
+                                        ? 'Degree'
+                                        : 'Diploma'}
+                                </span>
+                            </div>
+                            <div className={styles.infoItem}>
                                 <span className={styles.label}>Course Type:</span>
                                 <span className={styles.value}>{studentData.musicType || 'N/A'}</span>
                             </div>

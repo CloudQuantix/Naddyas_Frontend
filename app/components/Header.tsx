@@ -97,7 +97,7 @@ export default function Header({ transparent = false }: { transparent?: boolean 
           </div>
           <div className={styles.topBarRight}>
             <span className={styles.topBarText}>
-              Naddyas Foundation run by Swargumphan Music Institute
+              Nad Dhyas Foundation run by Swargumphan Music Institute
             </span>
           </div>
         </div>
