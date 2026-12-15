@@ -692,13 +692,6 @@ export default function AllStudentsPage() {
                                                     >
                                                         Edit
                                                     </button>
-                                                    <button
-                                                        onClick={() => handleDeleteStudent(student.admission_id, student.full_name)}
-                                                        className={`${layoutStyles.actionBtn} ${layoutStyles.delete}`}
-                                                        title={isRootAdmin ? 'Delete Student' : 'Only root administrators can delete'}
-                                                    >
-                                                        Delete
-                                                    </button>
                                                 </div>
                                             </td>
                                         </tr>

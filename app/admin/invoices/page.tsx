@@ -943,6 +943,7 @@ export default function AdminInvoicesPage() {
                                         <th>Date</th>
                                         <th>Transaction ID</th>
                                         <th>Payment Type</th>
+                                        <th>Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -960,7 +961,27 @@ export default function AdminInvoicesPage() {
                                                 {inv.transactionId || '-'}
                                             </td>
                                             <td>
-                                                <span className={layoutStyles.statusBadge}>{inv.paymentType || '-'}</span>
+                                                <span className={layoutStyles.statusBadge}>
+                                                    {(() => {
+                                                        const pt = (inv.paymentType || '').toLowerCase()
+                                                        if (pt.includes('exam')) return 'Exam Form Fee'
+                                                        if (pt.includes('admission') || pt.includes('one time') || Number(inv.amountPaid) === 200) {
+                                                            return 'Admission Form Fee'
+                                                        }
+                                                        if (pt.includes('installment') || pt.includes('fee')) return 'Course Fee'
+                                                        return inv.paymentType || '-'
+                                                    })()}
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => handleRead(inv.donationId)}
+                                                    className={`${layoutStyles.actionBtn} ${layoutStyles.edit}`}
+                                                    title="Download Invoice"
+                                                >
+                                                    Download Invoice
+                                                </button>
                                             </td>
                                         </tr>
                                     ))}

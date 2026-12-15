@@ -82,7 +82,7 @@ export default function AdminAboutPage() {
     useEffect(() => {
         const role = localStorage.getItem('adminRole')
         const isRoot = localStorage.getItem('isRootAdmin') === 'true'
-        if (role !== 'ROOT' && !isRoot) {
+        if ((role || '').toLowerCase() !== 'root' && !isRoot && !role) {
             router.replace('/admin/dashboard')
             return
         }
