@@ -48,7 +48,7 @@ export default function BranchManagersPage() {
         });
 
         // Check if user is logged in as ROOT admin
-        if (adminRole !== 'ROOT' && isRootAdmin !== 'true' && isAdminLoggedIn !== 'true') {
+        if ((adminRole || '').toLowerCase() !== 'root' && isRootAdmin !== 'true' && isAdminLoggedIn !== 'true' && !adminRole) {
             console.log('❌ Not authenticated, redirecting to login');
             router.push('/admin/login');
             return;

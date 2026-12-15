@@ -667,14 +667,14 @@ export default function AdminDashboardPage() {
                             <>
                                 <div className={`${layoutStyles.statCard} ${layoutStyles.info}`}>
                                     <div className={layoutStyles.statContent}>
-                                        <h3>💰 Total Expected Fee</h3>
+                                        <h3>Total Expected Fee</h3>
                                         <div className={layoutStyles.statValue}>₹{((dashboardStats.totalExpectedFee || dashboardStats.totalStudents * 10000) || 0).toLocaleString()}</div>
                                         <p className={layoutStyles.statSubtext}>Based on diploma year fees</p>
                                     </div>
                                 </div>
                                 <div className={`${layoutStyles.statCard} ${layoutStyles.success}`}>
                                     <div className={layoutStyles.statContent}>
-                                        <h3>✅ Paid Fees</h3>
+                                        <h3>Paid Fees</h3>
                                         <div className={layoutStyles.statValue}>₹{dashboardStats.totalFees.toLocaleString()}</div>
                                         <p className={layoutStyles.statSubtext}>
                                             {((dashboardStats.totalFees / (dashboardStats.totalExpectedFee || dashboardStats.totalStudents * 10000 || 1)) * 100).toFixed(1)}% collected
@@ -683,7 +683,7 @@ export default function AdminDashboardPage() {
                                 </div>
                                 <div className={`${layoutStyles.statCard} ${layoutStyles.warning}`}>
                                     <div className={layoutStyles.statContent}>
-                                        <h3>⏳ Remaining Fees</h3>
+                                        <h3>Remaining Fees</h3>
                                         <div className={layoutStyles.statValue}>₹{((dashboardStats.remainingFees || ((dashboardStats.totalExpectedFee || dashboardStats.totalStudents * 10000) - dashboardStats.totalFees)) || 0).toLocaleString()}</div>
                                         <p className={layoutStyles.statSubtext}>{dashboardStats.studentsWithRemainingFee || 0} students with pending fees</p>
                                     </div>
