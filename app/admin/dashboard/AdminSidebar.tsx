@@ -127,7 +127,7 @@ export default function AdminSidebar() {
                             </a>
                         </li>
                     )}
-                    {role === 'root' && (
+                    {(role === 'root' || role === 'branch' || role === 'head') && (
                         <>
                             <li>
                                 <a
