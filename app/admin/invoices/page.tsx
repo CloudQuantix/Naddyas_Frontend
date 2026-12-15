@@ -943,7 +943,6 @@ export default function AdminInvoicesPage() {
                                         <th>Date</th>
                                         <th>Transaction ID</th>
                                         <th>Payment Type</th>
-                                        <th>Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -962,16 +961,6 @@ export default function AdminInvoicesPage() {
                                             </td>
                                             <td>
                                                 <span className={layoutStyles.statusBadge}>{inv.paymentType || '-'}</span>
-                                            </td>
-                                            <td>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => handleRead(inv.donationId)}
-                                                    className={`${layoutStyles.actionBtn} ${layoutStyles.edit}`}
-                                                    title="View / Download Invoice"
-                                                >
-                                                    Read
-                                                </button>
                                             </td>
                                         </tr>
                                     ))}

@@ -4,7 +4,7 @@ import path from 'path'
 import os from 'os'
 
 const BACKEND_URL = process.env.BACKEND_URL || 'http://localhost:3001'
-const INITIAL_VISITOR_COUNT = 900
+const INITIAL_VISITOR_COUNT = 0
 
 function readLocalCount(): number {
     const candidates = [
