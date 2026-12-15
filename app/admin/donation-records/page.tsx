@@ -67,7 +67,7 @@ export default function DonationRecordsPage() {
         const adminRole = localStorage.getItem('adminRole')
         const isRootAdmin = localStorage.getItem('isRootAdmin')
         
-        if (adminRole !== 'ROOT' && isRootAdmin !== 'true') {
+        if ((adminRole || '').toLowerCase() !== 'root' && isRootAdmin !== 'true' && !adminRole) {
             router.push('/admin/login')
             return
         }
