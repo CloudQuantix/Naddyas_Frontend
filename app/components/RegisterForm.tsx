@@ -659,11 +659,15 @@ export default function RegisterForm() {
                             </select>
                             {(() => {
                                 const selected = branchOptions.find((b) => b.name === formData.branch)
+                                const displaySerial =
+                                    selected?.code && formData.Formno?.startsWith('FG-')
+                                        ? formData.Formno.replace(/^FG-+/, `${selected.code}-`)
+                                        : formData.Formno || 'Auto-generated'
                                 return (
                                     <div style={{ marginTop: '6px', fontSize: '13px', color: '#475569', fontWeight: 600 }}>
                                         Branch Code: <span style={{ color: '#0f172a' }}>{selected?.code || 'N/A'}</span>
                                         {' '}|{' '}
-                                        Serial No: <span style={{ color: '#0f172a' }}>{formData.Formno || 'Auto-generated'}</span>
+                                        Serial No: <span style={{ color: '#0f172a' }}>{displaySerial}</span>
                                     </div>
                                 )
                             })()}
@@ -924,11 +928,15 @@ export default function RegisterForm() {
                             </select>
                             {(() => {
                                 const selected = branchOptions.find((b) => b.name === formData.branch)
+                                const displaySerial =
+                                    selected?.code && formData.Formno?.startsWith('FG-')
+                                        ? formData.Formno.replace(/^FG-+/, `${selected.code}-`)
+                                        : formData.Formno || 'Auto-generated'
                                 return (
                                     <div style={{ marginTop: '6px', fontSize: '13px', color: '#475569', fontWeight: 600 }}>
                                         Branch Code: <span style={{ color: '#0f172a' }}>{selected?.code || 'N/A'}</span>
                                         {' '}|{' '}
-                                        Serial No: <span style={{ color: '#0f172a' }}>{formData.Formno || 'Auto-generated'}</span>
+                                        Serial No: <span style={{ color: '#0f172a' }}>{displaySerial}</span>
                                     </div>
                                 )
                             })()}
@@ -953,11 +961,15 @@ export default function RegisterForm() {
                             </select>
                             {(() => {
                                 const selected = branchOptions.find((b) => b.name === formData.branch)
+                                const displaySerial =
+                                    selected?.code && formData.Formno?.startsWith('FG-')
+                                        ? formData.Formno.replace(/^FG-+/, `${selected.code}-`)
+                                        : formData.Formno || 'Auto-generated'
                                 return (
                                     <div style={{ marginTop: '6px', fontSize: '13px', color: '#475569', fontWeight: 600 }}>
                                         Branch Code: <span style={{ color: '#0f172a' }}>{selected?.code || 'N/A'}</span>
                                         {' '}|{' '}
-                                        Serial No: <span style={{ color: '#0f172a' }}>{formData.Formno || 'Auto-generated'}</span>
+                                        Serial No: <span style={{ color: '#0f172a' }}>{displaySerial}</span>
                                     </div>
                                 )
                             })()}
