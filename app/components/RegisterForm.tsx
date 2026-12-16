@@ -4,11 +4,11 @@ import { useState, useEffect } from 'react'
 import styles from './RegisterForm.module.css'
 
 export default function RegisterForm() {
-    const [branchOptions, setBranchOptions] = useState<{ name: string; label?: string }[]>([
-        { name: 'Karmaveer Nagar Society', label: 'Karmaveer Nagar' },
-        { name: 'Godoli, Satara' },
-        { name: 'Krantismruti, Satara' },
-        { name: 'Karad' },
+    const [branchOptions, setBranchOptions] = useState<{ name: string; label?: string; code?: string }[]>([
+        { name: 'Karmaveer Nagar Society', label: 'Karmaveer Nagar', code: 'S-KR' },
+        { name: 'Godoli, Satara', code: 'S-GO' },
+        { name: 'Krantismruti, Satara', code: 'S-KS' },
+        { name: 'Karad', code: 'K-VA' },
     ])
 
     useEffect(() => {
@@ -17,7 +17,13 @@ export default function RegisterForm() {
             if (saved) {
                 const parsed = JSON.parse(saved)
                 if (Array.isArray(parsed) && parsed.length > 0) {
-                    setBranchOptions(parsed.map((b: any) => ({ name: b.name, label: b.name === 'Karmaveer Nagar Society' ? 'Karmaveer Nagar' : b.name })))
+                    setBranchOptions(
+                        parsed.map((b: any) => ({
+                            name: b.name,
+                            label: b.name === 'Karmaveer Nagar Society' ? 'Karmaveer Nagar' : b.name,
+                            code: b.code || '',
+                        }))
+                    )
                 }
             }
         } catch {
@@ -651,6 +657,16 @@ export default function RegisterForm() {
                                     </option>
                                 ))}
                             </select>
+                            {(() => {
+                                const selected = branchOptions.find((b) => b.name === formData.branch)
+                                return (
+                                    <div style={{ marginTop: '6px', fontSize: '13px', color: '#475569', fontWeight: 600 }}>
+                                        Branch Code: <span style={{ color: '#0f172a' }}>{selected?.code || 'N/A'}</span>
+                                        {' '}|{' '}
+                                        Serial No: <span style={{ color: '#0f172a' }}>{formData.Formno || 'Auto-generated'}</span>
+                                    </div>
+                                )
+                            })()}
                         </div>
 
                         <div className={styles.row}>
@@ -906,6 +922,16 @@ export default function RegisterForm() {
                                 <option value="Diploma">Diploma</option>
                                 <option value="Degree">Degree</option>
                             </select>
+                            {(() => {
+                                const selected = branchOptions.find((b) => b.name === formData.branch)
+                                return (
+                                    <div style={{ marginTop: '6px', fontSize: '13px', color: '#475569', fontWeight: 600 }}>
+                                        Branch Code: <span style={{ color: '#0f172a' }}>{selected?.code || 'N/A'}</span>
+                                        {' '}|{' '}
+                                        Serial No: <span style={{ color: '#0f172a' }}>{formData.Formno || 'Auto-generated'}</span>
+                                    </div>
+                                )
+                            })()}
                         </div>
 
                         <div className={styles.formGroup}>
@@ -925,6 +951,16 @@ export default function RegisterForm() {
                                     <option value="Fourth Year">Fourth Year</option>
                                 )}
                             </select>
+                            {(() => {
+                                const selected = branchOptions.find((b) => b.name === formData.branch)
+                                return (
+                                    <div style={{ marginTop: '6px', fontSize: '13px', color: '#475569', fontWeight: 600 }}>
+                                        Branch Code: <span style={{ color: '#0f172a' }}>{selected?.code || 'N/A'}</span>
+                                        {' '}|{' '}
+                                        Serial No: <span style={{ color: '#0f172a' }}>{formData.Formno || 'Auto-generated'}</span>
+                                    </div>
+                                )
+                            })()}
                         </div>
 
                         <div className={styles.formGroup}>
