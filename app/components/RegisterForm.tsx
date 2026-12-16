@@ -4,6 +4,27 @@ import { useState, useEffect } from 'react'
 import styles from './RegisterForm.module.css'
 
 export default function RegisterForm() {
+    const [branchOptions, setBranchOptions] = useState<{ name: string; label?: string }[]>([
+        { name: 'Karmaveer Nagar Society', label: 'Karmaveer Nagar' },
+        { name: 'Godoli, Satara' },
+        { name: 'Krantismruti, Satara' },
+        { name: 'Karad' },
+    ])
+
+    useEffect(() => {
+        try {
+            const saved = localStorage.getItem('customBranches')
+            if (saved) {
+                const parsed = JSON.parse(saved)
+                if (Array.isArray(parsed) && parsed.length > 0) {
+                    setBranchOptions(parsed.map((b: any) => ({ name: b.name, label: b.name === 'Karmaveer Nagar Society' ? 'Karmaveer Nagar' : b.name })))
+                }
+            }
+        } catch {
+            // keep defaults
+        }
+    }, [])
+
     const [formData, setFormData] = useState({
         Admissiondate: new Date().toISOString().split('T')[0],
         branch: 'Karmaveer Nagar Society',
@@ -624,10 +645,11 @@ export default function RegisterForm() {
                                 onChange={handleChange}
                                 className={styles.input}
                             >
-                                <option value="Karmaveer Nagar Society">Karmaveer Nagar</option>
-                                <option value="Godoli, Satara">Godoli, Satara</option>
-                                <option value="Krantismruti, Satara">Krantismruti, Satara</option>
-                                <option value="Karad">Karad</option>
+                                {branchOptions.map((b) => (
+                                    <option key={b.name} value={b.name}>
+                                        {b.label || b.name}
+                                    </option>
+                                ))}
                             </select>
                         </div>
 
