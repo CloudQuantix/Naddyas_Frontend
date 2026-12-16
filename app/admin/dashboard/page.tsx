@@ -771,10 +771,28 @@ export default function AdminDashboardPage() {
                                 ]
                                 const currentYear = new Date().getFullYear()
                                 const yearOptions = [currentYear - 2, currentYear - 1, currentYear, currentYear + 1]
+                                const customBranches = (() => {
+                                    try {
+                                        const saved = localStorage.getItem('customBranches')
+                                        if (saved) {
+                                            const parsed = JSON.parse(saved)
+                                            if (Array.isArray(parsed)) return parsed.map((b: any) => b?.name).filter(Boolean)
+                                        }
+                                    } catch {
+                                        // ignore
+                                    }
+                                    return [] as string[]
+                                })()
                                 const branchOptions = Array.from(
                                     new Set([
+                                        'Karmaveer Nagar Society',
+                                        'Godoli, Satara',
+                                        'Krantismruti, Satara',
+                                        'Karad',
+                                        ...customBranches,
                                         ...students.map((s: any) => s?.branch).filter(Boolean),
                                         ...expensesList.map((e: any) => e?.branch).filter(Boolean),
+                                        ...invoicesList.map((i: any) => i?.branch).filter(Boolean),
                                     ])
                                 ) as string[]
 
