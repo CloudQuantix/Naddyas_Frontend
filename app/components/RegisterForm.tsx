@@ -12,23 +12,42 @@ export default function RegisterForm() {
     ])
 
     useEffect(() => {
-        try {
-            const saved = localStorage.getItem('customBranches')
-            if (saved) {
-                const parsed = JSON.parse(saved)
-                if (Array.isArray(parsed) && parsed.length > 0) {
+        const loadBranches = async () => {
+            try {
+                const res = await fetch('/api/branches', { cache: 'no-store' })
+                const json = await res.json()
+                if (json.success && Array.isArray(json.data) && json.data.length > 0) {
                     setBranchOptions(
-                        parsed.map((b: any) => ({
+                        json.data.map((b: any) => ({
                             name: b.name,
                             label: b.name === 'Karmaveer Nagar Society' ? 'Karmaveer Nagar' : b.name,
                             code: b.code || '',
                         }))
                     )
+                    return
                 }
+            } catch {
+                // fallback to localStorage
             }
-        } catch {
-            // keep defaults
+            try {
+                const saved = localStorage.getItem('customBranches')
+                if (saved) {
+                    const parsed = JSON.parse(saved)
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        setBranchOptions(
+                            parsed.map((b: any) => ({
+                                name: b.name,
+                                label: b.name === 'Karmaveer Nagar Society' ? 'Karmaveer Nagar' : b.name,
+                                code: b.code || '',
+                            }))
+                        )
+                    }
+                }
+            } catch {
+                // keep defaults
+            }
         }
+        loadBranches()
     }, [])
 
     const [formData, setFormData] = useState({

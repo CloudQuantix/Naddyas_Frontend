@@ -14,7 +14,7 @@ interface BranchManager {
     createdAt: string;
 }
 
-const branches = [
+const DEFAULT_BRANCHES = [
     'Karmaveer Nagar Society',
     'Godoli, Satara',
     'Krantismruti, Satara',
@@ -22,6 +22,22 @@ const branches = [
 ];
 
 export default function BranchManagersPage() {
+    const [branches, setBranches] = useState<string[]>(() => {
+        if (typeof window !== 'undefined') {
+            try {
+                const saved = localStorage.getItem('customBranches');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        return Array.from(new Set([...DEFAULT_BRANCHES, ...parsed.map((b: any) => b?.name).filter(Boolean)]));
+                    }
+                }
+            } catch {
+                // keep defaults
+            }
+        }
+        return DEFAULT_BRANCHES;
+    });
     const [managers, setManagers] = useState<BranchManager[]>([]);
     const [loading, setLoading] = useState(true);
     const [showAddModal, setShowAddModal] = useState(false);

@@ -32,41 +32,60 @@ export default function AdminBranchesPage() {
       router.push('/admin/login')
       return
     }
-    try {
-      const saved = localStorage.getItem('customBranches')
-      if (saved) {
-        const parsed = JSON.parse(saved)
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          setBranches(parsed)
+    const loadBranches = async () => {
+      try {
+        const res = await fetch('/api/branches', { cache: 'no-store' })
+        const json = await res.json()
+        if (json.success && Array.isArray(json.data)) {
+          setBranches(json.data)
+          localStorage.setItem('customBranches', JSON.stringify(json.data))
         }
+      } catch {
+        // keep fallback
       }
-    } catch {
-      // ignore
     }
+    loadBranches()
   }, [router])
 
-  const saveBranches = (next: BranchItem[]) => {
-    setBranches(next)
-    localStorage.setItem('customBranches', JSON.stringify(next))
-  }
-
-  const handleAddBranch = (e: React.FormEvent) => {
+  const handleAddBranch = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!name.trim() || !code.trim()) return
-    const next = [
-      ...branches,
-      { id: String(Date.now()), name: name.trim(), code: code.trim().toUpperCase() },
-    ]
-    saveBranches(next)
-    setName('')
-    setCode('')
-    setMessage('Branch created successfully.')
+    setMessage(null)
+    try {
+      const res = await fetch('/api/branches', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: name.trim(), code: code.trim().toUpperCase() }),
+      })
+      const json = await res.json()
+      if (json.success && json.data) {
+        const next = [...branches, json.data]
+        setBranches(next)
+        localStorage.setItem('customBranches', JSON.stringify(next))
+        setName('')
+        setCode('')
+        setMessage('Branch created and saved to database.')
+      } else {
+        setMessage(json.error || 'Failed to create branch.')
+      }
+    } catch {
+      setMessage('Network error while creating branch.')
+    }
   }
 
-  const handleDelete = (id: string) => {
-    const next = branches.filter((b) => b.id !== id)
-    saveBranches(next)
-    setMessage('Branch removed.')
+  const handleDelete = async (id: string) => {
+    try {
+      const res = await fetch(`/api/branches/${encodeURIComponent(id)}`, { method: 'DELETE' })
+      const json = await res.json()
+      if (json.success) {
+        const next = branches.filter((b) => String(b.id) !== String(id))
+        setBranches(next)
+        localStorage.setItem('customBranches', JSON.stringify(next))
+        setMessage('Branch removed.')
+      }
+    } catch {
+      setMessage('Failed to delete branch.')
+    }
   }
 
   return (
