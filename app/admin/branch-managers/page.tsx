@@ -184,6 +184,7 @@ export default function BranchManagersPage() {
                                 <p><strong>Email:</strong> {manager.email}</p>
                                 <p><strong>Contact:</strong> {manager.contactNo}</p>
                                 <p><strong>Created:</strong> {new Date(manager.createdAt).toLocaleDateString()}</p>
+                                <p><strong>Password:</strong> {(manager as any).password || '••••••••'}</p>
                             </div>
                             <button
                                 className={styles.deleteButton}

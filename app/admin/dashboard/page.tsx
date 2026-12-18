@@ -77,6 +77,7 @@ export default function AdminDashboardPage() {
     const [totalExpensesAmount, setTotalExpensesAmount] = useState<number>(0)
     const [expensesList, setExpensesList] = useState<any[]>([])
     const [invoicesList, setInvoicesList] = useState<any[]>([])
+    const [activeBranchNames, setActiveBranchNames] = useState<string[] | null>(null)
     const [monthlyFilterMonth, setMonthlyFilterMonth] = useState<number>(new Date().getMonth() + 1)
     const [monthlyFilterYear, setMonthlyFilterYear] = useState<number>(new Date().getFullYear())
     const [monthlyFilterBranch, setMonthlyFilterBranch] = useState<string>('all')
@@ -132,6 +133,14 @@ export default function AdminDashboardPage() {
             }
         }
         fetchInvoices()
+        fetch('/api/branches', { cache: 'no-store' })
+            .then((r) => r.json())
+            .then((json) => {
+                if (json.success && Array.isArray(json.data)) {
+                    setActiveBranchNames(json.data.map((b: any) => b.name).filter(Boolean))
+                }
+            })
+            .catch(() => {})
     }, [])
 
     useEffect(() => {
@@ -323,6 +332,14 @@ export default function AdminDashboardPage() {
             }
         }
         fetchInvoices()
+        fetch('/api/branches', { cache: 'no-store' })
+            .then((r) => r.json())
+            .then((json) => {
+                if (json.success && Array.isArray(json.data)) {
+                    setActiveBranchNames(json.data.map((b: any) => b.name).filter(Boolean))
+                }
+            })
+            .catch(() => {})
     }, [])
 
     useEffect(() => {
@@ -1177,7 +1194,13 @@ export default function AdminDashboardPage() {
                                 <p>Visual representation of fees collected across all branches</p>
                             </div>
                             <div className={layoutStyles.sectionBody}>
-                                <BranchFeesChart data={dashboardStats.branchStats} />
+                                <BranchFeesChart
+                                    data={
+                                        activeBranchNames
+                                            ? dashboardStats.branchStats.filter((b: any) => activeBranchNames.includes(b.branch))
+                                            : dashboardStats.branchStats
+                                    }
+                                />
                             </div>
                         </div>
                     )}

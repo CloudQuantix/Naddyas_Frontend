@@ -82,6 +82,8 @@ export default function AdminBranchesPage() {
         setBranches(next)
         localStorage.setItem('customBranches', JSON.stringify(next))
         setMessage('Branch removed.')
+      } else {
+        setMessage(json.error || 'Failed to delete branch.')
       }
     } catch {
       setMessage('Failed to delete branch.')
