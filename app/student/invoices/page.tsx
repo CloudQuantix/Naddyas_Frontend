@@ -570,15 +570,7 @@ export default function StudentInvoices() {
                                                     className={styles.readBtn}
                                                     title="View / Download Invoice"
                                                 >
-                                                    Read
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => handleDelete(payment.donationId)}
-                                                    className={styles.deleteBtn}
-                                                    title="Delete this payment record"
-                                                >
-                                                    Delete
+                                                    Download
                                                 </button>
                                             </td>
                                         </tr>
