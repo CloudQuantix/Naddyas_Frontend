@@ -71,7 +71,7 @@
   width: 100%;
   margin-top: 8px;
   padding: 14px 20px;
-  background: #800000;
+  background: #0047AB;
   color: #fff;
   border: none;
   border-radius: 8px;
@@ -82,7 +82,7 @@
 }
 
 .submitBtn:hover:not(:disabled) {
-  background: #6b0f0f;
+  background: #003580;
 }
 
 .submitBtn:disabled {
@@ -206,9 +206,9 @@
 }
 
 .marksTable th {
-  background: #f9fafb;
+  background: #0f2d6b;
   font-weight: 600;
-  color: #374151;
+  color: #ffffff;
 }
 
 .disabledStudent {
@@ -239,3 +239,45 @@
   font-size: 12px;
   color: #9ca3af;
 }
+
+/* Mark entry dashboard */
+.shell { display: flex; min-height: 100vh; background: #f1f6fd; color: #0c1d3d; }
+.sidebar { width: 258px !important; min-height: 100vh; background: linear-gradient(155deg,#092b65,#061d49) !important; box-shadow: 3px 0 18px rgba(5,26,64,.16) !important; }
+.topbar { min-height: 76px; padding: 12px 30px !important; background: linear-gradient(100deg,#0645a2,#075bd0) !important; }
+.dashboardMain { flex: 1; min-width: 0; padding: 22px 24px 30px; background: #f3f7fc; }
+.dashboardContent { width: 100%; max-width: 1600px; margin: 0 auto; }
+.dashboardContent > .title, .dashboardContent > .subtitle { display: none; }
+.dashboardStack { display: flex; flex-direction: column; gap: 18px; }
+.hero { position: relative; min-height: 110px; padding: 24px 34px !important; border-radius: 18px !important; background: linear-gradient(105deg,#0646a7 0%,#3379e2 58%,#a9d0ff 100%) !important; box-shadow: 0 5px 14px rgba(8,62,146,.18) !important; overflow: hidden; }
+.hero:after { content: '🎓'; position: absolute; right: 34px; bottom: -10px; font-size: 76px; opacity: .9; }
+.hero h2 { position: relative; z-index: 1; font-size: 27px !important; }
+.hero p { position: relative; z-index: 1; font-size: 15px !important; }
+.filtersCard, .studentsCard { border: 1px solid #e5edf8; border-radius: 17px !important; box-shadow: 0 3px 12px rgba(17,49,91,.08) !important; padding: 20px !important; }
+.filtersCard .metaLine { display: none; }
+.filtersForm { display: grid; grid-template-columns: repeat(5,minmax(130px,1fr)) minmax(145px,1.1fr); gap: 12px; align-items: end; }
+.filtersForm .field { margin: 0 !important; }
+.filtersForm .field label { color: #142847; font-size: 13px; margin-bottom: 6px; }
+.filtersForm .field select { min-height: 46px; padding: 10px 12px; border-color: #c9d7eb; background-color: #fff; }
+.filtersForm .sectionTitle { display: none; }
+.filtersForm .field:nth-of-type(6) { display: flex; align-items: end; }
+.filtersForm .submitBtn { min-height: 46px; margin: 0 !important; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,65,160,.2); }
+.studentsCard > .metaLine { color: #334968; }
+.studentsCard .toolbar:first-of-type { margin: 0 0 12px; justify-content: flex-end; }
+.tableWrap { margin-top: 12px; border-color: #dce6f2; border-radius: 9px; }
+.marksTable { font-size: 15px; }
+.marksTable th { background: #123778; padding: 13px 12px; }
+.marksTable td { padding: 13px 12px; color: #13213a; }
+.marksTable tbody tr:last-child td { border-bottom: 0; }
+.markInput { width: min(100%,180px); padding: 9px 12px; border-color: #9bb5dc; text-align: center; color: #173d7e; }
+.hint { color: #5b6c84; }
+.studentsCard .toolbar:last-child { border-top: 1px solid #e4ebf5; padding-top: 16px; }
+.primaryBtn { padding: 12px 20px; color: white; background: #0757c8; border: 0; border-radius: 9px; font-weight: 700; cursor: pointer; }
+.resultFilters { grid-template-columns: repeat(6,minmax(120px,1fr)) minmax(145px,1.1fr); }
+.resultHeading { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+.resultHeading h2 { margin: 0; color: #123778; font-size: 20px; }
+.primaryBtn:disabled { opacity: .55; cursor: not-allowed; }
+@media (max-width: 1100px) { .filtersForm { grid-template-columns: repeat(3,minmax(140px,1fr)); } }
+@media (max-width: 1100px) { .resultFilters { grid-template-columns: repeat(3,minmax(140px,1fr)); } }
+@media (max-width: 760px) { .shell { display: block; } .sidebar { width: 100% !important; min-height: auto; } .sidebar nav { flex-direction: row !important; padding: 10px 12px !important; } .sidebar > div:first-child { padding: 12px !important; } .topbar { padding: 14px 18px !important; } .dashboardMain { padding: 16px 12px 24px; } .hero { padding: 20px !important; } .hero:after { right: 12px; font-size: 54px; } .filtersForm { grid-template-columns: repeat(2,minmax(0,1fr)); } .filtersForm .field:nth-of-type(6) { display: block; } }
+@media (max-width: 460px) { .filtersForm { grid-template-columns: 1fr; } }
+@media (max-width: 460px) { .resultHeading { align-items: stretch; flex-direction: column; } }

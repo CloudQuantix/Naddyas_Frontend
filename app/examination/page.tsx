@@ -204,6 +204,9 @@ export default function ExaminationPage() {
                 : 'Login as Exam Coordinator'}
           </button>
         </form>
+        <p style={{ textAlign: 'center', marginTop: '1.25rem', fontSize: '0.85rem', color: '#6b7280' }}>
+          Powered by CloudQuantix Technologies
+        </p>
       </div>
     </main>
   )

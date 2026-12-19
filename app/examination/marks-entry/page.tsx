@@ -173,6 +173,7 @@ export default function MarksEntryPage() {
         setStudents([])
         setMarkInputs({})
         setMessage(null)
+        router.push('/')
     }
 
     const handleLoadStudents = async (e: React.FormEvent) => {
@@ -424,9 +425,9 @@ export default function MarksEntryPage() {
     }
 
     return (
-        <div style={{ display: 'flex', minHeight: '100vh', background: '#f3f4f6' }}>
+        <div className={styles.shell}>
             {/* Left Sidebar */}
-            <aside style={{
+            <aside className={styles.sidebar} style={{
                 width: '260px',
                 background: '#0047AB',
                 color: '#ffffff',
@@ -515,7 +516,7 @@ export default function MarksEntryPage() {
 
             {/* Main Content */}
             <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-                <header style={{
+                <header className={styles.topbar} style={{
                     background: '#0047AB',
                     color: '#ffffff',
                     padding: '16px 30px',
@@ -540,34 +541,93 @@ export default function MarksEntryPage() {
                     )}
                 </header>
 
-                <main className={styles.main} style={{ flex: 1 }}>
+                <main className={styles.dashboardMain}>
                     {activeTab === 'result-download' ? (
-                        <div className={styles.container}>
-                            <div className={styles.card}>
-                                <h2 style={{ marginTop: 0, color: '#0047AB' }}>Result Download</h2>
-                                {sheetStatus === 'submitted' && students.length > 0 ? (
-                                    <>
-                                        <p className={styles.subtitle}>
-                                            Marks have been submitted for {diplomaYear} ({examType}). Download the official PDF below.
-                                        </p>
-                                        <button
-                                            type="button"
-                                            className={styles.primaryBtn}
-                                            onClick={handleDownloadPdf}
-                                            disabled={busy}
-                                        >
-                                            Download Result PDF
-                                        </button>
-                                    </>
-                                ) : (
-                                    <p className={styles.subtitle}>
-                                        Please complete and submit Mark Entry first to download the Result PDF.
-                                    </p>
-                                )}
+                        <div className={styles.dashboardContent}>
+                            <div className={styles.dashboardStack}>
+                                <section className={styles.hero}>
+                                    <div>
+                                        <h2>Download Student Marksheet</h2>
+                                        <p>Choose the exam details to view students and download the submitted marksheet.</p>
+                                    </div>
+                                </section>
+                                <section className={`${styles.card} ${styles.filtersCard}`}>
+                                    <form onSubmit={handleLoadStudents} className={`${styles.filtersForm} ${styles.resultFilters}`}>
+                                        <div className={styles.field}>
+                                            <label htmlFor="result-diploma">Diploma year</label>
+                                            <select id="result-diploma" value={diplomaYear} onChange={(e) => setDiplomaYear(e.target.value)} required>
+                                                <option value="">Select year</option>
+                                                {DIPLOMA_YEARS.map((year) => <option key={year} value={year}>{year}</option>)}
+                                            </select>
+                                        </div>
+                                        <div className={styles.field}>
+                                            <label htmlFor="result-instrument">Instrumental</label>
+                                            <select id="result-instrument" value={instrumentalSubject} onChange={(e) => handleMusicInstrumental(e.target.value)} disabled={!!(vocalSubject || danceSubject)}>
+                                                <option value="">Select instrument</option>
+                                                {INSTRUMENT_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+                                            </select>
+                                        </div>
+                                        <div className={styles.field}>
+                                            <label htmlFor="result-vocal">Vocal</label>
+                                            <select id="result-vocal" value={vocalSubject} onChange={(e) => handleMusicVocal(e.target.value)} disabled={!!(instrumentalSubject || danceSubject)}>
+                                                <option value="">Select vocal style</option>
+                                                {VOCAL_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+                                            </select>
+                                        </div>
+                                        <div className={styles.field}>
+                                            <label htmlFor="result-dance">Dance</label>
+                                            <select id="result-dance" value={danceSubject} onChange={(e) => handleMusicDance(e.target.value)} disabled={!!(instrumentalSubject || vocalSubject)}>
+                                                <option value="">Select dance style</option>
+                                                {DANCE_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+                                            </select>
+                                        </div>
+                                        <div className={styles.field}>
+                                            <label htmlFor="result-exam">Exam</label>
+                                            <select id="result-exam" value={examType} onChange={(e) => setExamType(e.target.value)} required>
+                                                <option value="">Select exam</option>
+                                                {EXAM_TYPE_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+                                            </select>
+                                        </div>
+                                        <div className={styles.field}>
+                                            <label htmlFor="result-session">Session</label>
+                                            <select id="result-session" value={sessionLabel} onChange={(e) => setSessionLabel(e.target.value)} required>
+                                                <option value="">Select session</option>
+                                                {SESSION_LABEL_OPTIONS.map((session) => <option key={session} value={session}>{session}</option>)}
+                                            </select>
+                                        </div>
+                                        <button type="submit" className={styles.submitBtn} disabled={busy}>{busy ? 'Loading…' : 'Load Students'}</button>
+                                    </form>
+                                </section>
+                                {error && <p className={styles.error}>{error}</p>}
+                                {message && <p className={styles.success}>{message}</p>}
+                                <section className={`${styles.card} ${styles.studentsCard}`}>
+                                    <div className={styles.resultHeading}>
+                                        <h2>Student List{students.length ? ` (${students.length})` : ''}</h2>
+                                        {students.length > 0 && <button type="button" className={styles.primaryBtn} onClick={handleDownloadPdf} disabled={busy || sheetStatus !== 'submitted'}>Download Marksheet</button>}
+                                    </div>
+                                    {students.length === 0 ? (
+                                        <p className={styles.subtitle}>Select filters and load students to view the marksheet list.</p>
+                                    ) : (
+                                        <>
+                                            {sheetStatus !== 'submitted' && <p className={styles.hint}>This marksheet becomes downloadable after marks are submitted. Current status: {sheetStatus}.</p>}
+                                            <div className={styles.tableWrap}>
+                                                <table className={styles.marksTable}>
+                                                    <thead><tr><th>#</th><th>Form No</th><th>Seat No</th><th>Student Name</th><th>{marksHeader || 'Marks'}</th><th>Status</th></tr></thead>
+                                                    <tbody>{students.map((student, index) => (
+                                                        <tr key={student.admissionId}>
+                                                            <td>{index + 1}</td><td>{student.formNo || '—'}</td><td>{student.seatNo || '—'}</td><td>{student.fullName}</td>
+                                                            <td>{student.marks == null ? '—' : `${student.marks} / ${maxMark}`}</td><td>{student.examSubmitted ? sheetStatus : 'Form incomplete'}</td>
+                                                        </tr>
+                                                    ))}</tbody>
+                                                </table>
+                                            </div>
+                                        </>
+                                    )}
+                                </section>
                             </div>
                         </div>
                     ) : (
-                    <div className={step === 'entry' ? styles.containerWide : styles.container}>
+                    <div className={step === 'login' ? styles.container : styles.dashboardContent}>
                         <h1 className={styles.title}>Marks Entry</h1>
                         <p className={styles.subtitle}>
                             Sign in with branch manager email and password. Only students of your branch matching the filters appear.
@@ -624,17 +684,47 @@ export default function MarksEntryPage() {
                     </div>
                 )}
 
-                {step === 'criteria' && (
-                    <div className={styles.card}>
+                {(step === 'criteria' || step === 'entry') && (
+                    <div className={styles.dashboardStack}>
+                    <div className={styles.hero} style={{
+                        background: 'linear-gradient(135deg, #003580 0%, #0047AB 55%, #2563eb 100%)',
+                        borderRadius: '14px',
+                        padding: '1.5rem 2rem',
+                        color: '#ffffff',
+                        boxShadow: '0 6px 20px rgba(0, 71, 171, 0.2)',
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                    }}>
+                        <div>
+                            <h2 style={{ margin: 0, fontSize: '1.5rem', fontWeight: 700, color: '#ffffff' }}>
+                                Enter Student Marks
+                            </h2>
+                            <p style={{ margin: '0.35rem 0 0', fontSize: '0.95rem', color: 'rgba(255, 255, 255, 0.9)' }}>
+                                Select filters below to view students and enter marks
+                            </p>
+                        </div>
+                        {managerName && (
+                            <div style={{
+                                background: 'rgba(255, 255, 255, 0.16)',
+                                padding: '0.5rem 1rem',
+                                borderRadius: '10px',
+                                fontSize: '0.875rem',
+                                fontWeight: 600,
+                            }}>
+                                {managerName}
+                            </div>
+                        )}
+                    </div>
+                    <div className={`${styles.card} ${styles.filtersCard}`}>
                         <p className={styles.metaLine}>
                             Signed in{managerName ? ` as ${managerName}` : ''}.
                             <button type="button" className={styles.dangerBtn} style={{ marginLeft: 12 }} onClick={handleLogout}>
                                 Sign out
                             </button>
                         </p>
-                        <form onSubmit={handleLoadStudents}>
-                            <div className={styles.sectionTitle}>Diploma year</div>
-                            <div className={styles.field}>
+                        <form onSubmit={handleLoadStudents} className={styles.filtersForm}>
+                            <div className={styles.field} style={{ marginBottom: 0 }}>
                                 <label htmlFor="me-diploma">Diploma year</label>
                                 <select
                                     id="me-diploma"
@@ -651,10 +741,8 @@ export default function MarksEntryPage() {
                                 </select>
                             </div>
 
-                            <div className={styles.sectionTitle}>Music preference (same as admission form)</div>
-                            <div className={styles.musicGrid}>
-                                <div className={styles.musicCategory}>
-                                    <h4>Instrumental</h4>
+                            <div className={styles.field} style={{ marginBottom: 0 }}>
+                                <label htmlFor="me-inst">Instrumental</label>
                                     <select
                                         className={styles.selectFull}
                                         value={instrumentalSubject}
@@ -669,8 +757,8 @@ export default function MarksEntryPage() {
                                         ))}
                                     </select>
                                 </div>
-                                <div className={styles.musicCategory}>
-                                    <h4>Indian classical vocal</h4>
+                            <div className={styles.field} style={{ marginBottom: 0 }}>
+                                <label>Vocal</label>
                                     <select
                                         className={styles.selectFull}
                                         value={vocalSubject}
@@ -685,8 +773,8 @@ export default function MarksEntryPage() {
                                         ))}
                                     </select>
                                 </div>
-                                <div className={styles.musicCategory}>
-                                    <h4>Dance</h4>
+                            <div className={styles.field} style={{ marginBottom: 0 }}>
+                                <label>Dance</label>
                                     <select
                                         className={styles.selectFull}
                                         value={danceSubject}
@@ -701,10 +789,8 @@ export default function MarksEntryPage() {
                                         ))}
                                     </select>
                                 </div>
-                            </div>
-
-                            <div className={styles.sectionTitle}>Exam</div>
-                            <div className={styles.field}>
+                            <div className={styles.field} style={{ marginBottom: 0 }}>
+                                <label>Exam</label>
                                 <select value={examType} onChange={(e) => setExamType(e.target.value)} required>
                                     <option value="">Select exam</option>
                                     {EXAM_TYPE_OPTIONS.map((o) => (
@@ -727,15 +813,14 @@ export default function MarksEntryPage() {
                                 </select>
                             </div>
 
-                            <button type="submit" className={styles.submitBtn} disabled={busy}>
-                                {busy ? 'Loading…' : 'Load students'}
+                            <button type="submit" className={styles.submitBtn} style={{ marginTop: 0, padding: '10px 14px', fontSize: '14px' }} disabled={busy}>
+                                {busy ? 'Loading…' : 'Load Students'}
                             </button>
                         </form>
                     </div>
-                )}
 
-                {step === 'entry' && sheetId != null && (
-                    <div className={styles.card}>
+                {step === 'entry' && sheetId != null ? (
+                    <div className={`${styles.card} ${styles.studentsCard}`}>
                         <p className={styles.metaLine}>
                             Branch: <strong>{branch}</strong> · Session: <strong>{sessionLabel}</strong> · Diploma:{' '}
                             <strong>{diplomaYear}</strong> · Status: <strong>{sheetStatus}</strong>
@@ -836,10 +921,20 @@ export default function MarksEntryPage() {
                             </button>
                         </div>
                     </div>
+                ) : (
+                    <div className={styles.card}>
+                        <h3 style={{ marginTop: 0, color: '#0047AB' }}>Student List</h3>
+                        <p className={styles.subtitle}>Select criteria on the left and click <strong>Load students</strong> to view and enter marks.</p>
+                    </div>
+                )}
+                    </div>
                 )}
             </div>
                     )}
                 </main>
+                <footer style={{ textAlign: 'center', padding: '1rem', fontSize: '0.85rem', color: '#6b7280', borderTop: '1px solid #e5e7eb', background: '#ffffff' }}>
+                    Powered by CloudQuantix Technologies
+                </footer>
             </div>
         </div>
     )
