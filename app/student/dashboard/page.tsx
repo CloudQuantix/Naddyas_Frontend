@@ -624,9 +624,9 @@ export default function StudentDashboard() {
 
                 <div className={styles.statCard}>
                     <div className={styles.statContent}>
-                        <div className={styles.statLabel} style={{ color: '#ffffff' }}>Total Paid</div>
-                        <div className={styles.statValue} style={{ color: '#ffffff' }}>₹{(studentData.amountPaid || 0).toLocaleString()}</div>
-                        <div className={styles.statSubtext}>
+                        <div className={styles.statLabel} style={{ color: '#000000' }}>Total Paid</div>
+                        <div className={styles.statValue} style={{ color: '#000000' }}>₹{(studentData.amountPaid || 0).toLocaleString()}</div>
+                        <div className={styles.statSubtext} style={{ color: '#000000' }}>
                             {studentData.paymentHistory?.length || 0} payment{studentData.paymentHistory?.length !== 1 ? 's' : ''}
                         </div>
                     </div>
@@ -634,9 +634,9 @@ export default function StudentDashboard() {
 
                 <div className={styles.statCard}>
                     <div className={styles.statContent}>
-                        <div className={styles.statLabel} style={{ color: '#ffffff' }}>Remaining Fee</div>
-                        <div className={styles.statValue} style={{ color: '#ffffff' }}>₹{(studentData.remainingFee || 0).toLocaleString()}</div>
-                        <div className={styles.statSubtext}>
+                        <div className={styles.statLabel} style={{ color: '#000000' }}>Remaining Fee</div>
+                        <div className={styles.statValue} style={{ color: '#000000' }}>₹{(studentData.remainingFee || 0).toLocaleString()}</div>
+                        <div className={styles.statSubtext} style={{ color: '#000000' }}>
                             {((studentData.amountPaid || 0) / (studentData.totalFee || 10200) * 100).toFixed(1)}% paid
                         </div>
                     </div>
