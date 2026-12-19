@@ -35,6 +35,7 @@ export default function YouTubeVideosManagementPage() {
     const [loading, setLoading] = useState(true)
     const [uploading, setUploading] = useState(false)
     const [savingEdit, setSavingEdit] = useState(false)
+    const [searchQuery, setSearchQuery] = useState('')
 
     const [title, setTitle] = useState('')
     const [description, setDescription] = useState('')
@@ -47,6 +48,10 @@ export default function YouTubeVideosManagementPage() {
     const [editDescription, setEditDescription] = useState('')
     const [editYoutubeUrl, setEditYoutubeUrl] = useState('')
     const [editThumbnailFile, setEditThumbnailFile] = useState<File | null>(null)
+
+    const visibleVideos = videos.filter((video) =>
+        `${video.title} ${video.student || ''}`.toLowerCase().includes(searchQuery.trim().toLowerCase())
+    )
 
     const fetchVideos = async () => {
         try {
@@ -241,15 +246,17 @@ export default function YouTubeVideosManagementPage() {
     return (
         <AdminLayout title="YouTube Videos Management">
             <div className={styles.container}>
-                <div className={styles.headerSection}>
-                    <div>
-                        <h2>YouTube Videos Management</h2>
-                        <p>Add YouTube video links to showcase in the horizontal video strip below Our Courses</p>
+                <section className={styles.videoHero}>
+                    <div className={styles.heroCopy}>
+                        <span>SWARGUMPHAN SANGEET VIDYALAYA</span>
+                        <h2>YouTube Videos <strong>Management</strong></h2>
+                        <p>Share performances. Inspire learners. Celebrate our students.</p>
                     </div>
-                </div>
+                    <div className={styles.heroPlay} aria-hidden="true">▶</div>
+                </section>
 
                 <div className={styles.formCard}>
-                    <h3 className={styles.formTitle}>Add New YouTube Video</h3>
+                    <h3 className={styles.formTitle}><span aria-hidden="true">＋</span> Add New YouTube Video</h3>
                     <form onSubmit={handleUpload}>
                         <div className={styles.formGrid}>
                             <div className={styles.formGroup}>
@@ -301,6 +308,17 @@ export default function YouTubeVideosManagementPage() {
                     </form>
                 </div>
 
+                <section className={styles.videosPanel}>
+                    <div className={styles.videosHeader}>
+                        <div className={styles.videosHeading}>
+                            <span className={styles.youtubeIcon}>▶</span>
+                            <div><h2>Our YouTube Videos</h2><p>Manage and view all uploaded videos · {videos.length} total</p></div>
+                        </div>
+                        <label className={styles.videoSearch}>
+                            <span aria-hidden="true">⌕</span>
+                            <input value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Search videos..." aria-label="Search videos" />
+                        </label>
+                    </div>
                 {loading ? (
                     <div className={styles.loading}>Loading YouTube videos...</div>
                 ) : videos.length === 0 ? (
@@ -308,13 +326,15 @@ export default function YouTubeVideosManagementPage() {
                         <p>No YouTube videos added yet.</p>
                         <p className={styles.emptySubtext}>Paste a YouTube link above to add your first video to the horizontal strip.</p>
                     </div>
+                ) : visibleVideos.length === 0 ? (
+                    <div className={styles.emptyState}><p>No videos match “{searchQuery}”.</p><p className={styles.emptySubtext}>Try another title or performer name.</p></div>
                 ) : (
                     <div className={styles.reelGrid}>
-                        {videos.map((video) => (
+                        {visibleVideos.map((video) => (
                             <div key={video.id} className={styles.reelCard}>
                                 <div 
                                     className={styles.thumbnailWrapper} 
-                                    style={{ cursor: 'pointer', paddingBottom: '56.25%' }}
+                                    style={{ cursor: 'pointer' }}
                                     onClick={() => setViewVideo(video)}
                                     title="Click to view full screen"
                                 >
@@ -354,6 +374,10 @@ export default function YouTubeVideosManagementPage() {
                                     <p className={styles.reelMeta}>
                                         {video.student || 'Swargumphan Academy'}
                                     </p>
+                                    <div className={styles.videoMetaRow}>
+                                        <span className={styles.videoMeta}>◷ {video.created_at ? new Date(video.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Video'}</span>
+                                        <span className={styles.videoMeta}>◉ {Number(video.views || 0).toLocaleString()} views</span>
+                                    </div>
                                     <div className={styles.actionRow}>
                                         <button
                                             type="button"
@@ -382,6 +406,7 @@ export default function YouTubeVideosManagementPage() {
                         ))}
                     </div>
                 )}
+                </section>
             </div>
 
             {/* Fullscreen Video Modal */}

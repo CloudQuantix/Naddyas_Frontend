@@ -669,6 +669,47 @@
     background-color: #4b5563;
 }
 
+/* Dashboard refresh */
+.container { max-width: 1600px; padding: 26px 28px 34px; }
+.header { margin-bottom: 22px; }
+.title { color: #102653; font-size: clamp(27px, 2.3vw, 36px); letter-spacing: -.5px; }
+.refreshBtn { border-radius: 10px; background: linear-gradient(115deg,#0878e8,#0758cd); box-shadow: 0 5px 12px rgba(9,91,199,.2); }
+.refreshBtn:hover { background: linear-gradient(115deg,#0568d2,#0849ab); transform: translateY(-1px); }
+.statsGrid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 15px; margin-bottom: 22px; }
+.statCard { position: relative; min-height: 92px; padding: 19px 20px; border: 1px solid #e4ebf6; border-radius: 16px; overflow: hidden; box-shadow: 0 5px 15px rgba(22,49,91,.08); }
+.statCard:after { content: ''; position: absolute; width: 112px; height: 74px; right: -18px; bottom: -43px; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; box-shadow: 0 -9px 0 rgba(255,255,255,.3),0 -18px 0 rgba(255,255,255,.18); }
+.statCard:nth-child(1) { background: linear-gradient(115deg,#eaf3ff,#dceaff); }
+.statCard:nth-child(2) { background: linear-gradient(115deg,#e9fbf6,#d8f6ee); }
+.statCard:nth-child(3) { background: linear-gradient(115deg,#f3edff,#e9e1ff); }
+.statCard:nth-child(4) { background: linear-gradient(115deg,#fff4dc,#ffebc5); }
+.statIcon { display: grid; place-items: center; width: 50px; height: 50px; flex: 0 0 50px; border-radius: 15px; background: rgba(255,255,255,.72); color: #1d63c9; font-size: 23px; box-shadow: 0 3px 10px rgba(25,60,120,.09); }
+.statCard:nth-child(2) .statIcon { color: #0ba47d; }
+.statCard:nth-child(3) .statIcon { color: #7448df; }
+.statCard:nth-child(4) .statIcon { color: #d88a00; }
+.statContent { position: relative; z-index: 1; }
+.statLabel { color: #526582; font-weight: 700; font-size: 12px; letter-spacing: .2px; }
+.statValue { color: #102653; font-size: 25px; }
+.filtersRow { grid-template-columns: repeat(5,minmax(150px,1fr)); gap: 13px; padding: 17px; margin-bottom: 10px; border: 1px solid #e2eaf7; border-radius: 15px; background: #fff; box-shadow: 0 4px 14px rgba(25,56,103,.06); }
+.filterGroup { gap: 7px; }
+.filterLabel { color: #263c60; font-size: 12px; font-weight: 700; }
+.filterGroup .searchInput, .filterGroup .dateInput { min-width: 0; min-height: 43px; padding: 9px 12px !important; color: #1b2c49; background: #fbfdff; border: 1px solid #cbd8ea; border-radius: 9px; font-size: 13px; }
+.searchInput:focus, .dateInput:focus { border-color: #3981e8; box-shadow: 0 0 0 3px rgba(44,117,220,.12); }
+.filtersActions { margin: 0 0 17px; }
+.filtersActions button { border-radius: 9px !important; box-shadow: 0 3px 8px rgba(20,50,93,.12); }
+.noData { min-height: 210px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 30px 20px; border: 1px solid #e2eaf7; border-radius: 17px; background: radial-gradient(circle at 50% 0%,#f4f8ff 0,#fff 70%); box-shadow: 0 5px 16px rgba(24,56,105,.06); }
+.emptyIcon { display: grid; place-items: center; width: 58px; height: 58px; margin-bottom: 12px; border-radius: 19px; color: #286bd0; background: linear-gradient(135deg,#e8f1ff,#f2edff); font-size: 32px; font-weight: 700; }
+.emptyTitle { margin: 0 !important; color: #1c3156; font-size: 17px !important; font-weight: 750; }
+.emptyDescription { margin: 7px 0 0 !important; color: #71819a !important; font-size: 13px !important; }
+.tableContainer { border: 1px solid #dfe8f5; border-radius: 14px; box-shadow: 0 5px 16px rgba(24,56,105,.07); }
+.table { min-width: 1040px; }
+.table thead { background: #123b83; }
+.table th { padding: 13px 14px; }
+.table td { padding: 12px 14px; }
+.table tbody tr:nth-child(even) { background: #f8faff; }
+.table tbody tr:hover { background: #eef5ff; }
+@media (max-width: 1100px) { .statsGrid { grid-template-columns: repeat(2,minmax(0,1fr)); } .filtersRow { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (max-width: 650px) { .container { padding: 18px 14px 26px; } .statsGrid { grid-template-columns: 1fr; gap: 10px; } .filtersRow { grid-template-columns: 1fr; padding: 13px; } .header { align-items: center; flex-direction: row; } .title { font-size: 26px; } }
+
 /* Responsive */
 @media (max-width: 768px) {
     .container {

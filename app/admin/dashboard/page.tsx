@@ -637,9 +637,17 @@ export default function AdminDashboardPage() {
                 title={isRootAdmin ? 'Root Admin Dashboard' : `${currentBranch} - Branch Admin Dashboard`}
                 headerActions={headerActions}
             >
+                <section className={dashboardStyles.musicBanner}>
+                    <div className={dashboardStyles.musicBannerText}>
+                        <span>SWARGUMPHAN SANGEET VIDYALAYA</span>
+                        <h2>Music · Culture · Excellence</h2>
+                        <p>Nurturing talent, enriching lives</p>
+                    </div>
+                    <div className={dashboardStyles.musicBannerArt} aria-hidden="true">♫</div>
+                </section>
                 {/* Statistics Cards */}
                 {dashboardStats && (
-                    <div className={layoutStyles.statsGrid}>
+                    <div className={`${layoutStyles.statsGrid} ${dashboardStyles.overviewStats}`}>
                         <div className={`${layoutStyles.statCard} ${layoutStyles.primary}`}>
                             <div className={layoutStyles.statContent}>
                                 <h3>Total Students</h3>
@@ -925,7 +933,7 @@ export default function AdminDashboardPage() {
                                 }
 
                                 return (
-                                    <div className={layoutStyles.sectionCard} style={{ marginBottom: '30px' }}>
+                                    <div className={`${layoutStyles.sectionCard} ${dashboardStyles.financePanel}`} style={{ marginBottom: '30px' }}>
                                         <div
                                             className={layoutStyles.sectionHeader}
                                             style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}
@@ -1022,7 +1030,7 @@ export default function AdminDashboardPage() {
                                             </div>
                                         </div>
                                         <div className={layoutStyles.sectionBody}>
-                                            <div className={layoutStyles.statsGrid}>
+                                            <div className={`${layoutStyles.statsGrid} ${dashboardStyles.monthlyStats}`}>
                                                 <div className={`${layoutStyles.statCard} ${layoutStyles.info}`}>
                                                     <div className={layoutStyles.statContent}>
                                                         <h3>Monthly Expenses ({monthNames[monthlyFilterMonth - 1]} {monthlyFilterYear})</h3>

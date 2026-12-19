@@ -447,3 +447,41 @@
     opacity: 0.6;
     cursor: not-allowed;
 }
+
+/* Expense dashboard polish */
+.expensesContainer { max-width: 1600px; padding: 24px 28px 34px; }
+.summaryCards { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-bottom: 20px; }
+.summaryCard { min-height: 112px; padding: 22px 24px; border: 1px solid #e2eaf6; border-radius: 17px; box-shadow: 0 6px 18px rgba(20,51,99,.09); }
+.summaryCard:before { position: absolute; top: 19px; right: 21px; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; background: rgba(255,255,255,.7); font-size: 24px; font-weight: 800; box-shadow: 0 3px 10px rgba(20,51,99,.08); }
+.totalCard { background: linear-gradient(120deg,#eaf3ff,#dceaff); }
+.totalCard:before { content: '₹'; color: #2469ce; }
+.paidCard { background: linear-gradient(120deg,#e8faf2,#d8f5e9); }
+.paidCard:before { content: '✓'; color: #08945d; }
+.pendingCard { background: linear-gradient(120deg,#fff5df,#ffebc6); }
+.pendingCard:before { content: '◷'; color: #d48600; }
+.cardLabel { color: #526582; font-weight: 700; font-size: 13px; }
+.cardAmount { color: #102653; font-size: 29px; }
+.cardAmount.paid { color: #087c51 !important; }
+.cardAmount.pending { color: #b66b00 !important; }
+.cardSubtext { color: #74839a; }
+.actionsSection { padding: 14px; margin-bottom: 18px; border: 1px solid #e2eaf6; border-radius: 15px; background: #fff; box-shadow: 0 4px 14px rgba(20,51,99,.06); }
+.addButton { flex: 0 0 auto; border-radius: 10px; background: linear-gradient(115deg,#1681ef,#075bd0); box-shadow: 0 4px 11px rgba(9,91,199,.18); }
+.addButton:hover { background: linear-gradient(115deg,#0b70dc,#074fb5); }
+.filters { justify-content: flex-end; flex: 1; }
+.filters > label { color: #2b4164; font-size: 13px; font-weight: 700; }
+.filterSelect { min-height: 42px; border: 1px solid #cbd8ea; border-radius: 9px; color: #1d3153; background: #fbfdff; }
+.filterSelect:focus { outline: none; border-color: #3981e8; box-shadow: 0 0 0 3px rgba(44,117,220,.12); }
+.tableSection { padding: 0; overflow: hidden; border: 1px solid #e1eafb; border-radius: 17px; box-shadow: 0 6px 20px rgba(24,56,105,.08); }
+.tableHeader { margin: 0; padding: 16px 21px; background: linear-gradient(100deg,#0c398a,#135ac0); }
+.tableHeader h3 { color: #fff; font-size: 18px; }
+.tableHeader p { color: rgba(255,255,255,.78); font-size: 12px; }
+.tableWrapper { padding: 0 20px 18px; }
+.expensesTable { min-width: 920px; }
+.expensesTable thead { background: #e9f0ff; }
+.expensesTable th { padding: 13px 12px; color: #193969; font-size: 12px; }
+.expensesTable td { padding: 13px 12px; color: #243654; }
+.expensesTable tbody tr:nth-child(even) { background: #f8faff; }
+.expensesTable tbody tr:hover { background: #edf5ff; }
+.emptyState, .loading { margin: 20px; border: 1px dashed #cbd8ea; border-radius: 14px; background: #f8faff; color: #687b98; }
+@media (max-width: 1050px) { .actionsSection { align-items: stretch; } .filters { justify-content: flex-start; } }
+@media (max-width: 700px) { .expensesContainer { padding: 16px 12px 25px; } .summaryCards { grid-template-columns: 1fr; gap: 10px; } .summaryCard { min-height: 86px; } .actionsSection { padding: 12px; } .addButton { width: 100%; } .filters { display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch !important; } .filters > label { grid-column: 1/-1; } .filterSelect { min-width: 0 !important; width: 100%; } }

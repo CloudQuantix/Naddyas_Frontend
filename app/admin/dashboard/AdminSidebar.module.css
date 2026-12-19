@@ -4,13 +4,13 @@
     top: 0;
     width: 260px;
     height: 100vh;
-    background: #1e3a8a; border-right: 1px solid #1e40af;
+    background: linear-gradient(165deg, #0b2c70 0%, #08265f 58%, #061d4d 100%); border-right: 1px solid rgba(255,255,255,.1);
     color: #ffffff;
     display: flex;
     flex-direction: column;
     transition: width 0.3s ease;
     z-index: 1000;
-    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 5px 0 24px rgba(8, 28, 73, 0.18);
 }
 
 @media (max-width: 768px) {
@@ -128,15 +128,30 @@
 }
 
 .navItem.active {
-    background: rgba(255, 255, 255, 0.15);
+    background: linear-gradient(100deg, #0785ff, #0870e9);
     color: #ffffff;
-    border-left-color: #60a5fa;
+    border-left-color: #9ccaff;
     font-weight: 600;
 }
 
 .navIcon {
-    display: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    flex: 0 0 22px;
+    font-size: 17px;
+    line-height: 1;
 }
+.navIcon:before { content: '•'; color: #c4d9ff; }
+.navList li:nth-child(1) .navIcon:before { content: '⌂'; }
+.navList li:nth-child(2) .navIcon:before { content: '♟'; }
+.navList li:nth-child(3) .navIcon:before { content: '↗'; }
+.navList li:nth-child(4) .navIcon:before { content: '▣'; }
+.navList li:nth-child(5) .navIcon:before { content: '▥'; }
+.navList li:nth-child(6) .navIcon:before { content: '♙'; }
+.navList li:nth-child(7) .navIcon:before { content: '♥'; }
+.navList li:nth-child(8) .navIcon:before { content: '▤'; }
 
 .navGroup {
     padding: 8px 20px;
@@ -152,9 +167,17 @@
 }
 
 .sidebarFooter {
-    padding: 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 14px 14px 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    background: linear-gradient(0deg,rgba(2,14,43,.34),transparent);
 }
+
+.profileCard { display: flex; align-items: center; gap: 10px; min-height: 58px; margin-bottom: 10px; padding: 8px 10px; border: 1px solid rgba(255,255,255,.15); border-radius: 13px; background: rgba(255,255,255,.075); }
+.profileAvatar { display: grid; place-items: center; width: 40px; height: 40px; flex: 0 0 40px; border: 2px solid rgba(255,255,255,.72); border-radius: 50%; background: linear-gradient(145deg,#e7f2ff,#a9c9ff); color: #123b83; font-size: 18px; font-weight: 800; }
+.profileText { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 2px; color: white; }
+.profileText strong { font-size: 13px; }
+.profileText small { color: rgba(226,238,255,.75); font-size: 11px; }
+.profileChevron { color: #d8e7ff; font-size: 18px; }
 
 .userProfile {
     display: flex;
@@ -198,9 +221,9 @@
 .logoutBtn {
     width: 100%;
     padding: 10px;
-    background: rgba(239, 68, 68, 0.2);
-    border: 1px solid rgba(239, 68, 68, 0.3);
-    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.19);
+    border-radius: 10px;
     color: #ffffff;
     font-weight: 600;
     cursor: pointer;
@@ -209,9 +232,22 @@
 }
 
 .logoutBtn:hover {
-    background: rgba(239, 68, 68, 0.3);
-    border-color: rgba(239, 68, 68, 0.5);
+    background: rgba(239, 68, 68, 0.22);
+    border-color: rgba(255, 150, 150, 0.55);
 }
+
+.sidebar > div:first-child { background: radial-gradient(circle at 50% -25%,rgba(68,139,255,.24),transparent 65%); }
+.sidebar > div:first-child img { width: 58px !important; height: 58px !important; border-radius: 17px !important; box-shadow: 0 5px 14px rgba(0,0,0,.18); }
+.nav { padding: 13px 9px; scrollbar-color: rgba(172,203,255,.3) transparent; }
+.navList { display: flex; flex-direction: column; gap: 4px; }
+.navItem { min-height: 43px; margin: 0 4px; padding: 10px 13px; border-left: 0 !important; border-radius: 11px; color: rgba(240,246,255,.88); font-size: 14px; font-weight: 500; }
+.navItem:hover { background: rgba(255,255,255,.1); transform: translateX(2px); }
+.navItem.active { background: linear-gradient(105deg,#1286ff,#0868e3); box-shadow: 0 5px 13px rgba(0,82,206,.27); color: #fff; }
+.navIcon { width: 24px; height: 24px; flex-basis: 24px; border-radius: 8px; background: rgba(255,255,255,.1); }
+.navIcon:before { color: #d0e2ff; }
+.navItem.active .navIcon { background: rgba(255,255,255,.17); }
+.sidebar.collapsed .profileCard { justify-content: center; padding: 8px 3px; }
+.sidebar.collapsed .profileAvatar { width: 36px; height: 36px; flex-basis: 36px; }
 
 /* Scrollbar styling */
 .nav::-webkit-scrollbar {

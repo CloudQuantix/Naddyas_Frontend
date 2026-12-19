@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import AdminLayout from '../dashboard/AdminLayout'
 import layoutStyles from '../dashboard/AdminLayout.module.css'
+import styles from './StudentRecords.module.css'
 
 interface StudentRecord {
     admission_id: number
@@ -332,6 +333,12 @@ export default function AllStudentsPage() {
 
     const uniqueBranches = isRootAdmin ? Array.from(new Set(students.map(s => s.branch))).sort() : []
     const currentBranch = isBranchAdmin ? localStorage.getItem('adminBranch') : null
+    const shownPaid = filteredStudents.reduce((sum, student) => sum + (Number(student.amount_paid) || 0), 0)
+    const shownBalance = filteredStudents.reduce((sum, student) => {
+        const total = student.total_fee ?? getExpectedFee(student.diploma_admission_year)
+        const remaining = student.remaining_fee ?? Math.max(0, total - (Number(student.amount_paid) || 0))
+        return sum + Math.max(0, Number(remaining) || 0)
+    }, 0)
 
     const headerActions = (
         <>
@@ -349,8 +356,24 @@ export default function AllStudentsPage() {
             title={isRootAdmin ? 'All Student Records' : `${currentBranch} - Student Records`}
             headerActions={headerActions}
         >
+            <section className={styles.musicBanner}>
+                <div>
+                    <span>SWARGUMPHAN SANGEET VIDYALAYA</span>
+                    <h2>“Music is the language of the soul”</h2>
+                    <p>Manage and celebrate every student&apos;s journey</p>
+                </div>
+                <div className={styles.bannerNotes} aria-hidden="true">♫　♪　♬</div>
+            </section>
+
+            <section className={styles.summaryGrid} aria-label="Student record summary">
+                <div className={`${styles.summaryCard} ${styles.blue}`}><span className={styles.summaryIcon}>♟</span><div><p>Students shown</p><strong>{filteredStudents.length.toLocaleString()}</strong><small>of {students.length.toLocaleString()} records</small></div></div>
+                <div className={`${styles.summaryCard} ${styles.teal}`}><span className={styles.summaryIcon}>₹</span><div><p>Fees collected</p><strong>₹{shownPaid.toLocaleString('en-IN')}</strong><small>For current filters</small></div></div>
+                <div className={`${styles.summaryCard} ${styles.violet}`}><span className={styles.summaryIcon}>◷</span><div><p>Fees remaining</p><strong>₹{shownBalance.toLocaleString('en-IN')}</strong><small>Outstanding balance</small></div></div>
+                <div className={`${styles.summaryCard} ${styles.orange}`}><span className={styles.summaryIcon}>⌂</span><div><p>Branches</p><strong>{(isRootAdmin ? uniqueBranches.length : currentBranch ? 1 : 0).toLocaleString()}</strong><small>{isBranchAdmin ? currentBranch : 'Across the institution'}</small></div></div>
+            </section>
+
             {/* Filters and Search */}
-            <div className={layoutStyles.sectionCard} style={{ marginBottom: '30px' }}>
+            <div className={`${layoutStyles.sectionCard} ${styles.filtersPanel}`} style={{ marginBottom: '22px' }}>
                 <div className={layoutStyles.sectionHeader}>
                     <h2>Filters & Search</h2>
                     <p>Filter and search student records</p>
@@ -523,7 +546,7 @@ export default function AllStudentsPage() {
             </div>
 
             {/* Students Table */}
-            <div className={layoutStyles.sectionCard}>
+            <div className={`${layoutStyles.sectionCard} ${styles.recordsPanel}`}>
                 <div className={layoutStyles.sectionHeader}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', flexWrap: 'wrap', gap: '12px' }}>
                         <div>

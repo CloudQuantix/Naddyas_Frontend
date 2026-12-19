@@ -735,7 +735,7 @@ export default function ExpensesPage() {
             <div className={styles.expensesContainer} style={{ color: '#000000' }}>
 
                 <div className={styles.summaryCards}>
-                    <div className={styles.summaryCard}>
+                    <div className={`${styles.summaryCard} ${styles.totalCard}`}>
                         <div className={styles.cardContent}>
                             <div className={styles.cardLabel}>Total Expenses</div>
                             <div className={styles.cardAmount}>₹{total.toFixed(2)}</div>
@@ -743,7 +743,7 @@ export default function ExpensesPage() {
                         </div>
                     </div>
 
-                    <div className={styles.summaryCard}>
+                    <div className={`${styles.summaryCard} ${styles.paidCard}`}>
                         <div className={styles.cardContent}>
                             <div className={styles.cardLabel}>Paid Amount</div>
                             <div className={`${styles.cardAmount} ${styles.paid}`} style={{ color: '#000000' }}>₹{paid.toFixed(2)}</div>
@@ -751,7 +751,7 @@ export default function ExpensesPage() {
                         </div>
                     </div>
 
-                    <div className={styles.summaryCard}>
+                    <div className={`${styles.summaryCard} ${styles.pendingCard}`}>
                         <div className={styles.cardContent}>
                             <div className={styles.cardLabel}>Pending Amount</div>
                             <div className={`${styles.cardAmount} ${styles.pending}`} style={{ color: '#000000' }}>₹{pending.toFixed(2)}</div>

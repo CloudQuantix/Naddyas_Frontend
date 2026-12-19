@@ -703,14 +703,17 @@ export default function DonationRecordsPage() {
                     <div className={styles.loading}>Loading donation records...</div>
                 ) : donations.length === 0 ? (
                     <div className={styles.noData}>
-                        <p>No donation records found in the database.</p>
-                        <p style={{ marginTop: '10px', fontSize: '14px', color: '#9ca3af' }}>
+                        <div className={styles.emptyIcon} aria-hidden="true">♡</div>
+                        <p className={styles.emptyTitle}>No donation records yet</p>
+                        <p className={styles.emptyDescription}>
                             Donations will appear here once they are submitted through the donation form.
                         </p>
                     </div>
                 ) : filteredDonations.length === 0 ? (
                     <div className={styles.noData}>
-                        No donation records match your search criteria.
+                        <div className={styles.emptyIcon} aria-hidden="true">⌕</div>
+                        <p className={styles.emptyTitle}>No matching donations</p>
+                        <p className={styles.emptyDescription}>Try changing your search or filter selections.</p>
                         <button 
                             onClick={() => {
                                 setSearchQuery('')

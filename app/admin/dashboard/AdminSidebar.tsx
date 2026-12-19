@@ -216,6 +216,11 @@ export default function AdminSidebar() {
             </nav>
 
             <div className={styles.sidebarFooter}>
+                <div className={styles.profileCard}>
+                    <span className={styles.profileAvatar}>A</span>
+                    {isMenuOpen && <span className={styles.profileText}><strong>Admin</strong><small>Administrator</small></span>}
+                    {isMenuOpen && <span className={styles.profileChevron}>⌄</span>}
+                </div>
                 <button onClick={handleLogout} className={styles.logoutBtn}>
                     {isMenuOpen ? 'Logout' : '🚪'}
                 </button>
