@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { EXAMINATION_BRANCHES } from './branches'
@@ -17,7 +17,26 @@ export default function ExaminationPage() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [branchOptions, setBranchOptions] = useState(EXAMINATION_BRANCHES)
   const router = useRouter()
+
+  useEffect(() => {
+    fetch('/api/branches')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.success && Array.isArray(data.data) && data.data.length > 0) {
+          setBranchOptions(
+            data.data.map((b: { name: string }) => ({
+              value: b.name,
+              label: b.name,
+            }))
+          )
+        }
+      })
+      .catch(() => {
+        // Fallback to static EXAMINATION_BRANCHES
+      })
+  }, [])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -136,7 +155,7 @@ export default function ExaminationPage() {
                 required={role === 'marks-entry'}
               >
                 <option value="">Select Branch</option>
-                {EXAMINATION_BRANCHES.map((b) => (
+                {branchOptions.map((b) => (
                   <option key={b.value} value={b.value}>
                     {b.label}
                   </option>
