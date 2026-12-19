@@ -568,16 +568,13 @@ export default function StudentDashboard() {
     }
 
     return (
-        <>
-            <header className={layoutStyles.header}>
-                <div className={layoutStyles.headerLeft}>
-                    <h1 className={layoutStyles.headerTitle}>Welcome, {studentData.fullName}</h1>
-                </div>
-            </header>
-            <main className={layoutStyles.contentArea}>
+        <main className={layoutStyles.contentArea}>
             {/* Welcome Section */}
             <div className={styles.welcomeSection}>
                 <div className={styles.welcomeContent}>
+                    <span className={styles.welcomeEyebrow}>STUDENT PORTAL</span>
+                    <h1 className={styles.welcomeTitle}>Welcome, {studentData.fullName}!</h1>
+                    <p className={styles.welcomeQuote}>Music is the language of the soul</p>
                     <div className={styles.studentMeta}>
                         <span className={styles.metaItem}>
                             Branch: {studentData.branch}
@@ -594,27 +591,10 @@ export default function StudentDashboard() {
                 </div>
             </div>
 
-            {/* Remaining Fee Ticker */}
-            {studentData.remainingFee > 0 && (
-                <div className={styles.feeTickerBar}>
-                    <div className={styles.feeTickerTrack}>
-                        <span className={styles.feeTickerText}>
-                            Outstanding Fee Payment: Remaining Fee ₹{studentData.remainingFee.toLocaleString()} — Please clear your dues to continue uninterrupted learning.
-                        </span>
-                    </div>
-                    <button
-                        type="button"
-                        className={styles.feeTickerBtn}
-                        onClick={() => setShowPaymentModal(true)}
-                    >
-                        Pay Now
-                    </button>
-                </div>
-            )}
-
             {/* Stats Grid */}
             <div className={styles.statsGrid}>
-                <div className={styles.statCard}>
+                <div className={`${styles.statCard} ${styles.feeStat}`}>
+                    <span className={styles.statIcon}>🎓</span>
                     <div className={styles.statContent}>
                         <div className={styles.statLabel}>Total Course Fee</div>
                         <div className={styles.statValue}>₹{studentData.totalFee?.toLocaleString() || '10,200'}</div>
@@ -622,27 +602,30 @@ export default function StudentDashboard() {
                     </div>
                 </div>
 
-                <div className={styles.statCard}>
+                <div className={`${styles.statCard} ${styles.paidStat}`}>
+                    <span className={styles.statIcon}>₹</span>
                     <div className={styles.statContent}>
-                        <div className={styles.statLabel} style={{ color: '#000000' }}>Total Paid</div>
-                        <div className={styles.statValue} style={{ color: '#000000' }}>₹{(studentData.amountPaid || 0).toLocaleString()}</div>
-                        <div className={styles.statSubtext} style={{ color: '#000000' }}>
+                        <div className={styles.statLabel}>Total Paid</div>
+                        <div className={styles.statValue}>₹{(studentData.amountPaid || 0).toLocaleString()}</div>
+                        <div className={styles.statSubtext}>
                             {studentData.paymentHistory?.length || 0} payment{studentData.paymentHistory?.length !== 1 ? 's' : ''}
                         </div>
                     </div>
                 </div>
 
-                <div className={styles.statCard}>
+                <div className={`${styles.statCard} ${styles.remainingStat}`}>
+                    <span className={styles.statIcon}>↻</span>
                     <div className={styles.statContent}>
-                        <div className={styles.statLabel} style={{ color: '#000000' }}>Remaining Fee</div>
-                        <div className={styles.statValue} style={{ color: '#000000' }}>₹{(studentData.remainingFee || 0).toLocaleString()}</div>
-                        <div className={styles.statSubtext} style={{ color: '#000000' }}>
+                        <div className={styles.statLabel}>Remaining Fee</div>
+                        <div className={styles.statValue}>₹{(studentData.remainingFee || 0).toLocaleString()}</div>
+                        <div className={styles.statSubtext}>
                             {((studentData.amountPaid || 0) / (studentData.totalFee || 10200) * 100).toFixed(1)}% paid
                         </div>
                     </div>
                 </div>
 
-                <div className={styles.statCard}>
+                <div className={`${styles.statCard} ${styles.courseStat}`}>
+                    <span className={styles.statIcon}>♫</span>
                     <div className={styles.statContent}>
                         <div className={styles.statLabel}>Course Type</div>
                         <div className={styles.statValue} style={{ fontSize: '1rem' }}>
@@ -658,17 +641,16 @@ export default function StudentDashboard() {
                 <div className={styles.paymentSection}>
                     <h2 className={styles.sectionTitle}>Make Payment</h2>
                     <div className={styles.paymentCard}>
+                        <div className={styles.paymentBanner}>
+                            <span className={styles.paymentWallet}>▣</span>
+                            <div><h3>Clear your dues and continue learning smoothly</h3><p>Securely record your next course fee payment</p></div>
+                            <button className={styles.payButton} onClick={() => setShowPaymentModal(true)}>▣　Pay Now</button>
+                        </div>
                         <div className={styles.paymentInfo}>
                             <div className={styles.paymentAmount}>
-                                <span className={styles.paymentLabel}>Remaining Amount:</span>
-                                <span className={styles.paymentValue}>₹{studentData.remainingFee.toLocaleString()}</span>
+                                <span className={styles.paymentLabel}>ℹ　Remaining amount: <strong>₹{studentData.remainingFee.toLocaleString()}</strong></span>
+                                <span className={styles.paymentHint}>Please pay before your due date to avoid interruptions.</span>
                             </div>
-                            <button 
-                                className={styles.payButton}
-                                onClick={() => setShowPaymentModal(true)}
-                            >
-                                Pay Now
-                            </button>
                         </div>
                     </div>
                 </div>
@@ -684,13 +666,14 @@ export default function StudentDashboard() {
             {/* Payment History */}
             {studentData.paymentHistory && studentData.paymentHistory.length > 0 && (
                 <div className={styles.historySection}>
-                    <h2 className={styles.sectionTitle}>Payment History</h2>
+                    <h2 className={styles.sectionTitle}>↻　Payment History <span className={styles.historyCount}>{studentData.paymentHistory.length}</span></h2>
                     <div className={styles.tableWrapper}>
                         <table className={styles.historyTable}>
                             <thead>
                                 <tr>
                                     <th>#</th>
                                     <th>Amount</th>
+                                    <th>Date</th>
                                     <th>Transaction ID</th>
                                     <th>Type</th>
                                     <th>Invoice</th>
@@ -701,6 +684,7 @@ export default function StudentDashboard() {
                                     <tr key={index}>
                                         <td>{index + 1}</td>
                                         <td className={styles.amountCell}>₹{payment.amount.toLocaleString()}</td>
+                                        <td>{payment.paidDate ? new Date(payment.paidDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '—'}</td>
                                         <td className={styles.transactionCell}>{payment.transactionId}</td>
                                         <td>
                                             <span className={styles.typeBadge}>{payment.paymentType}</span>
@@ -710,9 +694,7 @@ export default function StudentDashboard() {
                                                 onClick={() => downloadInvoice(payment.donationId)}
                                                 className={styles.invoiceButton}
                                                 title="Download Invoice"
-                                            >
-                                                
-                                            </button>
+                                            >PDF</button>
                                         </td>
                                     </tr>
                                 ))}
@@ -800,7 +782,6 @@ export default function StudentDashboard() {
                     </div>
                 </div>
             )}
-            </main>
-        </>
+        </main>
     )
 }

@@ -451,13 +451,11 @@ export default function AdmissionFormPage() {
     }
 
     return (
-        <>
-            <header className={layoutStyles.header}>
-                <div className={layoutStyles.headerLeft}>
-                    <h1 className={layoutStyles.headerTitle}>Admission Form</h1>
-                </div>
-            </header>
             <main className={layoutStyles.contentArea}>
+                <section className={styles.admissionHero}>
+                    <div className={styles.heroIcon}>♫</div>
+                    <div><span>STUDENT DOCUMENTS</span><h1>Your Admission Form</h1><p>Review your enrollment details and download your official form.</p></div>
+                </section>
                 <div className={styles.admissionFormContainer}>
                     <div className={styles.admissionFormCard}>
                         <div className={styles.admissionFormHeader}>
@@ -497,6 +495,5 @@ export default function AdmissionFormPage() {
                     </div>
                 </div>
             </main>
-        </>
     )
 }

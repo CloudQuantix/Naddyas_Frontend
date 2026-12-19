@@ -3,7 +3,7 @@
 .layout {
     display: flex;
     min-height: 100vh;
-    background-color: #f3f4f6;
+    background: linear-gradient(135deg,#f3f7ff,#eef3ff 55%,#f9fbff);
 }
 
 .mainContent {
@@ -82,6 +82,16 @@
   display: none;
 }
 
+.portalTopbar { min-height: 76px; padding: 10px 25px; display: flex; align-items: center; justify-content: space-between; gap: 18px; border-bottom: 1px solid #e2eaf7; background: rgba(250,252,255,.96); box-shadow: 0 3px 12px rgba(26,59,112,.05); }
+.portalBrand { display: flex; align-items: center; gap: 10px; color: #16366e; font-size: 14px; font-weight: 750; }
+.portalBrand img { width: 42px; height: 42px; object-fit: cover; border-radius: 50%; border: 2px solid #d5e3fa; background: white; }
+.portalTitle { flex: 1; color: #142e68; font-size: 23px; font-weight: 800; letter-spacing: -.3px; }
+.portalTools { display: flex; align-items: center; gap: 15px; }
+.notificationIcon { position: relative; color: #153b86; font-size: 23px; }
+.notificationIcon i { position: absolute; top: -5px; right: -6px; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: #ef3150; color: white; font-size: 10px; font-style: normal; }
+.portalAvatar { display: grid; place-items: center; width: 41px; height: 41px; border: 4px solid #e2ecff; border-radius: 50%; color: #fff; background: #2755bc; font-size: 19px; font-weight: 700; }
+.mobileBottomNav { display: none; }
+
 @media (max-width: 768px) {
   .mobileDrawerBtn {
     display: inline-flex;
@@ -96,6 +106,17 @@
     font-size: 20px;
     cursor: pointer;
   }
+  .portalTopbar { min-height: 62px; padding: 8px 13px; background: linear-gradient(105deg,#0b337c,#09265e); border: 0; }
+  .portalBrand { color: #fff; max-width: 70%; font-size: 12px; line-height: 1.15; }
+  .portalBrand img { width: 36px; height: 36px; border: 1px solid rgba(255,255,255,.6); }
+  .portalTitle, .notificationIcon, .portalAvatar { display: none; }
+  .portalTools { margin-left: auto; }
+  .mobileDrawerBtn { width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.3); border-radius: 11px; background: rgba(255,255,255,.13); color: white; }
+  .mobileBottomNav { position: fixed; z-index: 900; right: 0; bottom: 0; left: 0; display: grid; grid-template-columns: repeat(4,1fr); min-height: 62px; padding: 5px 4px max(5px,env(safe-area-inset-bottom)); border-top: 1px solid #dce6f7; background: rgba(255,255,255,.97); box-shadow: 0 -5px 18px rgba(17,47,98,.1); }
+  .mobileBottomNav a, .mobileBottomNav button { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; border: 0; background: transparent; color: #4b5e7e; text-decoration: none; font-family: inherit; font-size: 10px; font-weight: 600; cursor: pointer; }
+  .mobileBottomNav a span, .mobileBottomNav button span { font-size: 18px; line-height: 1.1; }
+  .mobileBottomNav .bottomNavActive { color: #075dd1; }
+  .mainContent { padding: 0 0 70px !important; }
 }
 
 .layout,

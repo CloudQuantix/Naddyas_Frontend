@@ -874,3 +874,86 @@
   font-weight: 600;
   cursor: pointer;
 }
+
+/* Student portal dashboard refresh */
+.contentArea { max-width: 1700px; width: 100%; margin: 0 auto; padding: 22px 24px 36px !important; box-sizing: border-box; }
+.welcomeSection { position: relative; min-height: 126px; display: flex; align-items: center; padding: 23px 28px; margin-bottom: 18px; overflow: hidden; border: 1px solid #d5e3fa; border-radius: 19px; color: #14336f; background: radial-gradient(ellipse at 83% 20%,rgba(255,255,255,.85),transparent 32%),linear-gradient(110deg,#dfeeff 0%,#edf2ff 55%,#e1e7ff 100%); box-shadow: 0 7px 20px rgba(28,66,134,.09); }
+.welcomeSection:before,.welcomeSection:after { content: '♫　♪　♬　♫'; position: absolute; right: 4%; color: rgba(75,119,224,.24); font-size: 38px; letter-spacing: 15px; white-space: nowrap; transform: rotate(-7deg); }
+.welcomeSection:before { top: -5px; }
+.welcomeSection:after { right: 28%; bottom: -11px; color: rgba(85,107,225,.15); font-size: 23px; }
+.welcomeContent { position: relative; z-index: 1; }
+.welcomeEyebrow { color: #4d6ba4; font-size: 9px; font-weight: 800; letter-spacing: 2px; }
+.welcomeTitle { margin: 4px 0 3px; color: #102c70; font-size: clamp(23px,2.2vw,31px); font-weight: 800; line-height: 1.2; }
+.welcomeQuote { margin: 0 0 9px; color: #1a397a; font: italic 17px Georgia,serif; }
+.studentMeta { gap: 8px; }
+.metaItem { padding: 5px 9px; border: 1px solid rgba(58,96,170,.15); border-radius: 999px; background: rgba(255,255,255,.6); color: #3f5c91; font-size: 11px; }
+.welcomeActions { position: relative; z-index: 1; }
+.actionButton { border: 1px solid rgba(45,93,177,.2); border-radius: 10px; background: rgba(255,255,255,.82); color: #164d9f; box-shadow: 0 4px 10px rgba(30,70,135,.08); }
+.actionButton:hover { background: #fff; }
+.statsGrid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; margin-bottom: 18px; }
+.statCard { position: relative; min-height: 127px; align-items: center; gap: 12px; padding: 19px; border: 1px solid #dfe8f6; border-left: 0; border-radius: 16px; box-shadow: 0 5px 15px rgba(28,58,105,.09); overflow: hidden; }
+.statCard:after { content: ''; position: absolute; width: 100px; height: 75px; right: -20px; bottom: -42px; border: 1px solid rgba(255,255,255,.72); border-radius: 50%; box-shadow: 0 -9px 0 rgba(255,255,255,.36),0 -18px 0 rgba(255,255,255,.23); }
+.feeStat { background: linear-gradient(120deg,#eaf3ff,#dceaff); }
+.paidStat { background: linear-gradient(120deg,#f4edff,#ebe3ff); }
+.remainingStat { background: linear-gradient(120deg,#e6fbf0,#d8f6e6); }
+.courseStat { background: linear-gradient(120deg,#fff2e8,#ffe6d7); }
+.statIcon { position: relative; z-index: 1; display: grid; place-items: center; width: 51px; height: 51px; flex: 0 0 51px; border-radius: 50%; background: rgba(255,255,255,.74); color: #1559c1; font-size: 24px; font-weight: 800; box-shadow: 0 3px 10px rgba(24,57,111,.08); }
+.paidStat .statIcon { color: #6942ca; }
+.remainingStat .statIcon { color: #168754; }
+.courseStat .statIcon { color: #d06421; }
+.statContent { position: relative; z-index: 1; }
+.statLabel { color: #455b7d; font-size: 11px; font-weight: 750; text-transform: none; letter-spacing: .1px; }
+.statValue { color: #112e67; font-size: clamp(20px,2vw,26px); }
+.statSubtext { color: #637692 !important; font-size: 10px; }
+.paymentSection { margin-bottom: 18px; }
+.sectionTitle { margin-bottom: 9px; color: #17356e; font-size: 17px; }
+.paymentCard { overflow: hidden; padding: 0; border: 1px solid #d9e5fb; border-left: 0; border-radius: 17px; box-shadow: 0 6px 18px rgba(25,58,120,.1); }
+.paymentBanner { display: flex; align-items: center; gap: 15px; padding: 14px 17px; color: white; background: linear-gradient(105deg,#064fbd,#2257dc 64%,#6947e8); }
+.paymentWallet { display: grid; place-items: center; width: 55px; height: 55px; flex: 0 0 55px; border-radius: 50%; background: rgba(255,255,255,.18); font-size: 27px; }
+.paymentBanner h3 { margin: 0 0 4px; color: #fff; font-size: 17px; }
+.paymentBanner p { margin: 0; color: rgba(255,255,255,.83); font-size: 12px; }
+.payButton { margin-left: auto; padding: 11px 19px; border-radius: 10px; background: #fff; color: #0757cb; font-size: 14px; box-shadow: 0 4px 12px rgba(1,27,80,.16); }
+.payButton:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(1,27,80,.22); }
+.paymentInfo { justify-content: flex-start; padding: 12px 18px; background: linear-gradient(100deg,#f1f6ff,#e7efff); }
+.paymentLabel { color: #27416d; font-size: 12px; }
+.paymentLabel strong { color: #143b82; }
+.paymentHint { color: #697b98; font-size: 11px; }
+.historySection { padding: 16px; border: 1px solid #e0e9f7; border-radius: 17px; background: rgba(255,255,255,.85); box-shadow: 0 5px 16px rgba(26,57,109,.08); }
+.historySection .sectionTitle { justify-content: space-between; margin-bottom: 11px; }
+.historyCount { display: inline-flex; align-items: center; justify-content: center; width: 25px; height: 25px; margin-left: auto; border-radius: 50%; color: #1758b8; background: #e8f0ff; font-size: 11px; }
+.tableWrapper { overflow-x: auto; border: 1px solid #e0e9f7; border-radius: 12px; }
+.historyTable { min-width: 690px; }
+.historyTable thead { background: #e7efff; }
+.historyTable thead tr th { color: #18396f; }
+.historyTable tbody tr:nth-child(even) { background: #f8faff; }
+.historyTable tbody tr:hover { background: #eef5ff; }
+.historyTable tbody tr td { color: #263b5f; }
+.amountCell { color: #0b8b58 !important; }
+.typeBadge { background: #eee8ff; color: #6544be; }
+.invoiceButton { background: linear-gradient(135deg,#176bd5,#084bb0); font-size: 11px; }
+.successCard { border-radius: 16px; background: linear-gradient(120deg,#13a475,#0d8d6a); }
+@media (max-width: 1050px) { .statsGrid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 768px) {
+  .contentArea { padding: 15px 13px 25px !important; }
+  .welcomeSection { min-height: 128px; padding: 17px; align-items: flex-start; }
+  .welcomeTitle { max-width: 90%; font-size: 22px; }
+  .welcomeQuote { font-size: 15px; }
+  .welcomeActions { position: absolute; right: 13px; bottom: 13px; }
+  .welcomeActions .actionButton { padding: 7px 10px; font-size: 10px; }
+  .studentMeta { gap: 5px; }
+  .metaItem { padding: 4px 7px; font-size: 9px; }
+  .statsGrid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 10px !important; }
+  .statCard { min-height: 116px; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 8px; padding: 12px !important; }
+  .statIcon { width: 37px; height: 37px; flex-basis: 37px; font-size: 19px; }
+  .statValue { font-size: 20px !important; }
+  .statLabel { margin-bottom: 5px; font-size: 10px; }
+  .paymentBanner { display: grid; grid-template-columns: 42px 1fr; gap: 9px; padding: 13px; }
+  .paymentWallet { grid-row: span 2; width: 40px; height: 40px; flex-basis: 40px; font-size: 20px; }
+  .paymentBanner h3 { font-size: 13px; line-height: 1.35; }
+  .paymentBanner p { font-size: 10px; }
+  .paymentBanner .payButton { grid-column: 1/-1; width: 100%; min-height: 39px; justify-content: center; margin: 3px 0 0; }
+  .paymentInfo { padding: 10px 12px; }
+  .paymentHint { line-height: 1.45; }
+  .historySection { padding: 12px; }
+}
+@media (max-width: 380px) { .statsGrid { grid-template-columns: 1fr !important; } .statCard { min-height: 92px; flex-direction: row; align-items: center; } }

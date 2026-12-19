@@ -141,6 +141,30 @@
     transform: translateY(0);
 }
 
+.admissionFormContainer { max-width: 920px; padding: 0; margin: 0 auto; }
+.admissionHero { position: relative; display: flex; align-items: center; gap: 16px; min-height: 112px; margin-bottom: 18px; padding: 19px 24px; overflow: hidden; border: 1px solid #d6e4fb; border-radius: 18px; background: radial-gradient(ellipse at 84% 10%,rgba(255,255,255,.9),transparent 34%),linear-gradient(110deg,#e2efff,#edf1ff 58%,#e6e8ff); box-shadow: 0 7px 20px rgba(28,66,134,.09); }
+.admissionHero:after { content: '♪　♫　♪'; position: absolute; right: 5%; bottom: -27px; color: rgba(66,111,211,.17); font: 100px Georgia,serif; letter-spacing: 10px; transform: rotate(-8deg); }
+.heroIcon { position: relative; z-index: 1; display: grid; place-items: center; width: 59px; height: 59px; flex: 0 0 59px; border-radius: 17px; color: #fff; background: linear-gradient(140deg,#1769d5,#6449d7); font-size: 29px; box-shadow: 0 5px 14px rgba(24,68,147,.19); }
+.admissionHero > div:last-child { position: relative; z-index: 1; }
+.admissionHero span { color: #5873a7; font-size: 9px; font-weight: 800; letter-spacing: 2px; }
+.admissionHero h1 { margin: 3px 0; color: #112e70; font-size: clamp(22px,2vw,29px); }
+.admissionHero p { margin: 0; color: #4e6387; font-size: 12px; }
+.admissionFormCard { border: 1px solid #dfe8f6; border-radius: 17px; box-shadow: 0 7px 20px rgba(24,56,105,.09); }
+.admissionFormCard:hover { transform: translateY(-1px); box-shadow: 0 9px 23px rgba(24,56,105,.12); }
+.admissionFormHeader { padding: 18px 22px; text-align: left; background: linear-gradient(105deg,#0b398a,#135cc3); }
+.admissionFormTitle { margin-bottom: 4px; font-size: 18px; }
+.admissionFormSubtitle { font-size: 12px; }
+.admissionFormBody { padding: 20px 22px; }
+.admissionFormInfo { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.admissionFormRow { flex-direction: column; align-items: flex-start; justify-content: center; gap: 5px; min-height: 62px; padding: 10px 12px; border: 1px solid #edf1f8; border-radius: 10px; background: linear-gradient(120deg,#fbfdff,#f7f9ff); }
+.admissionFormRow:last-child { border-bottom: 1px solid #edf1f8; }
+.admissionFormLabel { color: #7585a0; font-size: 9px; font-weight: 700; letter-spacing: .65px; text-transform: uppercase; }
+.admissionFormValue { color: #1c3156; font-size: 13px; overflow-wrap: anywhere; }
+.admissionFormFooter { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 20px; background: linear-gradient(100deg,#f1f6ff,#e7efff); border-top: 1px solid #e1e9f7; }
+.downloadButton { padding: 11px 18px; border-radius: 10px; background: linear-gradient(110deg,#1269d6,#074bb0); font-size: 13px; box-shadow: 0 4px 12px rgba(13,80,188,.18); }
+.downloadButton:hover { background: linear-gradient(110deg,#0e5fc7,#063f9e); }
+@media (max-width: 600px) { .admissionHero { min-height: 100px; gap: 11px; padding: 15px; } .heroIcon { width: 46px; height: 46px; flex-basis: 46px; border-radius: 14px; font-size: 23px; } .admissionHero h1 { font-size: 20px; } .admissionHero p { max-width: 250px; font-size: 11px; line-height: 1.45; } .admissionFormBody { padding: 14px; } .admissionFormInfo { grid-template-columns: 1fr; gap: 8px; } .admissionFormFooter { padding: 13px; } .downloadButton { width: 100%; justify-content: center; } }
+
 /* Responsive Design */
 @media (max-width: 768px) {
     .admissionFormContainer {

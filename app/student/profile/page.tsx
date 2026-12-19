@@ -101,13 +101,18 @@ export default function StudentProfile() {
     }
 
     return (
-        <>
-            <header className={layoutStyles.header}>
-                <div className={layoutStyles.headerLeft}>
-                    <h1 className={layoutStyles.headerTitle}>My Profile</h1>
+        <main className={layoutStyles.contentArea}>
+            <section className={styles.profileHero}>
+                <div className={styles.profileAvatar}>
+                    {studentData.photo ? <img src={studentData.photo} alt={`${studentData.fullName} profile`} /> : <span>{studentData.fullName?.charAt(0).toUpperCase() || 'S'}</span>}
                 </div>
-            </header>
-            <main className={layoutStyles.contentArea}>
+                <div className={styles.profileHeroText}>
+                    <span className={styles.profileEyebrow}>STUDENT PROFILE</span>
+                    <h1>{studentData.fullName}</h1>
+                    <p>{studentData.musicType || 'Music student'} <span>•</span> {studentData.diplomaAdmissionYear || 'First Year'} <span>•</span> {studentData.branch || 'Swargumphan'}</p>
+                </div>
+                <div className={styles.profileHeroNote}>♫ <small>Growing through music</small></div>
+            </section>
             <div className={styles.profileGrid}>
                 {/* Personal Info */}
                 <div className={styles.profileCard}>
@@ -288,7 +293,6 @@ export default function StudentProfile() {
                     Back to Dashboard
                 </Link>
             </div>
-            </main>
-        </>
+        </main>
     )
 }

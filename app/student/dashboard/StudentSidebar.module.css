@@ -108,8 +108,13 @@
 .navIcon {
     font-size: 20px;
     flex-shrink: 0;
-    width: 24px;
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
     text-align: center;
+    background: rgba(255,255,255,.09);
 }
 
 .navText {
@@ -128,9 +133,16 @@
 }
 
 .sidebarFooter {
-    padding: 20px 12px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 14px 12px 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    background: linear-gradient(0deg,rgba(2,15,48,.35),transparent);
 }
+
+.studentIdentity { display: flex; align-items: center; gap: 9px; min-height: 55px; margin-bottom: 9px; padding: 7px 8px; border: 1px solid rgba(255,255,255,.15); border-radius: 12px; background: rgba(255,255,255,.08); }
+.studentAvatar { display: grid; place-items: center; width: 38px; height: 38px; flex: 0 0 38px; border: 2px solid rgba(255,255,255,.75); border-radius: 50%; background: linear-gradient(145deg,#dbeafe,#abc7ff); color: #123b83; font-weight: 800; }
+.studentIdentityText { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 2px; color: #fff; }
+.studentIdentityText strong { overflow: hidden; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.studentIdentityText small { color: rgba(226,238,255,.75); font-size: 10px; }
 
 .logoutButton {
     display: flex;
@@ -138,8 +150,8 @@
     gap: 12px;
     padding: 14px 16px;
     border-radius: 10px;
-    background: rgba(239, 68, 68, 0.2);
-    border: 1px solid rgba(239, 68, 68, 0.3);
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.19);
     color: white;
     width: 100%;
     cursor: pointer;
@@ -149,8 +161,8 @@
 }
 
 .logoutButton:hover {
-    background: #ef4444;
-    border-color: #ef4444;
+    background: rgba(239, 68, 68, .85);
+    border-color: rgba(255,255,255,.25);
 }
 
 .collapsed .logoutButton {
@@ -213,5 +225,17 @@
 }
 
 .navIcon {
-  display: none !important;
+  display: inline-grid !important;
 }
+
+.sidebar { background: linear-gradient(165deg,#0b337c 0%,#08275f 58%,#061d4d 100%); border-right: 1px solid rgba(255,255,255,.1); box-shadow: 5px 0 24px rgba(8,28,73,.19); }
+.sidebarHeader { justify-content: center; padding: 20px 14px 17px; background: radial-gradient(circle at 50% -25%,rgba(68,139,255,.24),transparent 65%); }
+.logo { flex-direction: column; justify-content: center; gap: 9px; text-align: center; }
+.logoImage { width: 62px; height: 62px; border: 2px solid rgba(255,255,255,.78); box-shadow: 0 5px 15px rgba(0,0,0,.2); }
+.logoText { max-width: 210px; white-space: normal; font-size: 15px; line-height: 1.3; }
+.nav { padding: 15px 10px; scrollbar-color: rgba(172,203,255,.3) transparent; }
+.navItem { min-height: 45px; margin-bottom: 4px; padding: 9px 12px; border-radius: 11px; color: rgba(240,246,255,.9); font-size: 14px; }
+.navItem:hover { background: rgba(255,255,255,.1); transform: translateX(2px); }
+.navItem.active { background: linear-gradient(105deg,#1286ff,#0868e3); box-shadow: 0 5px 13px rgba(0,82,206,.27); }
+.navItem.active .navIcon { background: rgba(255,255,255,.16); }
+.collapsed .studentIdentity { justify-content: center; padding: 7px 2px; }

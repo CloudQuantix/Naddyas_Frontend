@@ -241,3 +241,40 @@
         font-size: 0.625rem;
     }
 }
+
+.profileHero { position: relative; display: flex; align-items: center; gap: 17px; min-height: 130px; padding: 22px 25px; margin-bottom: 19px; overflow: hidden; border: 1px solid #d6e4fb; border-radius: 18px; background: radial-gradient(ellipse at 85% 10%,rgba(255,255,255,.9),transparent 32%),linear-gradient(110deg,#e2efff,#edf1ff 58%,#e6e8ff); box-shadow: 0 7px 20px rgba(28,66,134,.09); }
+.profileHero:after { content: '♫　♪　♬'; position: absolute; right: 4%; bottom: -30px; color: rgba(66,111,211,.17); font: 110px Georgia,serif; letter-spacing: 10px; transform: rotate(-9deg); }
+.profileAvatar { position: relative; z-index: 1; display: grid; place-items: center; width: 82px; height: 82px; flex: 0 0 82px; overflow: hidden; border: 4px solid white; border-radius: 50%; background: linear-gradient(140deg,#1769d5,#6549d6); color: white; font-size: 36px; font-weight: 800; box-shadow: 0 5px 15px rgba(24,68,147,.19); }
+.profileAvatar img { width: 100%; height: 100%; object-fit: cover; }
+.profileHeroText { position: relative; z-index: 1; }
+.profileEyebrow { color: #5873a7; font-size: 9px; font-weight: 800; letter-spacing: 2px; }
+.profileHeroText h1 { margin: 4px 0; color: #112e70; font-size: clamp(23px,2.3vw,32px); line-height: 1.2; }
+.profileHeroText p { margin: 0; color: #4e6387; font-size: 13px; }
+.profileHeroText p span { padding: 0 5px; color: #7188b2; }
+.profileHeroNote { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; margin-left: auto; color: #4568ad; font-size: 34px; }
+.profileHeroNote small { color: #6d7ea0; font-size: 10px; white-space: nowrap; }
+.profileGrid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.profileCard { border: 1px solid #e0e9f7; border-left: 0; border-radius: 16px; box-shadow: 0 5px 16px rgba(24,56,105,.08); }
+.profileCard:first-child { grid-column: 1/-1; }
+.profileCard:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(24,56,105,.11); }
+.cardHeader { position: relative; padding: 14px 18px; background: linear-gradient(100deg,#0c398a,#135ac0); }
+.cardTitle { font-size: 15px; }
+.cardTitle:before { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: rgba(255,255,255,.17); font-size: 14px; }
+.profileCard:nth-child(1) .cardTitle:before { content: '♙'; }
+.profileCard:nth-child(2) .cardTitle:before { content: '▣'; }
+.profileCard:nth-child(3) .cardTitle:before { content: '♫'; }
+.profileCard:nth-child(4) .cardTitle:before { content: '₹'; }
+.cardBody { padding: 17px 19px; }
+.infoGrid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.infoItem { min-width: 0; min-height: 59px; padding: 10px 12px; border: 1px solid #edf1f8; border-bottom: 1px solid #edf1f8; border-radius: 10px; background: linear-gradient(120deg,#fbfdff,#f7f9ff); }
+.infoItem:last-child { padding-bottom: 10px; }
+.label { color: #7585a0; font-size: 9px; letter-spacing: .65px; }
+.value { overflow-wrap: anywhere; color: #1c3156; font-size: 13px; }
+.highlight { color: #155ac2; background: none; -webkit-text-fill-color: currentColor; }
+.success { color: #078451; }
+.warning { color: #c47a08; }
+.actionButtons { justify-content: flex-start; gap: 10px; margin-top: 18px; }
+.downloadButton, .dashboardButton { min-height: 42px; padding: 10px 17px; border-radius: 10px; }
+.downloadButton { background: linear-gradient(110deg,#1269d6,#074bb0); box-shadow: 0 4px 12px rgba(13,80,188,.18); }
+.dashboardButton { border: 1px solid #c9d9f1; color: #1554ad; background: white; }
+@media (max-width: 700px) { .profileHero { min-height: 112px; padding: 16px; gap: 12px; } .profileAvatar { width: 62px; height: 62px; flex-basis: 62px; border-width: 3px; font-size: 27px; } .profileHeroText h1 { font-size: 20px; } .profileHeroText p { max-width: 230px; font-size: 11px; line-height: 1.5; } .profileHeroNote { display: none; } .profileGrid { grid-template-columns: 1fr; gap: 12px; } .profileCard:first-child { grid-column: auto; } .cardBody { padding: 13px; } .infoGrid { grid-template-columns: 1fr; gap: 8px; } .infoItem { min-height: 52px; padding: 9px 10px; } .actionButtons { flex-direction: column; } .downloadButton,.dashboardButton { width: 100%; justify-content: center; } }

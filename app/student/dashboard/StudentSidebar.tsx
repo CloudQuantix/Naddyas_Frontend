@@ -7,10 +7,12 @@ import styles from './StudentSidebar.module.css'
 
 export default function StudentSidebar({ mobileOpen = false, onClose }: { mobileOpen?: boolean; onClose?: () => void }) {
     const [isCollapsed, setIsCollapsed] = useState(false)
+    const [studentName, setStudentName] = useState('Student')
     const [internalMobileOpen, setInternalMobileOpen] = useState(false)
     const isDrawerOpen = mobileOpen || internalMobileOpen
 
     useEffect(() => {
+        setStudentName(sessionStorage.getItem('studentName') || 'Student')
         const handler = () => setInternalMobileOpen(prev => !prev)
         window.addEventListener('toggle-student-drawer', handler)
         return () => window.removeEventListener('toggle-student-drawer', handler)
@@ -123,6 +125,10 @@ export default function StudentSidebar({ mobileOpen = false, onClose }: { mobile
             </nav>
 
             <div className={styles.sidebarFooter}>
+                <div className={styles.studentIdentity}>
+                    <span className={styles.studentAvatar}>{studentName.charAt(0).toUpperCase()}</span>
+                    {!isCollapsed && <span className={styles.studentIdentityText}><strong>{studentName}</strong><small>Music learner</small></span>}
+                </div>
                 <button 
                     className={styles.logoutButton}
                     onClick={handleLogout}
