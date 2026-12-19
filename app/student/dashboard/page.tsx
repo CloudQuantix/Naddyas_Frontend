@@ -580,9 +580,6 @@ export default function StudentDashboard() {
                 <div className={styles.welcomeContent}>
                     <div className={styles.studentMeta}>
                         <span className={styles.metaItem}>
-                            Form No: {studentData.formNo}
-                        </span>
-                        <span className={styles.metaItem}>
                             Branch: {studentData.branch}
                         </span>
                         <span className={styles.metaItem}>
@@ -627,8 +624,8 @@ export default function StudentDashboard() {
 
                 <div className={styles.statCard}>
                     <div className={styles.statContent}>
-                        <div className={styles.statLabel}>Total Paid</div>
-                        <div className={styles.statValue}>₹{(studentData.amountPaid || 0).toLocaleString()}</div>
+                        <div className={styles.statLabel} style={{ color: '#ffffff' }}>Total Paid</div>
+                        <div className={styles.statValue} style={{ color: '#ffffff' }}>₹{(studentData.amountPaid || 0).toLocaleString()}</div>
                         <div className={styles.statSubtext}>
                             {studentData.paymentHistory?.length || 0} payment{studentData.paymentHistory?.length !== 1 ? 's' : ''}
                         </div>
@@ -637,8 +634,8 @@ export default function StudentDashboard() {
 
                 <div className={styles.statCard}>
                     <div className={styles.statContent}>
-                        <div className={styles.statLabel}>Remaining Fee</div>
-                        <div className={styles.statValue}>₹{(studentData.remainingFee || 0).toLocaleString()}</div>
+                        <div className={styles.statLabel} style={{ color: '#ffffff' }}>Remaining Fee</div>
+                        <div className={styles.statValue} style={{ color: '#ffffff' }}>₹{(studentData.remainingFee || 0).toLocaleString()}</div>
                         <div className={styles.statSubtext}>
                             {((studentData.amountPaid || 0) / (studentData.totalFee || 10200) * 100).toFixed(1)}% paid
                         </div>
@@ -714,7 +711,7 @@ export default function StudentDashboard() {
                                                 className={styles.invoiceButton}
                                                 title="Download Invoice"
                                             >
-                                                📄
+                                                
                                             </button>
                                         </td>
                                     </tr>

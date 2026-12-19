@@ -836,7 +836,7 @@ export default function ExpensesPage() {
                                     cursor: 'pointer',
                                 }}
                             >
-                                📄 Download PDF ({filteredExpenses.length})
+                                Download PDF ({filteredExpenses.length})
                             </button>
                         )}
                     </div>
@@ -844,7 +844,7 @@ export default function ExpensesPage() {
 
                 <div className={styles.tableSection}>
                     <div className={styles.tableHeader}>
-                        <h3>📄 Expense Bills</h3>
+                        <h3>Expense Bills</h3>
                         <p>Manage all your expense bills and receipts</p>
                     </div>
 

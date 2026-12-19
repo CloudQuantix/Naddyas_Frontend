@@ -81,6 +81,7 @@ export default function StudentResultPage() {
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
     const [data, setData] = useState<ResultData | null>(null)
+    const [selectedYear, setSelectedYear] = useState<string>('First Year')
 
     useEffect(() => {
         const studentId = sessionStorage.getItem('studentId')
@@ -96,6 +97,9 @@ export default function StudentResultPage() {
                 const json: ResultData = await res.json()
                 if (res.ok && json.success) {
                     setData(json)
+                    if (json.student?.diplomaYear) {
+                        setSelectedYear(json.student.diplomaYear)
+                    }
                 } else {
                     setError(json.error || 'Failed to load result.')
                 }
@@ -227,8 +231,34 @@ export default function StudentResultPage() {
                     <div className={styles.card}>
                         {loading && <p>Loading...</p>}
                         {!loading && error && <p className={styles.error}>{error}</p>}
-                        {!loading && !error && data?.student && data?.marks && data?.maxMarks && data?.total && (
+                        {!loading && !error && data?.student && data?.marks && data?.maxMarks && data?.total && (() => {
+                            const yearOrder = ['First Year', 'Second Year', 'Third Year', 'Fourth Year']
+                            const currentYear = data.student.diplomaYear || 'First Year'
+                            const currentIdx = yearOrder.findIndex((y) => y.toLowerCase() === currentYear.toLowerCase())
+                            const availableYears = currentIdx >= 0 ? yearOrder.slice(0, currentIdx + 1) : [currentYear]
+                            const activeYear = availableYears.includes(selectedYear) ? selectedYear : availableYears[availableYears.length - 1]
+                            return (
                             <>
+                                <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '1.25rem' }}>
+                                    {availableYears.map((yr) => (
+                                        <button
+                                            key={yr}
+                                            type="button"
+                                            onClick={() => setSelectedYear(yr)}
+                                            style={{
+                                                padding: '0.6rem 1.25rem',
+                                                borderRadius: '8px',
+                                                border: activeYear === yr ? '2px solid #0047AB' : '1px solid #d1d5db',
+                                                background: activeYear === yr ? '#0047AB' : '#ffffff',
+                                                color: activeYear === yr ? '#ffffff' : '#1f2937',
+                                                fontWeight: 600,
+                                                cursor: 'pointer',
+                                            }}
+                                        >
+                                            {yr}
+                                        </button>
+                                    ))}
+                                </div>
                                 <div className={styles.sheet}>
                                     <div className={styles.logoTop}>
                                         <img src="/letterhead-logo.png" alt="Institute Logo" className={styles.logoLarge} />
@@ -312,7 +342,8 @@ export default function StudentResultPage() {
                                     </button>
                                 </div>
                             </>
-                        )}
+                            )
+                        })()}
                     </div>
                 </div>
             </main>

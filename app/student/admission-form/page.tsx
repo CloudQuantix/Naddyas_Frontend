@@ -461,7 +461,7 @@ export default function AdmissionFormPage() {
                 <div className={styles.admissionFormContainer}>
                     <div className={styles.admissionFormCard}>
                         <div className={styles.admissionFormHeader}>
-                            <h2 className={styles.admissionFormTitle}>📋 Admission Form</h2>
+                            <h2 className={styles.admissionFormTitle}>Admission Form</h2>
                             <p className={styles.admissionFormSubtitle}>Download your admission form in PDF format</p>
                         </div>
                         <div className={styles.admissionFormBody}>
@@ -491,7 +491,7 @@ export default function AdmissionFormPage() {
                                 onClick={downloadAdmissionForm}
                                 className={styles.downloadButton}
                             >
-                                📥 Download Admission Form (PDF)
+                                Download Admission Form (PDF)
                             </button>
                         </div>
                     </div>

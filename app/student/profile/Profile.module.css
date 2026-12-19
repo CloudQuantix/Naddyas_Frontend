@@ -62,8 +62,8 @@
 
 /* Profile Grid */
 .profileGrid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    display: flex;
+    flex-direction: column;
     gap: 1.5rem;
     margin-bottom: 1.5rem;
 }
@@ -84,7 +84,7 @@
 }
 
 .cardHeader {
-    background: linear-gradient(135deg, #6B46C1 0%, #172554 100%);
+    background: #0047AB;
     padding: 1.125rem;
     color: #fff;
 }
@@ -136,7 +136,7 @@
 }
 
 .highlight {
-    background: linear-gradient(135deg, #6B46C1 0%, #172554 100%);
+    background: #0047AB;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -174,7 +174,7 @@
 }
 
 .downloadButton {
-    background: linear-gradient(135deg, #6B46C1 0%, #172554 100%);
+    background: #0047AB;
     color: #fff;
 }
 

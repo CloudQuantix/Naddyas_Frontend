@@ -146,7 +146,7 @@
 }
 
 .formSection::-webkit-scrollbar-thumb {
-    background: var(--theme-maroon);
+    background: #0047AB;
     border-radius: 4px;
 }
 
@@ -317,7 +317,7 @@
     padding: 18px;
     font-size: 1.1rem;
     font-weight: 600;
-    background: linear-gradient(135deg, var(--theme-maroon), var(--theme-gold));
+    background: #0047AB;
     color: white;
     border: none;
     border-radius: 10px;

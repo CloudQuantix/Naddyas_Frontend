@@ -1094,7 +1094,7 @@ export default function RegisterForm() {
                                 className={styles.submitBtn}
                                 style={{ backgroundColor: 'var(--theme-gold)' }}
                             >
-                                📄 Download Admission Form (PDF)
+                                Download Admission Form (PDF)
                             </button>
                             
                             <button

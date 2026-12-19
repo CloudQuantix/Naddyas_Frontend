@@ -445,7 +445,7 @@ export default function StudentExamFormPage() {
                                     onClick={() => registrationData && generateExamFormPDF(registrationData)}
                                     disabled={registrationLoading || !registrationData}
                                 >
-                                    {registrationLoading ? 'Loading...' : '📄 Download Exam Form (PDF)'}
+                                    {registrationLoading ? 'Loading...' : 'Download Exam Form (PDF)'}
                                 </button>
                                 <Link href="/student/dashboard" className={styles.dashboardLink}>Back to Dashboard</Link>
                             </div>

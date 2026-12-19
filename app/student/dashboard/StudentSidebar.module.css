@@ -4,7 +4,7 @@
     top: 0;
     height: 100vh;
     width: 260px;
-    background: linear-gradient(180deg, #6B46C1 0%, #172554 100%);
+    background: #0047AB;
     color: white;
     display: flex;
     flex-direction: column;

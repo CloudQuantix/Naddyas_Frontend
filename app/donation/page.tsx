@@ -115,7 +115,10 @@ export default function DonationPage() {
         if (!submittedDonationData) return
 
         const printWindow = window.open('', '_blank')
-        if (!printWindow) return
+        if (!printWindow) {
+            alert('Please allow pop-ups in your browser to view and download the donation receipt.')
+            return
+        }
 
         const donationDate = new Date(submittedDonationData.dateOfDonation).toLocaleDateString('en-IN', {
             year: 'numeric',
@@ -394,7 +397,7 @@ export default function DonationPage() {
                                 onClick={downloadDonationPDF}
                                 className={styles.downloadButton}
                             >
-                                📄 Download Receipt
+                                Download Receipt
                             </button>
                             <button 
                                 onClick={() => {

@@ -185,7 +185,10 @@ export default function DonationRecordsPage() {
 
     const downloadDonationPDF = (donation: DonationRecord) => {
         const printWindow = window.open('', '_blank')
-        if (!printWindow) return
+        if (!printWindow) {
+            alert('Please allow pop-ups in your browser to view and download the donation receipt.')
+            return
+        }
 
         const donationDate = new Date(donation.date_of_donation).toLocaleDateString('en-IN', {
             year: 'numeric',
@@ -690,7 +693,7 @@ export default function DonationRecordsPage() {
                                     cursor: 'pointer',
                                 }}
                             >
-                                📄 Download PDF ({filteredDonations.length})
+                                Download PDF ({filteredDonations.length})
                             </button>
                         )}
                     </div>

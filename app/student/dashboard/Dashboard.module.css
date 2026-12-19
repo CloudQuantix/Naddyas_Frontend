@@ -63,7 +63,7 @@
 
 /* Welcome Section */
 .welcomeSection {
-    background: linear-gradient(135deg, #6B46C1 0%, #172554 100%);
+    background: #0047AB;
     border-radius: 12px;
     padding: 20px;
     margin-bottom: 20px;
@@ -289,7 +289,7 @@
 .paymentValue {
     font-size: 1.5rem;
     font-weight: 700;
-    background: linear-gradient(135deg, #6B46C1 0%, #172554 100%);
+    background: #0047AB;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -297,7 +297,7 @@
 
 .payButton {
     padding: 0.75rem 1.75rem;
-    background: linear-gradient(135deg, #6B46C1 0%, #172554 100%);
+    background: #0047AB;
     color: #fff;
     border: none;
     border-radius: 10px;
@@ -352,7 +352,7 @@
 }
 
 .historyTable thead {
-    background: linear-gradient(135deg, #6B46C1 0%, #172554 100%);
+    background: #0047AB;
 }
 
 .historyTable thead tr th {
@@ -626,7 +626,7 @@
 }
 
 .submitButton {
-    background: linear-gradient(135deg, #6B46C1 0%, #172554 100%);
+    background: #0047AB;
     color: #fff;
 }
 

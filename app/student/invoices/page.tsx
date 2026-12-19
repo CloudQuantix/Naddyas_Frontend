@@ -546,7 +546,7 @@ export default function StudentInvoices() {
                         <div className={styles.tableWrapper}>
                             <table className={styles.invoiceTable}>
                                 <thead>
-                                    <tr>
+                                    <tr style={{ background: '#0047AB', color: '#ffffff' }}>
                                         <th>#</th>
                                         <th>Amount</th>
                                         <th>Transaction ID</th>
@@ -581,7 +581,7 @@ export default function StudentInvoices() {
                     </div>
                 ) : (
                     <div className={styles.noInvoices}>
-                        <div className={styles.noInvoicesIcon}>📄</div>
+                        
                         <h3>No Payment Invoices Found</h3>
                         <p>You haven't made any payments yet.</p>
                     </div>

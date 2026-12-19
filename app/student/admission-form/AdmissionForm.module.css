@@ -57,7 +57,7 @@
 }
 
 .admissionFormHeader {
-    background: linear-gradient(135deg, var(--theme-maroon) 0%, var(--theme-maroon-dark) 100%);
+    background: #0047AB;
     color: white;
     padding: 24px;
     text-align: center;
@@ -120,7 +120,7 @@
 
 .downloadButton {
     padding: 14px 32px;
-    background: var(--theme-maroon);
+    background: #0047AB;
     color: white;
     border: none;
     border-radius: 8px;
@@ -132,7 +132,7 @@
 }
 
 .downloadButton:hover {
-    background: var(--theme-maroon-dark);
+    background: #003580;
     transform: translateY(-2px);
     box-shadow: 0 6px 12px rgba(26, 54, 93, 0.3);
 }

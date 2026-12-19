@@ -55,7 +55,7 @@ export default function StudentSidebar({ mobileOpen = false, onClose }: { mobile
         },
         {
             name: 'Admission Form',
-            icon: '📋',
+            icon: '',
             path: '/student/admission-form',
         },
     ]

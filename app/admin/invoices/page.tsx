@@ -855,7 +855,7 @@ export default function AdminInvoicesPage() {
                                 }}
                                 title="Download filtered invoices as PDF"
                             >
-                                📄 Download PDF ({filteredInvoices.length} records)
+                                Download PDF ({filteredInvoices.length} records)
                             </button>
                         )}
                         {(formNoSort !== 'none' || selectedMonth !== 'all' || selectedYear !== 'all' || selectedBranch !== 'all' || searchQuery) && (
