@@ -40,6 +40,29 @@ export default function StudentExamFormPage() {
     const [formEnabled, setFormEnabled] = useState<boolean | null>(null)
     const [alreadySubmitted, setAlreadySubmitted] = useState(false)
     const [loading, setLoading] = useState(true)
+    const [branchOptions, setBranchOptions] = useState<{ name: string; label?: string }[]>([
+        { name: 'Karmaveer Nagar Society', label: 'Karmaveer Nagar' },
+        { name: 'Godoli, Satara' },
+        { name: 'Krantismruti, Satara' },
+        { name: 'Karad' },
+    ])
+
+    useEffect(() => {
+        fetch('/api/branches', { cache: 'no-store' })
+            .then((r) => r.json())
+            .then((json) => {
+                if (json.success && Array.isArray(json.data) && json.data.length > 0) {
+                    setBranchOptions(
+                        json.data.map((b: any) => ({
+                            name: b.name,
+                            label: b.name === 'Karmaveer Nagar Society' ? 'Karmaveer Nagar' : b.name,
+                        }))
+                    )
+                }
+            })
+            .catch(() => {})
+    }, [])
+
     const [formData, setFormData] = useState({
         fullName: '',
         photo: '',
@@ -511,10 +534,11 @@ export default function StudentExamFormPage() {
                                 required
                             >
                                 <option value="">Select Branch</option>
-                                <option value="Karmaveer Nagar Society">Karmaveer Nagar</option>
-                                <option value="Godoli, Satara">Godoli, Satara</option>
-                                <option value="Krantismruti, Satara">Krantismruti, Satara</option>
-                                <option value="Karad">Karad</option>
+                                {branchOptions.map((b) => (
+                                    <option key={b.name} value={b.name}>
+                                        {b.label || b.name}
+                                    </option>
+                                ))}
                             </select>
                         </div>
 
