@@ -55,6 +55,7 @@ export default function MarksEntryPage() {
     const [marksEntryEnabled, setMarksEntryEnabled] = useState(false)
 
     const [step, setStep] = useState<'login' | 'criteria' | 'entry'>('login')
+    const [activeTab, setActiveTab] = useState<'marks-entry' | 'result-download'>('marks-entry')
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const [branch, setBranch] = useState('')
@@ -423,15 +424,157 @@ export default function MarksEntryPage() {
     }
 
     return (
-        <main className={styles.main}>
-            <div className={step === 'entry' ? styles.containerWide : styles.container}>
-                <h1 className={styles.title}>Marks Entry</h1>
-                <p className={styles.subtitle}>
-                    Sign in with branch manager email and password. Only students of your branch matching the filters appear.
-                </p>
+        <div style={{ display: 'flex', minHeight: '100vh', background: '#f3f4f6' }}>
+            {/* Left Sidebar */}
+            <aside style={{
+                width: '260px',
+                background: '#0047AB',
+                color: '#ffffff',
+                display: 'flex',
+                flexDirection: 'column',
+                flexShrink: 0,
+                boxShadow: '2px 0 10px rgba(0, 0, 0, 0.1)',
+            }}>
+                <div style={{
+                    padding: '20px',
+                    borderBottom: '1px solid rgba(255, 255, 255, 0.15)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '12px',
+                }}>
+                    <img
+                        src="/letterhead-logo.png"
+                        alt="Swargumphan Sangeet Vidyalaya"
+                        style={{ width: '44px', height: '44px', objectFit: 'contain', borderRadius: '6px', background: '#fff', padding: '2px' }}
+                    />
+                    <span style={{ fontSize: '15px', fontWeight: 700, lineHeight: 1.3, color: '#ffffff' }}>
+                        Swargumphan Sangeet Vidyalaya
+                    </span>
+                </div>
 
-                {error && <p className={styles.error}>{error}</p>}
-                {message && <p className={styles.success}>{message}</p>}
+                <nav style={{ flex: 1, padding: '20px 12px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    <button
+                        type="button"
+                        onClick={() => setActiveTab('marks-entry')}
+                        style={{
+                            width: '100%',
+                            textAlign: 'left',
+                            padding: '13px 16px',
+                            borderRadius: '10px',
+                            border: 'none',
+                            background: activeTab === 'marks-entry' ? 'rgba(255, 255, 255, 0.18)' : 'transparent',
+                            color: '#ffffff',
+                            fontWeight: activeTab === 'marks-entry' ? 600 : 400,
+                            fontSize: '15px',
+                            cursor: 'pointer',
+                        }}
+                    >
+                        Mark Entry
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setActiveTab('result-download')}
+                        style={{
+                            width: '100%',
+                            textAlign: 'left',
+                            padding: '13px 16px',
+                            borderRadius: '10px',
+                            border: 'none',
+                            background: activeTab === 'result-download' ? 'rgba(255, 255, 255, 0.18)' : 'transparent',
+                            color: '#ffffff',
+                            fontWeight: activeTab === 'result-download' ? 600 : 400,
+                            fontSize: '15px',
+                            cursor: 'pointer',
+                        }}
+                    >
+                        Result Download
+                    </button>
+                </nav>
+
+                {step !== 'login' && (
+                    <div style={{ padding: '20px 12px', borderTop: '1px solid rgba(255, 255, 255, 0.15)' }}>
+                        <button
+                            type="button"
+                            onClick={handleLogout}
+                            style={{
+                                width: '100%',
+                                padding: '12px 16px',
+                                borderRadius: '10px',
+                                border: '1px solid rgba(255, 255, 255, 0.35)',
+                                background: 'rgba(255, 255, 255, 0.1)',
+                                color: '#ffffff',
+                                fontWeight: 600,
+                                cursor: 'pointer',
+                            }}
+                        >
+                            Logout
+                        </button>
+                    </div>
+                )}
+            </aside>
+
+            {/* Main Content */}
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+                <header style={{
+                    background: '#0047AB',
+                    color: '#ffffff',
+                    padding: '16px 30px',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    boxShadow: '0 1px 3px rgba(0, 0, 0, 0.1)',
+                }}>
+                    <h1 style={{ margin: 0, fontSize: '22px', fontWeight: 700, color: '#ffffff' }}>
+                        {activeTab === 'result-download' ? 'Result Download' : 'Mark Entry'}
+                    </h1>
+                    {branch && (
+                        <span style={{
+                            background: 'rgba(255, 255, 255, 0.18)',
+                            padding: '6px 14px',
+                            borderRadius: '999px',
+                            fontSize: '14px',
+                            fontWeight: 600,
+                        }}>
+                            Branch: {branch}
+                        </span>
+                    )}
+                </header>
+
+                <main className={styles.main} style={{ flex: 1 }}>
+                    {activeTab === 'result-download' ? (
+                        <div className={styles.container}>
+                            <div className={styles.card}>
+                                <h2 style={{ marginTop: 0, color: '#0047AB' }}>Result Download</h2>
+                                {sheetStatus === 'submitted' && students.length > 0 ? (
+                                    <>
+                                        <p className={styles.subtitle}>
+                                            Marks have been submitted for {diplomaYear} ({examType}). Download the official PDF below.
+                                        </p>
+                                        <button
+                                            type="button"
+                                            className={styles.primaryBtn}
+                                            onClick={handleDownloadPdf}
+                                            disabled={busy}
+                                        >
+                                            Download Result PDF
+                                        </button>
+                                    </>
+                                ) : (
+                                    <p className={styles.subtitle}>
+                                        Please complete and submit Mark Entry first to download the Result PDF.
+                                    </p>
+                                )}
+                            </div>
+                        </div>
+                    ) : (
+                    <div className={step === 'entry' ? styles.containerWide : styles.container}>
+                        <h1 className={styles.title}>Marks Entry</h1>
+                        <p className={styles.subtitle}>
+                            Sign in with branch manager email and password. Only students of your branch matching the filters appear.
+                        </p>
+
+                        {error && <p className={styles.error}>{error}</p>}
+                        {message && <p className={styles.success}>{message}</p>}
 
                 {step === 'login' && (
                     <div className={styles.card}>
@@ -695,6 +838,9 @@ export default function MarksEntryPage() {
                     </div>
                 )}
             </div>
-        </main>
+                    )}
+                </main>
+            </div>
+        </div>
     )
 }
