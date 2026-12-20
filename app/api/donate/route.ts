@@ -7,7 +7,7 @@ export async function POST(request: Request) {
         const data = await request.json();
         const paymentMode = String(data.paymentMode || '').trim();
         const donationValue = Number(data.donationValue);
-        const requiredFields = [
+        const requiredFields: Array<[string, unknown]> = [
             ['receiptNo', data.receiptNo],
             ['donatedBy', data.donatedBy],
             ['streetAddress', data.streetAddress],
@@ -16,7 +16,7 @@ export async function POST(request: Request) {
             ['zip', data.zip],
             ['dateOfDonation', data.dateOfDonation],
             ['description', data.description],
-        ] as const;
+        ];
         const missingFields = requiredFields
             .filter(([, value]) => !String(value ?? '').trim())
             .map(([name]) => name);
