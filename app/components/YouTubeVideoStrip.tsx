@@ -99,7 +99,13 @@ export default function YouTubeVideoStrip() {
                   src={getThumbnail(video)}
                   alt={video.title}
                   className={styles.thumbnailImg}
-                  loading="lazy"
+                  onError={(e) => {
+                    const img = e.currentTarget
+                    if (!img.dataset.fallback) {
+                      img.dataset.fallback = '1'
+                      img.src = '/Logos/1.jpeg'
+                    }
+                  }}
                 />
                 <div className={styles.playOverlay}>
                   <div className={styles.playCircle}>▶</div>
