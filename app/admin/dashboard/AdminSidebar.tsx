@@ -76,6 +76,14 @@ export default function AdminSidebar() {
                     alt="Swargumphan Sangeet Vidyalaya"
                     style={{ height: '48px', width: 'auto', objectFit: 'contain', background: '#ffffff', borderRadius: '8px', padding: '4px' }}
                 />
+                <button
+                    type="button"
+                    className={styles.mobileCloseButton}
+                    aria-label="Close admin navigation"
+                    onClick={() => setIsCollapsed(true)}
+                >
+                    ×
+                </button>
                 {isMenuOpen && (
                     <span style={{ fontSize: '0.95rem', fontWeight: 700, color: '#ffffff', lineHeight: 1.25 }}>
                         Swargumphan Sangeet Vidyalaya

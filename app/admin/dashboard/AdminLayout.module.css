@@ -17,6 +17,114 @@
     }
 }
 
+.adminLayout {
+    min-height: 100vh;
+    background: #eef3fb;
+    color: #11264c;
+}
+
+.mainContent { min-height: 100vh; min-width: 0; }
+
+.adminHeader {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 76px;
+    box-sizing: border-box;
+    padding: 12px 26px;
+    border-bottom: 1px solid #dce6f4;
+    background: rgba(249, 251, 255, .96);
+    box-shadow: 0 4px 18px rgba(12, 44, 94, .05);
+    backdrop-filter: blur(12px);
+}
+
+.headerTitleBlock { display: flex; align-items: center; gap: 13px; min-width: 0; color: #10234a; }
+.headerTitle { margin: 0; color: #0d2c68; font-size: 23px; font-weight: 800; line-height: 1.15; letter-spacing: -.025em; }
+.headerGreeting { margin: 4px 0 0; color: #61718b; font-size: 12px; }
+.headerRight { display: flex; align-items: center; justify-content: flex-end; gap: 12px; min-width: 0; }
+.headerDate { color: #536581; font-size: 12px; font-weight: 650; white-space: nowrap; }
+.adminBadge { padding: 8px 13px; border: 1px solid #d5e3fa; border-radius: 999px; background: #eaf2ff; color: #174b9a; font-size: 12px; font-weight: 800; }
+.contentArea { flex: 1; min-width: 0; padding: 22px 26px 30px; overflow-x: clip; }
+.footer { margin-top: auto; padding: 15px 20px; border-top: 1px solid #dfe7f2; background: #fff; color: #71809a; text-align: center; font-size: 12px; }
+
+.mobileMenuButton {
+    display: none;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border: 1px solid #d4e1f5;
+    border-radius: 12px;
+    background: #eaf2ff;
+    cursor: pointer;
+}
+.mobileMenuButton span { width: 18px; height: 2px; border-radius: 2px; background: #124eaa; }
+.mobileBackdrop { display: none; }
+
+.sectionCard { border: 1px solid #dce6f4; border-radius: 17px; box-shadow: 0 7px 22px rgba(15, 42, 82, .06); }
+.sectionBody { padding: 22px; }
+.dataTable thead { background: #eff5ff; }
+.dataTable th { color: #425879; border-bottom-color: #dce7f6; }
+.dataTable td { color: #334663; }
+.dataTable tbody tr:hover { background: #f6f9ff; }
+
+@media (max-width: 768px) {
+    .adminLayout { display: block; }
+    .mainContent, .mainContent.sidebarCollapsed { width: 100% !important; margin-left: 0 !important; }
+    .adminHeader { min-height: 66px; gap: 10px; padding: 10px 14px; }
+    .mobileMenuButton { display: flex; }
+    .headerTitleBlock { gap: 10px; }
+    .headerTitle { font-size: 19px; }
+    .headerGreeting { display: none; }
+    .headerRight { gap: 8px; }
+    .headerDate { display: none; }
+    .adminBadge { padding: 7px 10px; font-size: 11px; }
+    .contentArea { padding: 14px 12px 22px; }
+    .mobileBackdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 998;
+        border: 0;
+        background: rgba(5, 17, 42, .52);
+        backdrop-filter: blur(2px);
+    }
+    .welcomeSection { padding: 22px; margin-bottom: 17px; border-radius: 17px; }
+    .welcomeContent h1 { font-size: 24px; }
+    .welcomeContent p { font-size: 14px; line-height: 1.45; }
+    .welcomeActions { flex-wrap: wrap; }
+    .statsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin-bottom: 17px; }
+    .statCard { min-width: 0; padding: 15px; border-radius: 15px; }
+    .statValue { font-size: 24px; overflow-wrap: anywhere; }
+    .sectionHeader { padding: 16px; }
+    .sectionHeader h2 { font-size: 18px; }
+    .sectionBody { padding: 15px; }
+    .tableWrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .dataTable { min-width: 680px; }
+    .dataTable th, .dataTable td { padding: 11px 12px; }
+}
+
+@media (max-width: 420px) {
+    .adminHeader { padding: 9px 10px; }
+    .headerTitle { font-size: 17px; }
+    .mobileMenuButton { width: 38px; height: 38px; }
+    .contentArea { padding-left: 9px; padding-right: 9px; }
+    .statsGrid { grid-template-columns: 1fr; }
+    .statCard { display: flex; align-items: center; justify-content: space-between; }
+    .sectionBody { padding: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mainContent { transition: none; }
+}
+
 .mainContent {
     flex: 1;
     min-width: 0;
@@ -386,5 +494,47 @@
         flex-direction: column;
         align-items: flex-start;
     }
+}
+
+/* Final shared responsive overrides for every admin route. */
+.mainContent { width: calc(100% - 260px); min-height: 100vh; }
+.mainContent.sidebarCollapsed { width: calc(100% - 80px); }
+.adminHeader { min-height: 76px; padding: 12px 26px; border-bottom: 1px solid #dce6f4; background: rgba(249,251,255,.96); box-shadow: 0 4px 18px rgba(12,44,94,.05); backdrop-filter: blur(12px); }
+.headerTitle { color: #0d2c68; font-size: 23px; font-weight: 800; line-height: 1.15; letter-spacing: -.025em; }
+.headerRight { gap: 12px; }
+.contentArea { padding: 22px 26px 30px; overflow-x: clip; }
+.footer { margin-top: auto; padding: 15px 20px; border-top: 1px solid #dfe7f2; background: #fff; color: #71809a; text-align: center; font-size: 12px; }
+
+@media (max-width: 768px) {
+    .mainContent, .mainContent.sidebarCollapsed { width: 100% !important; margin-left: 0 !important; }
+    .adminHeader { min-height: 66px; gap: 10px; padding: 10px 14px; }
+    .headerTitle { font-size: 19px; }
+    .headerGreeting, .headerDate { display: none; }
+    .headerRight { gap: 8px; }
+    .contentArea { padding: 14px 12px 22px; }
+    .mobileBackdrop { display: block; position: fixed; inset: 0; z-index: 998; border: 0; background: rgba(5,17,42,.52); backdrop-filter: blur(2px); }
+    .statsGrid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 11px; margin-bottom: 17px; }
+    .statCard { min-width: 0; padding: 15px; border-radius: 15px; }
+    .statValue { font-size: 24px; overflow-wrap: anywhere; }
+    .welcomeSection { padding: 22px; margin-bottom: 17px; border-radius: 17px; }
+    .welcomeContent h1 { font-size: 24px; }
+    .welcomeContent p { font-size: 14px; line-height: 1.45; }
+    .welcomeActions { flex-wrap: wrap; }
+    .sectionCard { border-radius: 15px; }
+    .sectionHeader { padding: 16px; }
+    .sectionHeader h2 { font-size: 18px; }
+    .sectionBody { padding: 15px; }
+    .tableWrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .dataTable { min-width: 680px; }
+    .dataTable th, .dataTable td { padding: 11px 12px; }
+}
+
+@media (max-width: 420px) {
+    .adminHeader { padding: 9px 10px; }
+    .headerTitle { font-size: 17px; }
+    .contentArea { padding-left: 9px; padding-right: 9px; }
+    .statsGrid { grid-template-columns: 1fr; }
+    .statCard { display: flex; align-items: center; justify-content: space-between; }
+    .sectionBody { padding: 12px; }
 }
 
