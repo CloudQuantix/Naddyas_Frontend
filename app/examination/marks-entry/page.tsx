@@ -555,10 +555,29 @@ export default function MarksEntryPage() {
                                 <section className={`${styles.card} ${styles.filtersCard}`}>
                                     <form onSubmit={handleLoadStudents} className={`${styles.filtersForm} ${styles.resultFilters}`}>
                                         <div className={styles.field}>
-                                            <label htmlFor="result-diploma">Diploma year</label>
+                                            <label htmlFor="result-course">Course</label>
+                                            <select
+                                                id="result-course"
+                                                value={courseType}
+                                                onChange={(e) => {
+                                                    setCourseType(e.target.value)
+                                                    setDiplomaYear('')
+                                                }}
+                                                required
+                                            >
+                                                <option value="">Select Course</option>
+                                                <option value="Diploma">Diploma</option>
+                                                <option value="Degree">Degree</option>
+                                            </select>
+                                        </div>
+                                        <div className={styles.field}>
+                                            <label htmlFor="result-diploma">Diploma / Degree Year</label>
                                             <select id="result-diploma" value={diplomaYear} onChange={(e) => setDiplomaYear(e.target.value)} required>
                                                 <option value="">Select year</option>
-                                                {DIPLOMA_YEARS.map((year) => <option key={year} value={year}>{year}</option>)}
+                                                {(courseType === 'Degree'
+                                                    ? ['First Year', 'Second Year', 'Third Year', 'Fourth Year']
+                                                    : DIPLOMA_YEARS
+                                                ).map((year) => <option key={year} value={year}>{year}</option>)}
                                             </select>
                                         </div>
                                         <div className={styles.field}>
