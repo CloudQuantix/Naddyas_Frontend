@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
+import Link from 'next/link'
 import { useSidebar } from '@/app/admin/dashboard/SidebarContext'
 import styles from './BranchManagerSidebar.module.css'
 
@@ -72,22 +73,31 @@ export default function BranchManagerSidebar() {
             <nav className={styles.nav}>
                 <ul className={styles.navList}>
                     <li>
-                        <a 
+                        <Link
                             href="/branch-manager/dashboard" 
                             className={`${styles.navItem} ${isActive('/branch-manager/dashboard') ? styles.active : ''}`}
                         >
                             <span className={styles.navIcon}>📊</span>
                             {isMenuOpen && <span>Dashboard</span>}
-                        </a>
+                        </Link>
                     </li>
                     <li>
-                        <a 
+                        <Link
                             href="/branch-manager/students" 
                             className={`${styles.navItem} ${isActive('/branch-manager/students') ? styles.active : ''}`}
                         >
                             <span className={styles.navIcon}>👥</span>
-                            {isMenuOpen && <span>View Students</span>}
-                        </a>
+                            {isMenuOpen && <span>Student Records</span>}
+                        </Link>
+                    </li>
+                    <li>
+                        <Link
+                            href="/branch-manager/fee-report"
+                            className={`${styles.navItem} ${isActive('/branch-manager/fee-report') ? styles.active : ''}`}
+                        >
+                            <span className={styles.navIcon}>₹</span>
+                            {isMenuOpen && <span>Monthly Fee Report</span>}
+                        </Link>
                     </li>
                 </ul>
             </nav>

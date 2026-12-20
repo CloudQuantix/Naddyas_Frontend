@@ -5,9 +5,52 @@ const BACKEND_URL = process.env.BACKEND_URL || 'http://localhost:3001';
 export async function POST(request: Request) {
     try {
         const data = await request.json();
+        const paymentMode = String(data.paymentMode || '').trim();
+        const donationValue = Number(data.donationValue);
+        const requiredFields = [
+            ['receiptNo', data.receiptNo],
+            ['donatedBy', data.donatedBy],
+            ['streetAddress', data.streetAddress],
+            ['city', data.city],
+            ['state', data.state],
+            ['zip', data.zip],
+            ['dateOfDonation', data.dateOfDonation],
+            ['description', data.description],
+        ] as const;
+        const missingFields = requiredFields
+            .filter(([, value]) => !String(value ?? '').trim())
+            .map(([name]) => name);
+
+        if (paymentMode !== 'Cash' && paymentMode !== 'Online') {
+            return NextResponse.json({ success: false, error: 'Select Cash or Online as the payment mode.' }, { status: 400 });
+        }
+        if (paymentMode === 'Cash' && !String(data.authorizedPerson || '').trim()) {
+            missingFields.push('authorizedPerson');
+        }
+        if (paymentMode === 'Online' && !String(data.userUpiId || '').trim()) {
+            missingFields.push('userUpiId');
+        }
+        if (!Number.isFinite(donationValue) || donationValue <= 0) {
+            missingFields.push('donationValue');
+        }
+        if (missingFields.length) {
+            return NextResponse.json(
+                { success: false, error: `Please provide valid required donation details: ${[...new Set(missingFields)].join(', ')}.` },
+                { status: 400 }
+            );
+        }
+
+        const payload = {
+            ...data,
+            paymentMode,
+            donationValue,
+            userUpiId: paymentMode === 'Cash'
+                ? `Cash received by ${String(data.authorizedPerson).trim()}`
+                : String(data.userUpiId).trim(),
+        };
 
         console.log('[FRONTEND API] Submitting donation to:', `${BACKEND_URL}/api/donate`);
-        console.log('[FRONTEND API] Donation data:', { receiptNo: data.receiptNo, donatedBy: data.donatedBy });
+        console.log('[FRONTEND API] Donation data:', { receiptNo: payload.receiptNo, donatedBy: payload.donatedBy, paymentMode });
 
         // Forward request to Express backend
         const response = await fetch(`${BACKEND_URL}/api/donate`, {
@@ -15,7 +58,7 @@ export async function POST(request: Request) {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify(data),
+            body: JSON.stringify(payload),
         });
 
         console.log('[FRONTEND API] Response status:', response.status);

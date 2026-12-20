@@ -2,17 +2,23 @@
     padding: 0;
 }
 
+.container { max-width: 1480px; margin: 0 auto; color: #10234b; }
+
 .studentCount {
     font-size: 14px;
     color: #666;
     font-weight: 500;
 }
 
+.studentCount { color: #0b4ba8; font-weight: 700; }
+
 .filters {
     display: flex;
     gap: 16px;
     margin-bottom: 24px;
 }
+
+.filters { align-items: end; padding: 16px; border: 1px solid #e0e9f6; border-radius: 16px; background: #fff; box-shadow: 0 5px 16px rgba(15,42,82,.05); }
 
 .searchBox {
     flex: 1;
@@ -26,6 +32,9 @@
     font-size: 15px;
     transition: all 0.3s ease;
 }
+
+.searchInput, .filterSelect { box-sizing: border-box; border: 1px solid #cfdaeb; border-radius: 10px; background: #fbfdff; color: #16284b; }
+.searchInput:focus, .filterSelect:focus { border-color: #2776e3; box-shadow: 0 0 0 3px rgba(39,118,227,.12); }
 
 .searchInput:focus {
     outline: none;
@@ -56,6 +65,8 @@
     margin-bottom: 24px;
 }
 
+.tableWrapper { border: 1px solid #dce6f4; border-radius: 17px; box-shadow: 0 8px 24px rgba(15,42,82,.07); }
+
 .studentsTable {
     width: 100%;
     border-collapse: collapse;
@@ -65,6 +76,8 @@
     background: #f9f9f9;
     border-bottom: 2px solid #e0e0e0;
 }
+
+.studentsTable thead { background: #0d367d; border: 0; }
 
 .studentsTable th {
     padding: 16px;
@@ -76,6 +89,8 @@
     letter-spacing: 0.5px;
 }
 
+.studentsTable th { color: #fff; font-size: 11px; letter-spacing: .035em; }
+
 .studentsTable tbody tr {
     border-bottom: 1px solid #f0f0f0;
     transition: background 0.2s ease;
@@ -84,6 +99,8 @@
 .studentsTable tbody tr:hover {
     background: #f9f9f9;
 }
+
+.studentsTable tbody tr:hover { background: #f5f9ff; }
 
 .studentsTable td {
     padding: 16px;
@@ -120,6 +137,8 @@
     font-weight: 600;
 }
 
+.paymentBadge { background: #eaf2ff; color: #0b55b8; }
+
 .noData {
     text-align: center;
     padding: 60px;
@@ -150,6 +169,10 @@
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     text-align: center;
 }
+
+.summaryCard { border: 1px solid #e0e9f6; border-radius: 15px; box-shadow: 0 6px 18px rgba(15,42,82,.055); }
+.summaryCard h4 { color: #61728f; }
+.summaryCard p { color: #0a347e; }
 
 .summaryCard h4 {
     font-size: 14px;
@@ -261,4 +284,9 @@
     .studentsTable {
         min-width: 800px;
     }
+
+    .container { padding: 0; }
+    .filters { padding: 13px; }
+    .tableWrapper { border-radius: 14px; }
+    .summary { grid-template-columns: 1fr; }
 }

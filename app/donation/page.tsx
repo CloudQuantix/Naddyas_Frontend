@@ -57,6 +57,23 @@ export default function DonationPage() {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
+
+        const paymentReference = formData.paymentMode === 'Cash'
+            ? `Cash received by ${formData.authorizedPerson.trim()}`
+            : formData.userUpiId.trim()
+
+        if (formData.paymentMode === 'Cash' && !formData.authorizedPerson.trim()) {
+            alert('Please select the authorized person who received the cash.')
+            return
+        }
+        if (formData.paymentMode === 'Online' && !formData.userUpiId.trim()) {
+            alert('Please enter the UPI ID used for this online donation.')
+            return
+        }
+        if (!Number.isFinite(Number(formData.donationValue)) || Number(formData.donationValue) <= 0) {
+            alert('Please enter a valid donation amount.')
+            return
+        }
         
         try {
             // Submit donation to backend
@@ -67,7 +84,9 @@ export default function DonationPage() {
                 },
                 body: JSON.stringify({
                     receiptNo: receiptNo,
-                    ...formData
+                    ...formData,
+                    userUpiId: paymentReference,
+                    donationValue: Number(formData.donationValue),
                 })
             })
 
@@ -302,8 +321,8 @@ export default function DonationPage() {
                             <span>${submittedDonationData.donatedBy}</span>
                         </div>
                         <div class="info-item">
-                            <label>User UPI ID:</label>
-                            <span>${submittedDonationData.userUpiId}</span>
+                            <label>${submittedDonationData.paymentMode === 'Cash' ? 'Cash Received By:' : 'User UPI ID:'}</label>
+                            <span>${submittedDonationData.paymentMode === 'Cash' ? submittedDonationData.authorizedPerson : submittedDonationData.userUpiId}</span>
                         </div>
                         <div class="info-item">
                             <label>Street Address:</label>
