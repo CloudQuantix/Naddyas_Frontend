@@ -254,4 +254,12 @@
     }
 
     .sidebar.collapsed { width: min(300px, 84vw); }
+    .sidebarHeader { position: relative; padding: 18px 16px; }
+    .toggleBtn { width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.1); font-size: 17px; }
+    .nav { padding-top: 16px; }
+    .navItem { min-height: 48px; padding: 12px 14px; border-radius: 12px; }
+    .sidebarFooter { padding: 14px; }
+    .sidebarFooter .userProfile { margin-bottom: 11px; }
 }
+
+@media (prefers-reduced-motion: reduce) { .sidebar { transition-duration: .01ms; } }

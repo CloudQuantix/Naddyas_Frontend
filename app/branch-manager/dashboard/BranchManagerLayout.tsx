@@ -1,10 +1,9 @@
 'use client'
 
-import { ReactNode } from 'react'
+import { ReactNode, useEffect, useState } from 'react'
 import BranchManagerSidebar from './BranchManagerSidebar'
 import { SidebarProvider, useSidebar } from '@/app/admin/dashboard/SidebarContext'
 import styles from './BranchManagerLayout.module.css'
-import { useState } from 'react'
 
 interface BranchManagerLayoutProps {
     children: ReactNode
@@ -15,6 +14,17 @@ interface BranchManagerLayoutProps {
 function BranchManagerLayoutContent({ children, title = 'Dashboard', headerActions }: BranchManagerLayoutProps) {
     const { isCollapsed, setIsCollapsed } = useSidebar()
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+
+    useEffect(() => {
+        if (window.matchMedia('(max-width: 768px)').matches) {
+            setIsCollapsed(true)
+            setIsMobileMenuOpen(false)
+        }
+    }, [setIsCollapsed])
+
+    useEffect(() => {
+        if (isCollapsed) setIsMobileMenuOpen(false)
+    }, [isCollapsed])
 
     return (
         <div className={styles.layout}>
@@ -55,6 +65,7 @@ function BranchManagerLayoutContent({ children, title = 'Dashboard', headerActio
                 <div className={styles.contentArea}>
                     {children}
                 </div>
+                <footer className={styles.footer}>Swargumphan Branch Portal <span>•</span> Branch Manager Workspace</footer>
             </div>
         </div>
     )

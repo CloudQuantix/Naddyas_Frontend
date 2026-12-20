@@ -87,6 +87,8 @@
 }
 
 .mobileBackdrop { display: none; }
+.footer { padding: 15px 22px; border-top: 1px solid #dbe6f5; background: #fff; color: #71809a; text-align: center; font-size: 12px; }
+.footer span { padding: 0 5px; color: #0b62c8; }
 
 @media (max-width: 768px) {
     .mainContent {
@@ -128,4 +130,26 @@
     .headerRight { min-width: 0; }
     .headerTitle { font-size: 18px; }
     .contentArea { padding-left: 10px; padding-right: 10px; }
+}
+
+@media (max-width: 768px) {
+    .layout { display: block; min-height: 100dvh; }
+    .mainContent, .mainContent.sidebarCollapsed { width: 100%; min-height: 100dvh; margin-left: 0; }
+    .header { position: sticky; z-index: 100; min-height: 66px; gap: 10px; padding: 10px 14px; }
+    .headerLeft { min-width: 0; gap: 10px; }
+    .headerTitle { overflow: hidden; font-size: 19px; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+    .mobileMenuButton { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; }
+    .headerRight { min-width: 0; gap: 7px; }
+    .contentArea { position: relative; z-index: 1; min-width: 0; padding: 14px 12px 22px; overflow-x: clip; }
+    .mobileBackdrop { z-index: 998; }
+    .footer { padding: 13px 10px; font-size: 11px; }
+}
+
+@media (max-width: 420px) {
+    .header { padding: 9px 10px; }
+    .headerTitle { font-size: 16px; }
+    .headerRight { max-width: 38vw; overflow: hidden; }
+    .mobileMenuButton { width: 37px; height: 37px; font-size: 19px; }
+    .contentArea { padding-left: 9px; padding-right: 9px; }
+    .footer { line-height: 1.5; }
 }

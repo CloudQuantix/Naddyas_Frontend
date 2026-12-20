@@ -331,4 +331,58 @@
   }
 }
 
+@media (max-width: 768px) {
+  .footer {
+    padding: 28px 0 14px;
+    border-top-width: 2px;
+  }
+
+  .footerContent {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+    margin-bottom: 20px;
+  }
+
+  .footerSection {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    align-items: flex-start;
+    padding: 17px 16px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, .045);
+    text-align: left;
+  }
+
+  .footerTitle { margin-bottom: 3px; font-size: 1.55rem; }
+  .footerTagline { margin-bottom: 10px; font-size: .76rem; letter-spacing: 2px; }
+  .footerDescription { max-width: 42rem; margin-bottom: 8px; font-size: .88rem; line-height: 1.55; }
+  .footerLogo { justify-content: flex-start; margin-top: 8px; }
+  .logoImage { width: 86px; max-width: 86px; }
+
+  .footerHeading {
+    display: block;
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    font-size: 1.05rem;
+  }
+  .footerHeading::after { left: 0; width: 46px; transform: none; }
+  .footerLinks { align-items: stretch; gap: 7px; width: 100%; }
+  .footerLinks li { padding-left: 0; }
+  .footerLinks a { display: block; padding: 7px 0; font-size: .9rem; line-height: 1.35; overflow-wrap: anywhere; }
+  .footerLinks a:hover { transform: none; }
+  .coursesLinks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 14px; max-width: none; margin: 0; text-align: left; }
+  .contactInfo { width: 100%; margin-bottom: 12px; font-size: .88rem; line-height: 1.65; overflow-wrap: anywhere; }
+  .mapContainer { width: 100%; max-width: none; height: clamp(150px, 48vw, 190px); margin: 8px 0 0; border-radius: 12px; }
+  .counterContainer { justify-content: flex-start; margin-top: 14px; }
+  .footerBottom { gap: 6px; margin-top: 14px; padding: 16px 8px 0; }
+  .footerBottom p { font-size: .76rem; line-height: 1.45; letter-spacing: 0; }
+}
+
+@media (max-width: 380px) {
+  .footerSection { padding: 15px 13px; }
+  .coursesLinks { grid-template-columns: 1fr; }
+}
+
 
