@@ -195,3 +195,21 @@
         font-size: 1rem;
     }
 }
+
+.admissionFormContainer { width: 100%; box-sizing: border-box; }
+@media (max-width: 600px) {
+    .admissionFormContainer { padding: 0; }
+    .admissionHero { width: 100%; box-sizing: border-box; margin-bottom: 13px; }
+    .admissionHero h1 { font-size: 18px; line-height: 1.2; }
+    .admissionHero p { max-width: 100%; padding-right: 8px; }
+    .admissionFormCard { border-width: 1px; border-radius: 14px; }
+    .admissionFormHeader { padding: 15px; }
+    .admissionFormTitle { font-size: 17px; }
+    .admissionFormSubtitle { font-size: 11px; line-height: 1.45; }
+    .admissionFormBody { padding: 12px; }
+    .admissionFormInfo { grid-template-columns: 1fr; gap: 7px; }
+    .admissionFormRow { min-height: 48px; padding: 8px 10px; gap: 3px; }
+    .admissionFormValue { font-size: 12px; }
+    .admissionFormFooter { padding: 12px; }
+    .downloadButton { width: 100%; min-height: 44px; padding: 11px 12px; font-size: 13px; }
+}

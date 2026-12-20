@@ -52,6 +52,16 @@ function formatPaidDateShort(dateString?: string | null): string {
     })
 }
 
+function getInvoicePaymentLabel(paymentType?: string | null): string {
+    const value = (paymentType || '').trim().toLowerCase()
+    if (value.includes('exam')) return 'Exam Form Fee'
+    if (value.includes('admission') || value.includes('one time')) {
+        return 'Admission Form Fee'
+    }
+    if (value.includes('installment') || value.includes('fee')) return 'Course Fee'
+    return paymentType || '-'
+}
+
 export default function AdminInvoicesPage() {
     const router = useRouter()
     const [invoices, setInvoices] = useState<InvoiceRecord[]>([])
@@ -144,7 +154,8 @@ export default function AdminInvoicesPage() {
                     i.fullName?.toLowerCase().includes(q) ||
                     i.transactionId?.toLowerCase().includes(q) ||
                     i.formNo?.toLowerCase().includes(q) ||
-                    i.doNo?.toLowerCase().includes(q)
+                    i.doNo?.toLowerCase().includes(q) ||
+                    getInvoicePaymentLabel(i.paymentType).toLowerCase().includes(q)
             )
         }
         
@@ -389,7 +400,7 @@ export default function AdminInvoicesPage() {
                 xPos += colWidths[6]
 
                 // Payment Type
-                pdf.text(inv.paymentType || '-', xPos + 2, yPos - 1)
+                pdf.text(getInvoicePaymentLabel(inv.paymentType), xPos + 2, yPos - 1)
                 xPos += colWidths[7]
 
                 // Donation ID
@@ -581,7 +592,7 @@ export default function AdminInvoicesPage() {
                                 <td class="amount">₹${inv.amountPaid?.toLocaleString() || '0'}</td>
                                 <td>${formatPaidDateShort(inv.paidDate)}</td>
                                 <td>${inv.transactionId || '-'}</td>
-                                <td>${inv.paymentType || '-'}</td>
+                                <td>${getInvoicePaymentLabel(inv.paymentType)}</td>
                                 <td>${inv.donationId}</td>
                             </tr>
                         `).join('')}
@@ -962,15 +973,7 @@ export default function AdminInvoicesPage() {
                                             </td>
                                             <td>
                                                 <span className={layoutStyles.statusBadge}>
-                                                    {(() => {
-                                                        const pt = (inv.paymentType || '').toLowerCase()
-                                                        if (pt.includes('exam')) return 'Exam Form Fee'
-                                                        if (pt.includes('admission') || pt.includes('one time') || Number(inv.amountPaid) === 200) {
-                                                            return 'Admission Form Fee'
-                                                        }
-                                                        if (pt.includes('installment') || pt.includes('fee')) return 'Course Fee'
-                                                        return inv.paymentType || '-'
-                                                    })()}
+                                                    {getInvoicePaymentLabel(inv.paymentType)}
                                                 </span>
                                             </td>
                                             <td>

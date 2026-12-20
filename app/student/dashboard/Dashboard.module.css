@@ -592,6 +592,32 @@
     display: block;
 }
 
+/* Keep the payment dialog and QR content inside narrow viewports. */
+.modalOverlay {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100vw;
+}
+
+.modalContent {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.qrSection,
+.qrCode {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.qrImage {
+    width: min(180px, 70vw);
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
 /* Form Actions */
 .formActions {
     display: flex;
@@ -790,6 +816,21 @@
 }
 
 @media (max-width: 480px) {
+    .modalOverlay {
+        padding: 12px;
+    }
+
+    .modalContent {
+        width: 100%;
+        max-width: 100%;
+        max-height: calc(100dvh - 24px);
+        padding: 16px;
+    }
+
+    .qrSection {
+        padding: 14px;
+    }
+
     .sectionTitle {
         font-size: 0.9375rem;
     }

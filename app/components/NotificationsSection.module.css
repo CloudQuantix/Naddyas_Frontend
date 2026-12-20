@@ -199,3 +199,17 @@
   }
 }
 
+@media (max-width: 600px) {
+  .notificationsSection { padding: 26px 12px; }
+  .grid { gap: 14px; }
+  .card { border-radius: 13px; }
+  .cardHeader { padding: 13px 14px; gap: 8px; }
+  .cardTitle { font-size: 1rem; }
+  .badge { padding: 4px 8px; font-size: .65rem; }
+  .cardBody { max-height: none; overflow: visible; padding: 13px; gap: 10px; }
+  .notificationItem { padding: 10px; }
+  .itemTitle { font-size: .9rem; }
+  .itemDesc { font-size: .84rem; }
+  .cardFooter { padding: 0 13px 13px; }
+}
+

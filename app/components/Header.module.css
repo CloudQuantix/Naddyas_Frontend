@@ -528,8 +528,8 @@
 
 @media (max-width: 768px) {
   .topBar {
-    padding: 4px 0;
-    font-size: 0.7rem;
+    padding: 5px 0;
+    font-size: 0.68rem;
   }
 
   .topBarContainer {
@@ -550,7 +550,7 @@
   }
 
   .topBarRight {
-    gap: 8px;
+    display: none;
   }
 
   .topBarText {
@@ -591,7 +591,9 @@
   }
 
   .logoImage {
-    display: none !important;
+    display: block !important;
+    width: 38px !important;
+    height: 38px !important;
   }
 
   .logoText {
@@ -601,6 +603,9 @@
   .logoSubtext {
     font-size: 0.75rem;
   }
+
+  .socialLink span { display: none; }
+  .socialLink svg { width: 18px; height: 18px; }
 
   .searchContainer {
     display: none;
@@ -630,27 +635,37 @@
     position: fixed;
     top: 0;
     right: 0;
-    width: 280px;
+    bottom: 0;
+    width: min(340px, 88vw);
     height: 100vh;
+    height: 100dvh;
+    box-sizing: border-box;
     background: var(--theme-maroon);
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-start;
-    padding: 60px 20px 20px 20px;
+    padding: max(68px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+    border-left: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px 0 0 20px;
     box-shadow: -4px 0 20px rgba(0, 0, 0, 0.3);
-    transform: translateX(100%);
+    transform: translate3d(100%, 0, 0);
     opacity: 1;
     pointer-events: none;
-    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.34s;
+    visibility: hidden;
     gap: 15px;
-    z-index: 1000;
+    z-index: 1101;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
     align-items: flex-start; /* Ensure left alignment */
   }
 
   .navOpen {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
     pointer-events: all;
+    visibility: visible;
+    transition-delay: 0s;
   }
 
   .navLink {
@@ -754,9 +769,15 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 999;
+    background: rgba(8, 20, 42, 0.56);
+    z-index: 1100;
     backdrop-filter: blur(2px);
+    animation: drawerBackdropIn 0.24s ease both;
+  }
+
+  @keyframes drawerBackdropIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 
   .closeButton {
@@ -781,6 +802,39 @@
 
   .closeButton:hover {
     background: rgba(255, 255, 255, 0.1);
+  }
+
+  .closeButton:focus-visible,
+  .menuToggle:focus-visible,
+  .navLink:focus-visible,
+  .coursesTriggerBtn:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+}
+
+@media (max-width: 420px) {
+  .topBarContainer { padding: 0 12px; }
+  .topBarLeft { width: 100%; justify-content: flex-end; }
+  .socialLinks { gap: 13px; }
+  .navRow { padding: 7px 12px; }
+  .logo { gap: 7px; }
+  .logoText { font-size: 1.15rem; }
+  .logoSubtext { font-size: .68rem; }
+  .menuToggle { width: 38px; height: 38px; }
+  .nav { width: min(340px, 90vw); padding-left: 18px; padding-right: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav,
+  .backdrop,
+  .navOpen .navLink,
+  .navOpen .admissionBtn,
+  .navOpen .loginBtn,
+  .navOpen .onlineCoursesBtn {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
 

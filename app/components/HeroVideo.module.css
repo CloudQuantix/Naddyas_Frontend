@@ -46,8 +46,8 @@
 
 @media (max-width: 768px) {
   .heroVideoSection {
-    height: 100vh;
-    height: 100svh;
+    height: min(720px, calc(100svh - 56px));
+    min-height: 520px;
   }
   
   .videoOverlay {
@@ -80,6 +80,14 @@
   .heroActions {
     justify-content: center !important;
   }
+}
+
+@media (max-width: 420px) {
+  .heroVideoSection { height: min(680px, calc(100svh - 45px)); min-height: 500px; }
+  .heroContent { width: calc(100% - 36px) !important; }
+  .heroTitle { font-size: 1.8rem !important; line-height: 1.15; margin-bottom: 1rem; }
+  .heroSubtitle { font-size: .88rem !important; line-height: 1.55; margin-bottom: 1.15rem !important; }
+  .registerButton { padding: 11px 22px; font-size: .9rem; }
 }
 
 .heroContent {

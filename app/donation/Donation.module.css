@@ -535,3 +535,150 @@
         width: 100%;
     }
 }
+
+/* Donation page layout and payment details on phones. */
+.main {
+    overflow-x: clip;
+}
+
+.container,
+.formCard,
+.contentBody,
+.form,
+.qrSection {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.input,
+.textarea,
+.qrBenefits {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+.upiContainer {
+    box-sizing: border-box;
+    width: min(100%, 340px);
+    max-width: 100%;
+}
+
+.upiImage {
+    display: block;
+    width: min(250px, 100%);
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.upiIdBadge {
+    box-sizing: border-box;
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow-wrap: anywhere;
+}
+
+.upiIdBadge strong {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: 100%;
+        margin: 18px auto;
+        padding: 0 12px;
+    }
+
+    .formCard {
+        border-radius: 16px;
+    }
+
+    .header {
+        padding: 20px 16px;
+        gap: 14px;
+    }
+
+    .title {
+        font-size: clamp(20px, 6vw, 25px);
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+
+    .address,
+    .receiptNo {
+        overflow-wrap: anywhere;
+    }
+
+    .form {
+        padding: 20px 16px;
+    }
+
+    .sectionTitle {
+        font-size: 18px;
+        margin-bottom: 18px;
+    }
+
+    .formSection {
+        margin-bottom: 22px;
+    }
+
+    .qrSection {
+        padding: 22px 14px;
+    }
+
+    .qrHeader {
+        font-size: 21px;
+        margin-bottom: 18px;
+    }
+
+    .upiContainer {
+        padding: 16px;
+        margin-bottom: 18px;
+    }
+
+    .upiImage {
+        width: min(230px, 68vw);
+    }
+
+    .upiIdBadge {
+        gap: 6px;
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+
+    .upiIdBadge strong {
+        font-size: clamp(13px, 3.8vw, 16px);
+    }
+
+    .qrBenefits {
+        padding: 16px;
+    }
+
+    .qrBenefits h4 {
+        font-size: 17px;
+    }
+
+    .qrBenefits li {
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 380px) {
+    .container {
+        padding: 0 8px;
+    }
+
+    .form,
+    .qrSection {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .upiContainer {
+        padding: 12px;
+    }
+}

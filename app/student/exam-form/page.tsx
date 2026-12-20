@@ -348,6 +348,7 @@ export default function StudentExamFormPage() {
                     vocalSubject: formData.vocalSubject || undefined,
                     danceSubject: formData.danceSubject || undefined,
                     examFeeAmount: EXAM_FEE_AMOUNT,
+                    paymentType: 'Exam Form Fee',
                     transactionId: formData.transactionId.trim(),
                 }),
             })

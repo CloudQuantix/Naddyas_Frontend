@@ -369,6 +369,155 @@ export default function MarksEntryPage() {
         }
     }
 
+    const handleDownloadIndividualResult = async (student: StudentRow) => {
+        setError(null)
+        try {
+            const res = await api(`student-result/${student.admissionId}`)
+            const data = await res.json()
+            if (!res.ok || !data?.success || !data?.student) {
+                setError(data?.error || 'Could not load individual student result.')
+                return
+            }
+
+            const w = window.open('', '_blank')
+            if (!w) {
+                setError('Please allow pop-ups in your browser to download the individual result.')
+                return
+            }
+
+            const esc = (v: unknown) =>
+                String(v ?? '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;')
+
+            const markVal = (v: number | null | undefined) => (v == null ? '—' : String(v))
+            const pct: number | null = data.total?.percentage ?? null
+            let grade = '—'
+            if (pct != null && !Number.isNaN(pct)) {
+                if (pct >= 90) grade = 'A+ (Excellent / Outstanding)'
+                else if (pct >= 80) grade = 'A (Very Good)'
+                else if (pct >= 70) grade = 'B+ (Good)'
+                else if (pct >= 60) grade = 'B (Above Average)'
+                else if (pct >= 50) grade = 'C (Average / Pass)'
+                else if (pct >= 40) grade = 'D (Pass / Minimum)'
+                else grade = 'F (Fail)'
+            }
+
+            const logoUrl = `${window.location.origin}/letterhead-logo.png`
+            const sessionDisplay = esc(sessionLabel || data.sessionLabel || 'April/May 2025-26')
+
+            w.document.write(`<!DOCTYPE html>
+<html>
+<head>
+  <title>Result - ${esc(data.student.fullName)}</title>
+  <style>
+    @media print { @page { size: A4 portrait; margin: 10mm; } body { margin: 0; } .no-print { display: none; } }
+    body { font-family: 'Times New Roman', serif; margin: 20px; color: #111827; background: #fff; }
+    .sheet { border: 2px solid #0047AB; padding: 18px 22px; max-width: 780px; margin: 0 auto; }
+    .logoTop { text-align: center; margin-bottom: 8px; }
+    .logoTop .logo { width: 110px; height: 110px; object-fit: contain; }
+    .headSolo { text-align: center; border-bottom: 2px solid #0047AB; padding-bottom: 10px; }
+    .inst { font-size: 28px; font-weight: 700; color: #0047AB; line-height: 1.1; }
+    .tag { font-size: 15px; font-weight: 600; margin-top: 4px; color: #374151; }
+    .title { margin: 14px 0 6px; text-align: center; font-size: 20px; font-weight: 700; letter-spacing: 0.6px; color: #111827; }
+    .sub { text-align: center; margin: 0 0 14px; font-size: 13px; font-weight: 600; color: #4b5563; }
+    .meta { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+    .meta td { border: 1px solid #d1d5db; padding: 8px 10px; font-size: 13px; }
+    .meta .k { font-weight: 700; width: 20%; background: #f3f6fb; color: #0f2d6b; }
+    .result { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    .result th, .result td { border: 1px solid #9ca3af; padding: 9px 12px; font-size: 14px; text-align: center; }
+    .result th { background: #0f2d6b; color: #ffffff; font-weight: 700; }
+    .result td:first-child, .result th:first-child { text-align: left; }
+    .total { font-weight: 700; background: #eff6ff; color: #0f2d6b; }
+    .gradeScale { margin-top: 14px; font-size: 11.5px; color: #4b5563; line-height: 1.45; }
+    .gradeScaleTitle { font-weight: 700; margin-bottom: 4px; color: #1f2937; }
+    .examNotes { margin-top: 12px; font-size: 12px; line-height: 1.45; color: #374151; }
+    .footer { display: flex; justify-content: space-between; margin-top: 28px; font-size: 13px; font-weight: 600; color: #111827; }
+    .no-print { text-align: center; margin-top: 16px; }
+    .no-print button { padding: 9px 18px; background: #0047AB; color: #fff; border: none; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; margin: 0 6px; }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="logoTop">
+      <img class="logo" src="${logoUrl}" alt="Institute Logo" />
+    </div>
+    <div class="headSolo">
+      <div class="inst">Swargumphan Sangeet Vidyalaya</div>
+      <div class="tag">Begin your musical journey with us</div>
+    </div>
+    <div class="title">STUDENT RESULT SHEET</div>
+    <p class="sub">Academic Session: ${sessionDisplay}</p>
+    <table class="meta">
+      <tr>
+        <td class="k">Student Name</td><td>${esc(data.student.fullName)}</td>
+        <td class="k">Admission ID</td><td>${esc(data.student.admissionId)}</td>
+      </tr>
+      <tr>
+        <td class="k">Year</td><td>${esc(data.student.diplomaYear || diplomaYear || '—')}</td>
+        <td class="k">Music Preference</td><td>${esc(data.student.musicPreference || '—')}</td>
+      </tr>
+      <tr>
+        <td class="k">Form No</td><td>${esc(data.student.formNo || student.formNo || '—')}</td>
+        <td class="k">Seat No</td><td>${esc(data.student.seatNo || student.seatNo || '—')}</td>
+      </tr>
+      <tr>
+        <td class="k">Branch</td><td colspan="3">${esc(data.student.branch || branch || '—')}</td>
+      </tr>
+    </table>
+    <table class="result">
+      <thead>
+        <tr><th>Exam</th><th>Marks Obtained</th><th>Maximum Marks</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>ISE I (Internal Semester Exam I)</td><td>${markVal(data.marks?.ISE_I)}</td><td>${data.maxMarks?.ISE_I ?? 25}</td></tr>
+        <tr><td>ISE II (Internal Semester Exam II)</td><td>${markVal(data.marks?.ISE_II)}</td><td>${data.maxMarks?.ISE_II ?? 25}</td></tr>
+        <tr><td>ESE (End Semester Examination)</td><td>${markVal(data.marks?.ESE)}</td><td>${data.maxMarks?.ESE ?? 50}</td></tr>
+        <tr class="total"><td>Total</td><td>${data.total?.obtained != null ? data.total.obtained : '—'}</td><td>${data.total?.max ?? 100}</td></tr>
+        <tr class="total"><td>Percentage</td><td colspan="2">${pct != null ? pct + '%' : '—'}</td></tr>
+        <tr class="total"><td>Grade</td><td colspan="2">${esc(grade)}</td></tr>
+      </tbody>
+    </table>
+    <div class="gradeScale">
+      <div class="gradeScaleTitle">Grading Scale (Reference)</div>
+      <div>90% – 100% → A+ (Excellent / Outstanding)</div>
+      <div>80% – 89% → A (Very Good)</div>
+      <div>70% – 79% → B+ (Good)</div>
+      <div>60% – 69% → B (Above Average)</div>
+      <div>50% – 59% → C (Average / Pass)</div>
+      <div>40% – 49% → D (Pass / Minimum)</div>
+      <div>Below 40% → F (Fail)</div>
+    </div>
+    <div class="examNotes">
+      ISE I (Internal Semester Examination I) – Conducted in Semester I<br/>
+      ISE II (Internal Semester Examination II) – Conducted in Semester II<br/>
+      ESE (End Semester Examination) – Conducted once at the end of the academic year
+    </div>
+    <div class="footer">
+      <span>Verified by Examination Cell</span>
+      <span>Authorized Signature</span>
+    </div>
+  </div>
+  <div class="no-print">
+    <button onclick="window.print()">Print / Save PDF</button>
+    <button onclick="window.close()">Close</button>
+  </div>
+  <script>
+    window.onload = function() {
+      setTimeout(function() { window.print(); }, 250);
+    };
+  </script>
+</body>
+</html>`)
+            w.document.close()
+        } catch {
+            setError('Could not generate individual student result.')
+        }
+    }
+
     const handleDownloadPdf = async () => {
         if (!students.length || sheetStatus !== 'submitted' || sheetId == null) return
         const examTypeDisplay =
@@ -632,11 +781,21 @@ export default function MarksEntryPage() {
                                             {sheetStatus !== 'submitted' && <p className={styles.hint}>This marksheet becomes downloadable after marks are submitted. Current status: {sheetStatus}.</p>}
                                             <div className={styles.tableWrap}>
                                                 <table className={styles.marksTable}>
-                                                    <thead><tr><th>#</th><th>Form No</th><th>Seat No</th><th>Student Name</th><th>{marksHeader || 'Marks'}</th><th>Status</th></tr></thead>
+                                                    <thead><tr><th>#</th><th>Form No</th><th>Seat No</th><th>Student Name</th><th>{marksHeader || 'Marks'}</th><th>Status</th><th>Action</th></tr></thead>
                                                     <tbody>{students.map((student, index) => (
                                                         <tr key={student.admissionId}>
                                                             <td>{index + 1}</td><td>{student.formNo || '—'}</td><td>{student.seatNo || '—'}</td><td>{student.fullName}</td>
                                                             <td>{student.marks == null ? '—' : `${student.marks} / ${maxMark}`}</td><td>{student.examSubmitted ? sheetStatus : 'Form incomplete'}</td>
+                                                            <td>
+                                                                <button
+                                                                    type="button"
+                                                                    className={styles.secondaryBtn}
+                                                                    onClick={() => handleDownloadIndividualResult(student)}
+                                                                    disabled={busy}
+                                                                >
+                                                                    Download Result
+                                                                </button>
+                                                            </td>
                                                         </tr>
                                                     ))}</tbody>
                                                 </table>

@@ -130,9 +130,19 @@
 }
 
 @media (max-width: 768px) {
+  .hero { min-height: 0; padding: 32px 0 42px; }
+  .heroContent { gap: 24px; }
   .heroDivider {
     height: 50px;
   }
+  .heroTitle { font-size: clamp(1.65rem,7vw,2rem); margin-bottom: 12px; }
+  .heroSubtitle { font-size: .95rem; margin-bottom: 18px; }
+  .heroImage { aspect-ratio: 16 / 9; border-radius: 14px; }
+}
+
+@media (max-width: 420px) {
+  .heroContent { gap: 18px; }
+  .heroImage { border-radius: 12px; }
 }
 
 

@@ -436,6 +436,27 @@
     font-size: 1.1rem;
 }
 
+@media (max-width: 600px) {
+    .qrContainer {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
+        padding: 14px;
+    }
+
+    .qrImage {
+        width: min(350px, 72vw);
+        max-width: 100%;
+        height: auto;
+    }
+
+    .upiId {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        text-align: center;
+    }
+}
+
 .successOverlay {
     position: fixed;
     top: 0;

@@ -122,7 +122,7 @@ export default function Header({ transparent = false }: { transparent?: boolean 
             </Link>
 
             {/* Navigation Links */}
-            <nav className={`${styles.nav} ${isMenuOpen ? styles.navOpen : ''}`}>
+            <nav id="site-mobile-navigation" className={`${styles.nav} ${isMenuOpen ? styles.navOpen : ''}`}>
               <button
                 className={styles.closeButton}
                 onClick={() => setIsMenuOpen(false)}
@@ -256,6 +256,8 @@ export default function Header({ transparent = false }: { transparent?: boolean 
               className={styles.menuToggle}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label="Toggle menu"
+              aria-expanded={isMenuOpen}
+              aria-controls="site-mobile-navigation"
             >
               <span></span>
               <span></span>
