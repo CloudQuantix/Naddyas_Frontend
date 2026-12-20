@@ -140,6 +140,7 @@ export default function ExaminationAdminPanel({ onLogout }: { onLogout?: () => v
   const [statsLoading, setStatsLoading] = useState(true)
   const [statsError, setStatsError] = useState<string | null>(null)
   const [branchStats, setBranchStats] = useState<BranchExamStatsRow[]>([])
+  const [branchQuery, setBranchQuery] = useState('')
   const [statsTotals, setStatsTotals] = useState<{
     totalStudents: number
     examFormSubmitted: number
@@ -186,6 +187,11 @@ export default function ExaminationAdminPanel({ onLogout }: { onLogout?: () => v
   const [reordering, setReordering] = useState(false)
   const [draggedIndex, setDraggedIndex] = useState<number | null>(null)
   const [dragOverIndex, setDragOverIndex] = useState<number | null>(null)
+
+  const filteredBranchStats = useMemo(
+    () => branchStats.filter((row) => row.branch.toLowerCase().includes(branchQuery.trim().toLowerCase())),
+    [branchStats, branchQuery]
+  )
 
   const EXAM_FORM_CLEAR_PHRASE = 'Delete Exam-form'
   const [clearAllPhrase, setClearAllPhrase] = useState('')
@@ -705,50 +711,12 @@ export default function ExaminationAdminPanel({ onLogout }: { onLogout?: () => v
 
   return (
     <div className={styles.container} style={{ padding: 0, maxWidth: '100%', width: '100%' }}>
-      <header
-        style={{
-          position: 'sticky',
-          top: 0,
-          zIndex: 100,
-          width: '100%',
-          background: '#e0f2fe',
-          borderBottom: '1px solid #bae6fd',
-          padding: '10px 24px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          boxSizing: 'border-box',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <img
-            src="/images/swargumphan-logo.png"
-            alt="Swargumphan Sangeet Vidyalaya"
-            style={{ height: '48px', width: 'auto', objectFit: 'contain' }}
-          />
-          <span
-            style={{
-              fontSize: '1.15rem',
-              fontWeight: 700,
-              color: '#0c4a6e',
-              letterSpacing: '-0.01em',
-            }}
-          >
-            Swargumphan Sangeet Vidyalaya
-          </span>
+      <header className={styles.examCoordinatorTopbar}>
+        <div className={styles.examCoordinatorBrand}>
+          <img src="/images/swargumphan-logo.png" alt="Swargumphan Sangeet Vidyalaya" />
+          <div><strong>Swargumphan Sangeet Vidyalaya</strong><span>Music Institute · Learn · Perform · Grow</span></div>
         </div>
-        <span
-          style={{
-            fontSize: '0.9rem',
-            fontWeight: 700,
-            color: '#0c4a6e',
-            background: '#bae6fd',
-            padding: '6px 14px',
-            borderRadius: '999px',
-          }}
-        >
-          Admin
-        </span>
+        <div className={styles.examCoordinatorAccount}><span className={styles.adminAvatar}>A</span><strong>Admin</strong></div>
       </header>
       {error && <p className={styles.error}>{error}</p>}
       {message && <p className={styles.success}>{message}</p>}
@@ -852,7 +820,19 @@ export default function ExaminationAdminPanel({ onLogout }: { onLogout?: () => v
 
         <div className={styles.examAdminMain}>
           {activePanel === 'studentForm' && (
+            <>
+            <section className={styles.examWelcome}>
+              <div><span>EXAMINATION CONTROL CENTER</span><h1>Welcome, Admin!</h1><p>Manage exam forms, marks, and student participation across branches.</p></div>
+              <div className={styles.welcomeIcon} aria-hidden="true">✦</div>
+            </section>
             <section className={styles.section}>
+              <div className={styles.statsSectionHead}>
+                <div><h2 className={styles.sectionTitle}>Branch-wise exam form status</h2><p className={styles.sectionDesc}>Track submitted exam forms and outstanding registrations.</p></div>
+                <div className={styles.branchTools}>
+                  <input value={branchQuery} onChange={(e) => setBranchQuery(e.target.value)} placeholder="Search branches…" aria-label="Search branches" />
+                  <button type="button" className={styles.statsRefreshBtn} onClick={fetchStudentStats} disabled={statsLoading}>{statsLoading ? 'Refreshing…' : '↻ Refresh'}</button>
+                </div>
+              </div>
               {statsLoading && !statsTotals && <p className={styles.loading}>Loading statistics…</p>}
               {statsError && <p className={styles.error}>{statsError}</p>}
               {!statsLoading && statsTotals && (
@@ -887,7 +867,7 @@ export default function ExaminationAdminPanel({ onLogout }: { onLogout?: () => v
                         </tr>
                       </thead>
                       <tbody>
-                        {branchStats.map((row) => (
+                        {filteredBranchStats.map((row) => (
                           <tr key={row.branch}>
                             <td>{row.branch}</td>
                             <td>{row.totalStudents}</td>
@@ -908,9 +888,11 @@ export default function ExaminationAdminPanel({ onLogout }: { onLogout?: () => v
                       </tfoot>
                     </table>
                   </div>
+                  {filteredBranchStats.length === 0 && <p className={styles.noBranchResults}>No branches match “{branchQuery}”.</p>}
                 </>
               )}
             </section>
+            </>
           )}
 
           {activePanel === 'notice' &&
