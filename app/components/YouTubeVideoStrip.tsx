@@ -44,6 +44,18 @@ function getThumbnail(video: VideoItem): string {
   return '/Logos/1.jpeg'
 }
 
+function getThumbnailFallbacks(video: VideoItem): string[] {
+  const ytId = getYouTubeId(video.video_url) || (video.instrument?.includes('|||YT:') ? getYouTubeId(video.instrument.split('|||YT:')[1]) : null)
+  return [
+    ...(ytId ? [
+      `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`,
+      `https://i.ytimg.com/vi/${ytId}/mqdefault.jpg`,
+      `https://i.ytimg.com/vi/${ytId}/default.jpg`,
+    ] : []),
+    '/Logos/1.jpeg',
+  ]
+}
+
 export default function YouTubeVideoStrip() {
   const [videos, setVideos] = useState<VideoItem[]>([])
   const [loading, setLoading] = useState<boolean>(true)
@@ -99,11 +111,15 @@ export default function YouTubeVideoStrip() {
                   src={getThumbnail(video)}
                   alt={video.title}
                   className={styles.thumbnailImg}
+                  loading="lazy"
+                  decoding="async"
                   onError={(e) => {
                     const img = e.currentTarget
-                    if (!img.dataset.fallback) {
-                      img.dataset.fallback = '1'
-                      img.src = '/Logos/1.jpeg'
+                    const fallbacks = getThumbnailFallbacks(video)
+                    const currentIndex = Number(img.dataset.fallbackIndex || 0)
+                    if (currentIndex < fallbacks.length) {
+                      img.dataset.fallbackIndex = String(currentIndex + 1)
+                      img.src = fallbacks[currentIndex]
                     }
                   }}
                 />

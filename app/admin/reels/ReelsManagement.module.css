@@ -342,7 +342,8 @@
 .reelGrid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 17px; padding: 16px; }
 .reelCard { border: 1px solid #e4ebf6; border-radius: 14px; box-shadow: 0 4px 14px rgba(21,49,93,.08); }
 .reelCard:hover { transform: translateY(-3px); box-shadow: 0 9px 23px rgba(21,49,93,.14); }
-.thumbnailWrapper { padding-top: 0; padding-bottom: 56.25%; background: #102346; }
+.thumbnailWrapper { height: auto; padding: 0; background: #102346; aspect-ratio: 16 / 9; }
+.thumbnailImage { display: block; }
 .thumbnailWrapper img { object-fit: cover; }
 .reelInfo { padding: 13px 14px 14px; }
 .reelInfo h3 { margin: 0 0 5px; color: #153366; font-size: 15px; }

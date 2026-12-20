@@ -89,6 +89,18 @@ export default function YouTubeVideosManagementPage() {
         return '/Logos/1.jpeg'
     }
 
+    const getThumbnailFallbacks = (video: Reel) => {
+        const ytId = getYouTubeId(video.video_url) || (video.instrument.includes('|||YT:') ? getYouTubeId(video.instrument.split('|||YT:')[1]) : null)
+        return [
+            ...(ytId ? [
+                `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`,
+                `https://i.ytimg.com/vi/${ytId}/mqdefault.jpg`,
+                `https://i.ytimg.com/vi/${ytId}/default.jpg`,
+            ] : []),
+            '/Logos/1.jpeg',
+        ]
+    }
+
     const getVideoEmbedUrl = (video: Reel) => {
         if (video.instrument && video.instrument.includes('|||YT:')) {
             return getYouTubeEmbedUrl(video.instrument.split('|||YT:')[1])
@@ -342,6 +354,17 @@ export default function YouTubeVideosManagementPage() {
                                         src={getVideoThumbnail(video)}
                                         alt={video.title}
                                         className={styles.thumbnailImage}
+                                        loading="lazy"
+                                        decoding="async"
+                                        onError={(event) => {
+                                            const image = event.currentTarget
+                                            const fallbacks = getThumbnailFallbacks(video)
+                                            const currentIndex = Number(image.dataset.fallbackIndex || 0)
+                                            if (currentIndex < fallbacks.length) {
+                                                image.dataset.fallbackIndex = String(currentIndex + 1)
+                                                image.src = fallbacks[currentIndex]
+                                            }
+                                        }}
                                     />
                                     <div style={{
                                         position: 'absolute',

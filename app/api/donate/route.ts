@@ -24,9 +24,6 @@ export async function POST(request: Request) {
         if (paymentMode !== 'Cash' && paymentMode !== 'Online') {
             return NextResponse.json({ success: false, error: 'Select Cash or Online as the payment mode.' }, { status: 400 });
         }
-        if (paymentMode === 'Cash' && !String(data.authorizedPerson || '').trim()) {
-            missingFields.push('authorizedPerson');
-        }
         if (paymentMode === 'Online' && !String(data.userUpiId || '').trim()) {
             missingFields.push('userUpiId');
         }
@@ -45,7 +42,9 @@ export async function POST(request: Request) {
             paymentMode,
             donationValue,
             userUpiId: paymentMode === 'Cash'
-                ? `Cash received by ${String(data.authorizedPerson).trim()}`
+                ? (String(data.authorizedPerson || '').trim()
+                    ? `Cash received by ${String(data.authorizedPerson).trim()}`
+                    : 'Cash')
                 : String(data.userUpiId).trim(),
         };
 

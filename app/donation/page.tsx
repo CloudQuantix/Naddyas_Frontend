@@ -59,13 +59,9 @@ export default function DonationPage() {
         e.preventDefault()
 
         const paymentReference = formData.paymentMode === 'Cash'
-            ? `Cash received by ${formData.authorizedPerson.trim()}`
+            ? (formData.authorizedPerson.trim() ? `Cash received by ${formData.authorizedPerson.trim()}` : 'Cash')
             : formData.userUpiId.trim()
 
-        if (formData.paymentMode === 'Cash' && !formData.authorizedPerson.trim()) {
-            alert('Please select the authorized person who received the cash.')
-            return
-        }
         if (formData.paymentMode === 'Online' && !formData.userUpiId.trim()) {
             alert('Please enter the UPI ID used for this online donation.')
             return
@@ -322,7 +318,7 @@ export default function DonationPage() {
                         </div>
                         <div class="info-item">
                             <label>${submittedDonationData.paymentMode === 'Cash' ? 'Cash Received By:' : 'User UPI ID:'}</label>
-                            <span>${submittedDonationData.paymentMode === 'Cash' ? submittedDonationData.authorizedPerson : submittedDonationData.userUpiId}</span>
+                            <span>${submittedDonationData.paymentMode === 'Cash' ? (submittedDonationData.authorizedPerson || 'Cash') : submittedDonationData.userUpiId}</span>
                         </div>
                         <div class="info-item">
                             <label>Street Address:</label>
@@ -504,13 +500,12 @@ export default function DonationPage() {
                                 </div>
                             ) : (
                                 <div className={styles.formGroup}>
-                                    <label className={styles.label}>Authorized Person: *</label>
+                                    <label className={styles.label}>Authorized Person (optional):</label>
                                     <select
                                         name="authorizedPerson"
                                         value={formData.authorizedPerson}
                                         onChange={handleChange}
                                         className={styles.input}
-                                        required
                                     >
                                         <option value="">Select Authorized Person</option>
                                         <option value="Arjun Yadav">Arjun Yadav</option>
