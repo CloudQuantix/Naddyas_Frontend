@@ -62,7 +62,7 @@ export default function BranchManagerLogin() {
                 <div className={styles.loginSection}>
                     <div className={styles.loginCard}>
                         <div className={styles.logoSection}>
-                            <img src="/Logo.png" alt="Logo" className={styles.logo} />
+                            <img src="/nad_dhyas.png" alt="Nad Dhyas Logo" className={styles.logo} />
                         </div>
                         
                         <div className={styles.header}>
